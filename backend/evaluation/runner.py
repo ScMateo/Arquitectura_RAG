@@ -21,8 +21,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from qdrant_client import QdrantClient
-
 from app.application.services.generation_service import GenerationService
 from app.application.services.retrieval_service import RetrievalService
 from app.core.config import get_settings
@@ -30,6 +28,8 @@ from app.domain.entities.chunk import Chunk
 from app.domain.interfaces.llm_provider import ILLMProvider
 from app.domain.value_objects.query_analysis import QueryAnalysis
 from app.domain.value_objects.query_type import QueryType
+from app.domain.value_objects.token_usage import TokenUsage
+from app.infrastructure.analysis import DeterministicQueryAnalyzer
 from app.infrastructure.embeddings import Bm25SparseEncoder, HuggingFaceAdapter
 from app.infrastructure.ingestion import (
     AcronymNormalizer,
@@ -40,6 +40,8 @@ from app.infrastructure.ingestion import (
 from app.infrastructure.llm import build_llm_provider
 from app.infrastructure.reranking import WeightedReranker
 from app.infrastructure.vectorstore import QdrantAdapter
+from qdrant_client import QdrantClient
+
 from evaluation.cases import EvalCase, build_cases
 from evaluation.corpus import THEMES, build_researchers, write_csv
 from evaluation.judge import Judge
@@ -121,6 +123,9 @@ class StubLLMProvider:
     def stream(self, prompt: str):
         yield "respuesta simulada"
 
+    def usage(self) -> TokenUsage:
+        return TokenUsage()
+
 
 @dataclass
 class CaseResult:
@@ -158,6 +163,37 @@ def _select_per_kind(cases: list[EvalCase], per_kind: int) -> list[EvalCase]:
     selected: list[EvalCase] = []
     for kind in ("puntual", "general", "relacional", "comparativa", "negativa"):
         selected.extend([case for case in cases if case.kind == kind][:per_kind])
+    return selected
+
+
+def _select_cases(
+    cases: list[EvalCase],
+    *,
+    per_kind: int = 0,
+    only: str = "",
+    offset: int = 0,
+    limit: int = 0,
+) -> list[EvalCase]:
+    """Filter and slice cases for small, quota-friendly evaluation batches.
+
+    Args:
+        cases: Full list of evaluation cases.
+        per_kind: Keep at most this many cases per kind (0 keeps all).
+        only: Comma-separated case IDs to keep, case-insensitive (empty keeps all).
+        offset: Number of cases to skip after filtering.
+        limit: Maximum number of cases to keep (0 keeps all).
+
+    Returns:
+        The selected cases, preserving the original order.
+    """
+    selected = _select_per_kind(cases, per_kind) if per_kind else list(cases)
+    if only:
+        wanted = {item.strip().upper() for item in only.split(",") if item.strip()}
+        selected = [case for case in selected if case.id.upper() in wanted]
+    if offset:
+        selected = selected[offset:]
+    if limit:
+        selected = selected[:limit]
     return selected
 
 
@@ -304,13 +340,13 @@ def _print_summary(
 def _monkeypatch_indexer_stages(
     timer: StageTimer,
     normalizer: AcronymNormalizer,
-    llm: Any,
+    analyzer: Any,
     embedding: HuggingFaceAdapter,
     vector_store: QdrantAdapter,
     reranker: WeightedReranker,
 ) -> None:
     instrument(timer, normalizer, "normalize", "normalizacion")
-    instrument(timer, llm, "analyze_query", "clasificacion")
+    instrument(timer, analyzer, "analyze", "clasificacion")
     instrument(timer, embedding, "embed_query", "embedding")
     instrument(timer, vector_store, "search", "busqueda")
     instrument(timer, reranker, "rerank", "reranking")
@@ -327,10 +363,16 @@ def run(args: argparse.Namespace) -> int:
     researchers = build_researchers()
     corpus_path = write_csv(researchers, args.corpus)
     cases = build_cases(researchers, THEMES)
-    if args.per_kind:
-        cases = _select_per_kind(cases, args.per_kind)
-    elif args.limit:
-        cases = cases[: args.limit]
+    cases = _select_cases(
+        cases,
+        per_kind=args.per_kind,
+        only=args.only,
+        offset=args.offset,
+        limit=args.limit,
+    )
+    if not cases:
+        print("error: la seleccion no contiene casos; revisa --only/--offset/--limit")
+        return 1
     print(f"corpus: {corpus_path} ({len(researchers)} investigadores)")
     print(f"casos:  {len(cases)}")
 
@@ -349,6 +391,7 @@ def run(args: argparse.Namespace) -> int:
         if args.stub_llm
         else build_llm_provider(settings)
     )
+    analyzer = DeterministicQueryAnalyzer([researcher.name for researcher in researchers])
     reranker = WeightedReranker()
 
     timer = StageTimer()
@@ -375,10 +418,10 @@ def run(args: argparse.Namespace) -> int:
         index_seconds = time.perf_counter() - index_start
         print(f"indexado: {len(chunks)} fragmentos en {index_seconds:.1f}s")
 
-    _monkeypatch_indexer_stages(timer, normalizer, llm, embedding, vector_store, reranker)
+    _monkeypatch_indexer_stages(timer, normalizer, analyzer, embedding, vector_store, reranker)
     retrieval_service = RetrievalService(
         normalizer=normalizer,
-        llm_provider=llm,
+        analyzer=analyzer,
         embedding_provider=embedding,
         vector_store=vector_store,
         reranker=reranker,
@@ -496,6 +539,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Usa un LLM simulado (sin cuota) para validar la mecanica del harness.",
     )
     parser.add_argument("--limit", type=int, default=0, help="Limita el numero de casos (0 = todos).")
+    parser.add_argument(
+        "--only",
+        default="",
+        help="IDs de casos separados por coma, p. ej. P3,P4,G3,G4 (vacio = todos).",
+    )
+    parser.add_argument(
+        "--offset",
+        type=int,
+        default=0,
+        help="Omite los primeros N casos tras aplicar el resto de filtros.",
+    )
     parser.add_argument(
         "--per-kind",
         type=int,

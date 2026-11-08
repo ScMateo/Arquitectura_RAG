@@ -140,6 +140,14 @@ PYTHONPATH=backend python scripts/evaluate.py --judge
 # Subconjunto estratificado (p. ej. 2 casos por tipo = 10 casos), útil con la cuota gratuita
 PYTHONPATH=backend python scripts/evaluate.py --per-kind 2
 
+# Lote por IDs (sin repetir casos ya ejecutados)
+PYTHONPATH=backend python scripts/evaluate.py \
+  --provider groq --judge --skip-index --delay 35 \
+  --only P3,P4,G3,G4,R3,R4,C3,C4,N3,N4
+
+# Lote secuencial sobre el conjunto completo
+PYTHONPATH=backend python scripts/evaluate.py --offset 10 --limit 10
+
 # Con proveedor Groq y pausas para respetar el límite de tokens por minuto
 PYTHONPATH=backend python scripts/evaluate.py \
   --provider groq --per-kind 2 --judge --delay 35 --skip-index
@@ -149,8 +157,9 @@ PYTHONPATH=backend python scripts/evaluate.py --stub-llm
 ```
 
 Opciones: `--corpus`, `--output`, `--collection`, `--judge`, `--per-kind`,
-`--limit`, `--thresholds`, `--stub-llm`, `--provider`, `--delay`, `--skip-index`.
-Los resultados se escriben en `data/processed/evaluation_results.csv`.
+`--only`, `--offset`, `--limit`, `--thresholds`, `--stub-llm`, `--provider`,
+`--delay`, `--skip-index`. Los resultados se escriben en
+`data/processed/evaluation_results.csv`.
 
 > **Cuota de la API.** El nivel gratuito de `gemini-3.8-flash` permite ≈ 20
 > solicitudes por día y cada caso consume 2 (sin juez) o 3 (con juez). Para la

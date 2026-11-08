@@ -1,7 +1,25 @@
 """Unit tests for the evaluation helpers (rejection and summary)."""
 
-from evaluation.runner import CaseResult, _format_judge_context, _is_rejected, _summarize
+from evaluation.cases import EvalCase
+from evaluation.runner import (
+    CaseResult,
+    _format_judge_context,
+    _is_rejected,
+    _select_cases,
+    _summarize,
+)
 from tests.helpers import make_chunk
+
+
+def _case(case_id: str, kind: str) -> EvalCase:
+    return EvalCase(
+        id=case_id,
+        query="q",
+        kind=kind,
+        relevant_authors=(),
+        expected_sections=(),
+        reference="",
+    )
 
 
 def _result(**overrides: object) -> CaseResult:
@@ -94,4 +112,28 @@ def test_judge_context_includes_author_and_section() -> None:
     assert "Ana Torres" in context
     assert "articulos" in context
     assert "contenido" in context
+
+
+def test_select_cases_filters_by_id_case_insensitively() -> None:
+    cases = [_case("P1", "puntual"), _case("G1", "general"), _case("R1", "relacional")]
+
+    selected = _select_cases(cases, only=" p1 , R1 ")
+
+    assert [case.id for case in selected] == ["P1", "R1"]
+
+
+def test_select_cases_applies_offset_and_limit() -> None:
+    cases = [_case(f"P{number}", "puntual") for number in range(1, 6)]
+
+    selected = _select_cases(cases, offset=1, limit=2)
+
+    assert [case.id for case in selected] == ["P2", "P3"]
+
+
+def test_select_cases_combines_per_kind_with_limit() -> None:
+    cases = [_case("P1", "puntual"), _case("P2", "puntual"), _case("G1", "general")]
+
+    selected = _select_cases(cases, per_kind=1, limit=1)
+
+    assert [case.id for case in selected] == ["P1"]
 

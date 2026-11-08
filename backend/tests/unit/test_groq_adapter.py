@@ -91,6 +91,33 @@ def test_stream_concatenates_deltas_and_skips_empty() -> None:
     assert completions.calls[0]["stream"] is True
 
 
+def test_generate_records_token_usage() -> None:
+    message = SimpleNamespace(content="ok")
+    usage = SimpleNamespace(prompt_tokens=10, completion_tokens=5)
+    response = SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
+    adapter = _adapter(_Completions([response]))
+
+    assert adapter.generate("prompt") == "ok"
+    assert adapter.usage().prompt_tokens == 10
+    assert adapter.usage().completion_tokens == 5
+
+
+def test_stream_records_token_usage_from_final_chunk() -> None:
+    usage = SimpleNamespace(prompt_tokens=7, completion_tokens=3)
+    final_chunk = SimpleNamespace(choices=[], usage=usage)
+    adapter = _adapter(_Completions([iter([_chunk("Hola"), final_chunk])]))
+
+    assert "".join(adapter.stream("prompt")) == "Hola"
+    assert adapter.usage().prompt_tokens == 7
+    assert adapter.usage().completion_tokens == 3
+
+
+def test_usage_defaults_to_zero_before_first_call() -> None:
+    adapter = _adapter(_Completions([]))
+
+    assert adapter.usage().total_tokens == 0
+
+
 def test_is_retryable_for_transient_errors() -> None:
     assert GroqAdapter._is_retryable(Exception("503 Service Unavailable"))
     assert GroqAdapter._is_retryable(Exception("429 rate limit reached"))

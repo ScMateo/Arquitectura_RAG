@@ -5,6 +5,7 @@ from collections.abc import Iterator
 from ...domain.entities.chunk import Chunk
 from ...domain.entities.message import Message
 from ...domain.interfaces.llm_provider import ILLMProvider
+from ...domain.value_objects.token_usage import TokenUsage
 
 _SYSTEM_INSTRUCTION = (
     "Eres un analista académico que responde preguntas sobre hojas de vida "
@@ -45,6 +46,10 @@ class GenerationService:
         """Genera la respuesta de forma incremental (streaming)."""
         prompt = self._build_prompt(query, context, history)
         yield from self._llm_provider.stream(prompt)
+
+    def usage(self) -> TokenUsage:
+        """Consumo de tokens de la última respuesta generada."""
+        return self._llm_provider.usage()
 
     def _build_prompt(
         self,

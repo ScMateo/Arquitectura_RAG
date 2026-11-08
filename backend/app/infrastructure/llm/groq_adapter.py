@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
+from ...domain.value_objects.token_usage import TokenUsage
 
 _T = TypeVar("_T")
 
@@ -59,6 +60,7 @@ class GroqAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
+        self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
         prompt = _ANALYSIS_PROMPT.format(query=query)
@@ -89,6 +91,7 @@ class GroqAdapter:
                 messages=[{"role": "user", "content": prompt}],
                 temperature=self._generation_temperature,
             )
+            self._record_usage(getattr(response, "usage", None))
             content = response.choices[0].message.content
             if not content:
                 raise RuntimeError("El modelo no devolvió respuesta.")
@@ -99,11 +102,25 @@ class GroqAdapter:
     def stream(self, prompt: str) -> Iterator[str]:
         response = self._retry(lambda: self._open_stream(prompt))
         for chunk in response:
+            self._record_usage(getattr(chunk, "usage", None))
             if not chunk.choices:
                 continue
             delta = chunk.choices[0].delta.content
             if delta:
                 yield delta
+
+    def usage(self) -> TokenUsage:
+        """Consumo de tokens de la última llamada de generación."""
+        return self._last_usage
+
+    def _record_usage(self, usage: Any) -> None:
+        """Actualiza el contador de tokens a partir del objeto `usage` de Groq."""
+        if usage is None:
+            return
+        self._last_usage = TokenUsage(
+            prompt_tokens=int(getattr(usage, "prompt_tokens", 0) or 0),
+            completion_tokens=int(getattr(usage, "completion_tokens", 0) or 0),
+        )
 
     def _open_stream(self, prompt: str) -> Any:
         return self._client.chat.completions.create(
@@ -111,6 +128,7 @@ class GroqAdapter:
             messages=[{"role": "user", "content": prompt}],
             temperature=self._generation_temperature,
             stream=True,
+            extra_body={"stream_options": {"include_usage": True}},
         )
 
     def _retry(

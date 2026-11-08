@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from typing import Protocol
 
 from ..value_objects.query_analysis import QueryAnalysis
+from ..value_objects.token_usage import TokenUsage
 
 
 class ILLMProvider(Protocol):
@@ -43,5 +44,13 @@ class ILLMProvider(Protocol):
 
         Yields:
             Porciones de la respuesta a medida que se generan.
+        """
+        ...
+
+    def usage(self) -> TokenUsage:
+        """Devuelve el consumo de tokens de la última llamada de generación.
+
+        Returns:
+            Uso de tokens (entrada y salida) de la última respuesta.
         """
         ...

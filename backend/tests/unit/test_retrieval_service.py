@@ -7,7 +7,7 @@ from app.domain.value_objects.query_type import QueryType
 from app.infrastructure.reranking.weighted_reranker import WeightedReranker
 from tests.helpers import (
     FakeEmbeddingProvider,
-    FakeLLMProvider,
+    FakeQueryAnalyzer,
     FakeVectorStore,
     make_chunk,
 )
@@ -24,14 +24,14 @@ class _SpyNormalizer:
 
 def _build_service(
     normalizer: _SpyNormalizer,
-    llm: FakeLLMProvider,
+    analyzer: FakeQueryAnalyzer,
     store: FakeVectorStore,
     top_k_retrieval: int = 20,
     top_k_final: int = 15,
 ) -> RetrievalService:
     return RetrievalService(
         normalizer=normalizer,
-        llm_provider=llm,
+        analyzer=analyzer,
         embedding_provider=FakeEmbeddingProvider(),
         vector_store=store,
         reranker=WeightedReranker(),
@@ -42,9 +42,9 @@ def _build_service(
 
 def test_retrieve_normalizes_and_searches_without_author_for_general() -> None:
     normalizer = _SpyNormalizer()
-    llm = FakeLLMProvider(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
+    analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
     store = FakeVectorStore(results=[make_chunk(content="c1")])
-    service = _build_service(normalizer, llm, store)
+    service = _build_service(normalizer, analyzer, store)
 
     result = service.retrieve("consulta")
 
@@ -57,11 +57,11 @@ def test_retrieve_normalizes_and_searches_without_author_for_general() -> None:
 
 def test_retrieve_applies_author_filter_for_specific_query() -> None:
     normalizer = _SpyNormalizer()
-    llm = FakeLLMProvider(
+    analyzer = FakeQueryAnalyzer(
         analysis=QueryAnalysis(query_type=QueryType.SPECIFIC, researcher_names=("Juan Perez",))
     )
     store = FakeVectorStore(results=[make_chunk()])
-    service = _build_service(normalizer, llm, store)
+    service = _build_service(normalizer, analyzer, store)
 
     service.retrieve("formacion de juan perez")
 
@@ -71,7 +71,7 @@ def test_retrieve_applies_author_filter_for_specific_query() -> None:
 
 def test_retrieve_prioritizes_requested_section_for_specific_query() -> None:
     normalizer = _SpyNormalizer()
-    llm = FakeLLMProvider(
+    analyzer = FakeQueryAnalyzer(
         analysis=QueryAnalysis(query_type=QueryType.SPECIFIC, researcher_names=("Juan Perez",))
     )
     store = FakeVectorStore(
@@ -80,7 +80,7 @@ def test_retrieve_prioritizes_requested_section_for_specific_query() -> None:
             make_chunk(section=Section.REDES_SOCIALES, score=0.99),
         ]
     )
-    service = _build_service(normalizer, llm, store)
+    service = _build_service(normalizer, analyzer, store)
 
     result = service.retrieve("redes sociales de juan perez")
 
@@ -89,9 +89,9 @@ def test_retrieve_prioritizes_requested_section_for_specific_query() -> None:
 
 def test_retrieve_truncates_to_top_k_final() -> None:
     normalizer = _SpyNormalizer()
-    llm = FakeLLMProvider(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
+    analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
     store = FakeVectorStore(results=[make_chunk(content=f"c{i}") for i in range(30)])
-    service = _build_service(normalizer, llm, store, top_k_retrieval=30, top_k_final=5)
+    service = _build_service(normalizer, analyzer, store, top_k_retrieval=30, top_k_final=5)
 
     result = service.retrieve("q")
 
@@ -101,11 +101,11 @@ def test_retrieve_truncates_to_top_k_final() -> None:
 def test_retrieve_applies_multi_author_filter_for_comparative_query() -> None:
     normalizer = _SpyNormalizer()
     names = ("Juan Perez", "Ana Lopez", "Luis Gomez")
-    llm = FakeLLMProvider(
+    analyzer = FakeQueryAnalyzer(
         analysis=QueryAnalysis(query_type=QueryType.SPECIFIC, researcher_names=names)
     )
     store = FakeVectorStore(results=[make_chunk()])
-    service = _build_service(normalizer, llm, store)
+    service = _build_service(normalizer, analyzer, store)
 
     service.retrieve("quien tiene mas articulos, Juan Perez, Ana Lopez o Luis Gomez")
 

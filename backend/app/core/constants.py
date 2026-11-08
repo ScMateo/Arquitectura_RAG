@@ -6,6 +6,9 @@ Referencia REGLAS_PROYECTO.md §6.2 y HU-07-4.
 # HU-07 Criterio 4: historial mínimo de 5 interacciones; se adopta 10 por margen.
 MAX_HISTORY = 10
 
+# Respuesta canónica cuando no hay contexto que responder (cortocircuito sin LLM).
+INSUFFICIENT_ANSWER = "No hay información suficiente en las hojas de vida para responder."
+
 # Límite máximo de tamaño de una unidad lógica (fallback de segmentación).
 CHUNK_SIZE = 1500
 

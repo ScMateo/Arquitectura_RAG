@@ -2,10 +2,12 @@
 
 from collections.abc import Iterator
 
+from ...core.constants import INSUFFICIENT_ANSWER
 from ...domain.entities.chunk import Chunk
 from ...domain.entities.message import Message
 from ...domain.interfaces.conversation_store import IConversationStore
 from ...domain.value_objects.message_role import MessageRole
+from ...domain.value_objects.token_usage import TokenUsage
 from ..dto.chat import ChatRequest, ChatResponse, ChatStreamEvent, SourceDTO
 from ..services.generation_service import GenerationService
 from ..services.retrieval_service import RetrievalService
@@ -29,7 +31,12 @@ class ChatUseCase:
         history = self._conversation_store.get(session_id).messages
 
         chunks = self._retrieval_service.retrieve(request.message)
-        answer = self._generation_service.generate(request.message, chunks, history)
+        if chunks:
+            answer = self._generation_service.generate(request.message, chunks, history)
+            usage = self._generation_service.usage()
+        else:
+            answer = INSUFFICIENT_ANSWER
+            usage = TokenUsage()
 
         self._conversation_store.add_message(
             session_id, Message(role=MessageRole.USER, content=request.message)
@@ -41,6 +48,7 @@ class ChatUseCase:
         return ChatResponse(
             answer=answer,
             sources=[self._to_source_dto(chunk) for chunk in chunks],
+            usage=usage,
         )
 
     def execute_stream(self, request: ChatRequest) -> Iterator[ChatStreamEvent]:
@@ -54,6 +62,19 @@ class ChatUseCase:
 
         chunks = self._retrieval_service.retrieve(request.message)
         sources = [self._to_source_dto(chunk) for chunk in chunks]
+
+        if not chunks:
+            answer = INSUFFICIENT_ANSWER
+            self._conversation_store.add_message(
+                session_id, Message(role=MessageRole.USER, content=request.message)
+            )
+            self._conversation_store.add_message(
+                session_id, Message(role=MessageRole.ASSISTANT, content=answer)
+            )
+            yield ChatStreamEvent(type="token", content=answer)
+            yield ChatStreamEvent(type="sources", sources=sources)
+            yield ChatStreamEvent(type="done", usage=TokenUsage())
+            return
 
         parts: list[str] = []
         for delta in self._generation_service.generate_stream(
@@ -71,7 +92,7 @@ class ChatUseCase:
         )
 
         yield ChatStreamEvent(type="sources", sources=sources)
-        yield ChatStreamEvent(type="done")
+        yield ChatStreamEvent(type="done", usage=self._generation_service.usage())
 
     @staticmethod
     def _to_source_dto(chunk: Chunk) -> SourceDTO:

@@ -10,6 +10,8 @@ from app.application.services.retrieval_service import RetrievalService
 from app.application.use_cases.chat_use_case import ChatUseCase
 from app.core.config import get_settings
 from app.domain.interfaces.llm_provider import ILLMProvider
+from app.domain.interfaces.query_analyzer import IQueryAnalyzer
+from app.infrastructure.analysis import DeterministicQueryAnalyzer
 from app.infrastructure.conversation import InMemoryConversationStore
 from app.infrastructure.embeddings import Bm25SparseEncoder, HuggingFaceAdapter
 from app.infrastructure.ingestion import (
@@ -55,6 +57,13 @@ def _get_llm_provider() -> ILLMProvider:
 
 
 @lru_cache
+def _get_query_analyzer() -> IQueryAnalyzer:
+    # Analizador determinista: clasifica por reglas (nombres + secciones +
+    # negación) sin gastar tokens del LLM. Los nombres salen del propio índice.
+    return DeterministicQueryAnalyzer(_get_vector_store().list_authors())
+
+
+@lru_cache
 def get_chat_use_case() -> ChatUseCase:
     settings = get_settings()
     normalizer = AcronymNormalizer()
@@ -63,7 +72,7 @@ def get_chat_use_case() -> ChatUseCase:
 
     retrieval_service = RetrievalService(
         normalizer=normalizer,
-        llm_provider=_get_llm_provider(),
+        analyzer=_get_query_analyzer(),
         embedding_provider=_get_embedding_provider(),
         vector_store=_get_vector_store(),
         reranker=reranker,

@@ -15,6 +15,7 @@ from app.infrastructure.reranking.weighted_reranker import WeightedReranker
 from tests.helpers import (
     FakeEmbeddingProvider,
     FakeLLMProvider,
+    FakeQueryAnalyzer,
     FakeVectorStore,
     make_chunk,
 )
@@ -29,14 +30,13 @@ def _build_use_case(
     llm: FakeLLMProvider | None = None,
     store: InMemoryConversationStore | None = None,
 ) -> tuple[ChatUseCase, InMemoryConversationStore, FakeLLMProvider]:
-    llm = llm or FakeLLMProvider(
-        analysis=QueryAnalysis(query_type=QueryType.GENERAL), answer="respuesta"
-    )
+    llm = llm or FakeLLMProvider(answer="respuesta")
     store = store or InMemoryConversationStore()
     vector_store = FakeVectorStore(results=[make_chunk(content="c", section=Section.ARTICULOS)])
+    analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
     retrieval = RetrievalService(
         normalizer=_NoopNormalizer(),
-        llm_provider=llm,
+        analyzer=analyzer,
         embedding_provider=FakeEmbeddingProvider(),
         vector_store=vector_store,
         reranker=WeightedReranker(),
@@ -93,3 +93,47 @@ def test_execute_stream_emits_tokens_sources_and_done() -> None:
         MessageRole.USER,
         MessageRole.ASSISTANT,
     ]
+
+
+def test_execute_short_circuits_when_no_context() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    llm = FakeLLMProvider(answer="respuesta")
+    store = InMemoryConversationStore()
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL)),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), store)
+
+    response = use_case.execute(ChatRequest(message="hola"))
+
+    assert response.answer == INSUFFICIENT_ANSWER
+    assert response.sources == []
+    assert llm.prompts == []  # no se llamó al modelo
+    assert response.usage.total_tokens == 0
+
+
+def test_execute_stream_short_circuits_when_no_context() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    llm = FakeLLMProvider(answer="respuesta")
+    store = InMemoryConversationStore()
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL)),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), store)
+
+    events = list(use_case.execute_stream(ChatRequest(message="hola", session_id="s")))
+
+    assert [event.type for event in events] == ["token", "sources", "done"]
+    assert events[0].content == INSUFFICIENT_ANSWER
+    assert events[1].sources == []
+    assert llm.prompts == []

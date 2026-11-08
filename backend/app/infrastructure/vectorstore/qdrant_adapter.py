@@ -9,6 +9,7 @@ sparse encoder it falls back to dense-only search.
 
 import uuid
 from collections.abc import Sequence
+from typing import Any
 
 from qdrant_client import QdrantClient, models
 
@@ -79,6 +80,32 @@ class QdrantAdapter:
                 limit=top_k,
             )
         return [self._to_chunk(point) for point in response.points]
+
+    def list_authors(self) -> list[str]:
+        """Devuelve los nombres de autor distintos indexados.
+
+        Usa scroll (sin índice de payload requerido) y queda cacheado por la
+        capa de composición, por lo que se paga una sola vez por proceso.
+        """
+        if not self._client.collection_exists(self._collection):
+            return []
+        authors: set[str] = set()
+        offset: Any = None
+        while True:
+            points, offset = self._client.scroll(
+                collection_name=self._collection,
+                with_payload=["author"],
+                with_vectors=False,
+                limit=1000,
+                offset=offset,
+            )
+            for point in points:
+                author = point.payload.get("author") if point.payload else None
+                if author:
+                    authors.add(author)
+            if offset is None:
+                break
+        return sorted(authors)
 
     def _prefetch(
         self,

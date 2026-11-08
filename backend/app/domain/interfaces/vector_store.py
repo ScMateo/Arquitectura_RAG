@@ -44,3 +44,14 @@ class IVectorStore(Protocol):
             Fragmentos ordenados por relevancia descendente.
         """
         ...
+
+    def list_authors(self) -> list[str]:
+        """Lista los nombres de investigadores indexados en el almacén.
+
+        Alimenta al analizador determinista de consultas (matching de nombres
+        sin gastar tokens). Se espera que sea barato (facetado en Qdrant).
+
+        Returns:
+            Nombres distintos de autores indexados.
+        """
+        ...

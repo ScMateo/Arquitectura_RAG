@@ -6,7 +6,7 @@ output for query analysis and retry with exponential backoff (METODOS_OPTIMIZACI
 
 import time
 from collections.abc import Callable, Iterator
-from typing import Literal
+from typing import Any, Literal
 
 from google import genai
 from google.genai import types
@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
+from ...domain.value_objects.token_usage import TokenUsage
 
 
 class _QueryAnalysisSchema(BaseModel):
@@ -41,6 +42,7 @@ class GeminiAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
+        self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
         prompt = (
@@ -83,6 +85,7 @@ class GeminiAdapter:
                     temperature=self._generation_temperature,
                 ),
             )
+            self._record_usage(getattr(response, "usage_metadata", None))
             if response.text is None:
                 raise RuntimeError("El modelo no devolvió respuesta.")
             return response.text
@@ -97,8 +100,22 @@ class GeminiAdapter:
                 temperature=self._generation_temperature,
             ),
         ):
+            self._record_usage(getattr(chunk, "usage_metadata", None))
             if chunk.text:
                 yield chunk.text
+
+    def usage(self) -> TokenUsage:
+        """Consumo de tokens de la última llamada de generación."""
+        return self._last_usage
+
+    def _record_usage(self, usage_metadata: Any) -> None:
+        """Actualiza el contador de tokens a partir de `usage_metadata` de Gemini."""
+        if usage_metadata is None:
+            return
+        self._last_usage = TokenUsage(
+            prompt_tokens=int(getattr(usage_metadata, "prompt_token_count", 0) or 0),
+            completion_tokens=int(getattr(usage_metadata, "candidates_token_count", 0) or 0),
+        )
 
     def _retry(
         self,

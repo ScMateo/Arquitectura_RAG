@@ -9,6 +9,7 @@ from app.domain.value_objects.cvlac_url import CvLACUrl
 from app.domain.value_objects.query_analysis import QueryAnalysis
 from app.domain.value_objects.query_type import QueryType
 from app.domain.value_objects.section import Section
+from app.domain.value_objects.token_usage import TokenUsage
 
 DEFAULT_URL = (
     "https://scienti.minciencias.gov.co/cvlac/visualizador/"
@@ -62,6 +63,7 @@ class FakeVectorStore:
         self.added_vectors: list[list[float]] = []
         self.results = list(results or [])
         self.last_search: dict | None = None
+        self.authors: list[str] = []
 
     def add(self, chunks: Sequence[Chunk], vectors: Sequence[Sequence[float]]) -> None:
         self.added_chunks.extend(chunks)
@@ -83,6 +85,21 @@ class FakeVectorStore:
             "top_k": top_k,
         }
         return self.results[:top_k]
+
+    def list_authors(self) -> list[str]:
+        return list(self.authors)
+
+
+class FakeQueryAnalyzer:
+    """Scriptable query analyzer (port IQueryAnalyzer)."""
+
+    def __init__(self, analysis: QueryAnalysis | None = None) -> None:
+        self.analysis = analysis or QueryAnalysis(query_type=QueryType.GENERAL)
+        self.seen: list[str] = []
+
+    def analyze(self, query: str) -> QueryAnalysis:
+        self.seen.append(query)
+        return self.analysis
 
 
 class FakeLLMProvider:
@@ -107,3 +124,6 @@ class FakeLLMProvider:
     def stream(self, prompt: str) -> Iterator[str]:
         self.prompts.append(prompt)
         yield self.answer
+
+    def usage(self) -> TokenUsage:
+        return TokenUsage()

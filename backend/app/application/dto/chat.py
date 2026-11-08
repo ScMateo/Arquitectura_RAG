@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from ...domain.value_objects.token_usage import TokenUsage
+
 
 class SourceDTO(BaseModel):
     """Fuente citada en la respuesta (HU-10)."""
@@ -22,10 +24,11 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    """Respuesta de chat con sus fuentes."""
+    """Respuesta de chat con sus fuentes y consumo de tokens."""
 
     answer: str
     sources: list[SourceDTO]
+    usage: TokenUsage | None = None
 
 
 class ChatStreamEvent(BaseModel):
@@ -35,8 +38,10 @@ class ChatStreamEvent(BaseModel):
         type: Tipo de evento: `token`, `sources` o `done`.
         content: Porción de texto cuando el evento es `token`.
         sources: Fuentes citadas cuando el evento es `sources`.
+        usage: Consumo de tokens cuando el evento es `done`.
     """
 
     type: Literal["token", "sources", "done"]
     content: str | None = None
     sources: list[SourceDTO] | None = None
+    usage: TokenUsage | None = None

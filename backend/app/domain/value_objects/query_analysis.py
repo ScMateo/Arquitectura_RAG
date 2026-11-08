@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from .query_type import QueryType
+from .section import Section
 
 
 @dataclass(frozen=True)
@@ -14,10 +15,17 @@ class QueryAnalysis:
         researcher_names: Nombres de los investigadores mencionados cuando la
             consulta es específica; puede ser más de uno en consultas
             comparativas (p. ej. "¿quién tiene más artículos, X o Y?").
+        sections: Secciones CvLAC detectadas en la consulta (p. ej. "artículos",
+            "formación"). Vacío si la consulta no pide una sección concreta.
+        is_negative: True si la consulta niega o pregunta por algo que
+            probablemente no exista (p. ej. "¿hay alguien en astrofísica?"),
+            lo que permite responder de forma breve sin gastar en generación.
     """
 
     query_type: QueryType
     researcher_names: tuple[str, ...] = ()
+    sections: tuple[Section, ...] = ()
+    is_negative: bool = False
 
     @property
     def researcher_name(self) -> str | None:
