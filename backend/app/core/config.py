@@ -107,12 +107,6 @@ class Settings(BaseSettings):
         le=1.0,
         description="Temperatura para la generación de respuestas (redacción natural).",
     )
-    llm_max_tokens: int = Field(
-        default=512,
-        ge=1,
-        le=8192,
-        description="Tope de tokens de salida por respuesta (acota el costo).",
-    )
 
     # --- RAG Strategy ---
     chunk_size: int = Field(default=1500, ge=500, le=4000)

@@ -76,15 +76,6 @@ def test_generate_returns_content() -> None:
     assert completions.calls[0]["model"] == "openai/gpt-oss-120b"
 
 
-def test_generate_passes_max_tokens() -> None:
-    completions = _Completions([_response("ok")])
-    adapter = GroqAdapter(api_key="test", client=_Client(completions), max_tokens=123)
-
-    adapter.generate("prompt")
-
-    assert completions.calls[0]["max_tokens"] == 123
-
-
 def test_generate_raises_on_empty_content() -> None:
     adapter = _adapter(_Completions([_response(None)]))
 

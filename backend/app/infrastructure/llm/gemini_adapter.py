@@ -34,7 +34,6 @@ class GeminiAdapter:
         timeout_ms: int = 60000,
         analysis_temperature: float = 0.0,
         generation_temperature: float = 0.5,
-        max_tokens: int = 512,
     ) -> None:
         self._client = genai.Client(
             api_key=api_key,
@@ -43,7 +42,6 @@ class GeminiAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
-        self._max_tokens = max_tokens
         self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
@@ -85,7 +83,6 @@ class GeminiAdapter:
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     temperature=self._generation_temperature,
-                    max_output_tokens=self._max_tokens,
                 ),
             )
             self._record_usage(getattr(response, "usage_metadata", None))
@@ -101,7 +98,6 @@ class GeminiAdapter:
             contents=prompt,
             config=types.GenerateContentConfig(
                 temperature=self._generation_temperature,
-                max_output_tokens=self._max_tokens,
             ),
         ):
             self._record_usage(getattr(chunk, "usage_metadata", None))
