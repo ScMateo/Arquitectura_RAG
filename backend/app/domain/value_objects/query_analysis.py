@@ -20,14 +20,22 @@ class QueryAnalysis:
         is_negative: True si la consulta niega o pregunta por algo que
             probablemente no exista (p. ej. "¿hay alguien en astrofísica?"),
             lo que permite responder de forma breve sin gastar en generación.
+        topics: Frases temáticas de la consulta cuando combina varios temas
+            (relacional), p. ej. "aprendizaje automático" y "salud pública".
     """
 
     query_type: QueryType
     researcher_names: tuple[str, ...] = ()
     sections: tuple[Section, ...] = ()
     is_negative: bool = False
+    topics: tuple[str, ...] = ()
 
     @property
     def researcher_name(self) -> str | None:
         """Primer investigador, o None si la consulta no nombra a ninguno."""
         return self.researcher_names[0] if self.researcher_names else None
+
+    @property
+    def is_multi_topic(self) -> bool:
+        """True si la consulta combina dos o más temas (relacional)."""
+        return len(self.topics) >= 2

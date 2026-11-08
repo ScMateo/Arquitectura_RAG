@@ -67,3 +67,20 @@ def test_general_query_has_no_names_nor_negative() -> None:
     assert analysis.query_type is QueryType.GENERAL
     assert analysis.researcher_names == ()
     assert analysis.is_negative is False
+
+
+def test_detects_multi_topic_relational_query() -> None:
+    analysis = _analyzer().analyze(
+        "¿Qué investigadores trabajan en aprendizaje automático y además "
+        "tienen experiencia en salud pública?"
+    )
+
+    assert analysis.is_multi_topic is True
+    assert len(analysis.topics) == 2
+
+
+def test_single_topic_query_is_not_multi_topic() -> None:
+    analysis = _analyzer().analyze("¿Quiénes trabajan en procesamiento de lenguaje natural?")
+
+    assert analysis.is_multi_topic is False
+    assert analysis.topics == ()

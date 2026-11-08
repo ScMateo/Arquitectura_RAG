@@ -1,5 +1,8 @@
 """Retrieval service: orchestrates the retrieval flow (REQUISITOS_RECUPERACION.md)."""
 
+import re
+
+from ...core.constants import QUERY_STOPWORDS
 from ...domain.entities.chunk import Chunk
 from ...domain.interfaces.embedding_provider import IEmbeddingProvider
 from ...domain.interfaces.normalizer import INormalizer
@@ -8,6 +11,7 @@ from ...domain.interfaces.reranker import IReranker
 from ...domain.interfaces.vector_store import IVectorStore
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
+from ...infrastructure.analysis.deterministic_analyzer import fold_text
 
 
 class RetrievalService:
@@ -42,6 +46,9 @@ class RetrievalService:
             else ()
         )
 
+        if analysis.is_multi_topic and not authors:
+            return self._search_multi_topic(analysis.topics, self._content_words(normalized))
+
         chunks = self._vector_store.search(
             query_text=normalized,
             query_vector=query_vector,
@@ -57,3 +64,46 @@ class RetrievalService:
     def analyze(self, query: str) -> QueryAnalysis:
         """Analiza la consulta sin recuperar (útil para decidir cortocircuitos)."""
         return self._analyzer.analyze(self._normalizer.normalize(query))
+
+    def _search_multi_topic(self, topics: tuple[str, ...], content_words: set[str]) -> list[Chunk]:
+        """Recupera por cada tema y prioriza fragmentos que cubren varios temas.
+
+        En consultas relacionales ("X y además Y") une los candidatos de cada
+        tema y ordena por *cobertura*: los fragmentos que mencionan más términos
+        de contenido de la consulta (p. ej. "aprendizaje automático" y "salud
+        pública") van primero. El contexto final sigue acotado a ``top_k_final``,
+        por lo que el costo de tokens no crece.
+        """
+        seen: dict[tuple[str, str, str], Chunk] = {}
+        for topic in topics:
+            topic_vector = self._embedding_provider.embed_query(topic)
+            for chunk in self._vector_store.search(
+                query_text=topic,
+                query_vector=topic_vector,
+                top_k=self._top_k_retrieval,
+            ):
+                key = (chunk.author, chunk.section.value, chunk.content)
+                if key not in seen:
+                    seen[key] = chunk
+        chunks = list(seen.values())
+        chunks.sort(
+            key=lambda chunk: (
+                self._coverage(chunk, content_words),
+                chunk.score if chunk.score is not None else 0.0,
+            ),
+            reverse=True,
+        )
+        return chunks[: self._top_k_final]
+
+    @staticmethod
+    def _content_words(query: str) -> set[str]:
+        """Extrae los términos de contenido (sin stopwords) de una consulta."""
+        folded = fold_text(query)
+        words = re.findall(r"[a-záéíóúüñ0-9]+", folded)
+        return {word for word in words if len(word) >= 4 and word not in QUERY_STOPWORDS}
+
+    @staticmethod
+    def _coverage(chunk: Chunk, content_words: set[str]) -> int:
+        """Número de términos de contenido de la consulta presentes en el fragmento."""
+        folded = fold_text(chunk.content)
+        return sum(1 for word in content_words if word in folded)

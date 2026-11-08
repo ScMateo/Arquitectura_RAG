@@ -9,6 +9,16 @@ MAX_HISTORY = 10
 # Respuesta canónica cuando no hay contexto que responder (cortocircuito sin LLM).
 INSUFFICIENT_ANSWER = "No hay información suficiente en las hojas de vida para responder."
 
+# Palabras funcionales (stopwords) descartadas al extraer términos de contenido
+# de una consulta, para el re-ranking por cobertura temática (sin LLM).
+QUERY_STOPWORDS = frozenset({
+    "que", "quien", "quienes", "cual", "cuales", "como", "cuando", "donde",
+    "hay", "existe", "existen", "trabajan", "trabaja", "tienen", "tiene",
+    "experiencia", "investigadores", "investigador", "algun", "alguna",
+    "algunos", "algunas", "ningun", "ninguna", "ademas", "tambien", "sobre",
+    "entre", "para", "con", "del", "los", "las", "una", "unos", "unas",
+})
+
 # Límite máximo de tamaño de una unidad lógica (fallback de segmentación).
 CHUNK_SIZE = 1500
 

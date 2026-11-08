@@ -32,8 +32,11 @@ _NEGATION_MARKERS = (
     "sin información",
 )
 
+# Conjunciones que separan temas en una consulta relacional.
+_MULTI_TOPIC_SPLIT_RE = re.compile(r"\b(?:y|ademas|además|tambien|también)\b")
 
-def _fold(text: str) -> str:
+
+def fold_text(text: str) -> str:
     """Lowercase and strip accents so "Gómez" matches "gomez"."""
     normalized = unicodedata.normalize("NFD", text)
     without_accents = "".join(
@@ -48,10 +51,10 @@ class DeterministicQueryAnalyzer:
     def __init__(self, researcher_names: Sequence[str] | None = None) -> None:
         # Longest names first so more specific matches win.
         self._names = sorted(researcher_names or (), key=len, reverse=True)
-        self._folded_names = [_fold(name) for name in self._names]
+        self._folded_names = [fold_text(name) for name in self._names]
 
     def analyze(self, query: str) -> QueryAnalysis:
-        folded_query = _fold(query)
+        folded_query = fold_text(query)
         names = self._match_names(folded_query)
         sections = self._match_sections(folded_query)
         return QueryAnalysis(
@@ -59,6 +62,7 @@ class DeterministicQueryAnalyzer:
             researcher_names=tuple(names),
             sections=tuple(sections),
             is_negative=self._is_negative(folded_query),
+            topics=tuple(self._split_topics(folded_query)),
         )
 
     def _match_names(self, folded_query: str) -> list[str]:
@@ -88,7 +92,7 @@ class DeterministicQueryAnalyzer:
         for section, keywords in SECTION_KEYWORDS:
             if any(
                 re.search(
-                    rf"\b{re.escape(_fold(word))}(es|s)?\b", folded_query
+                    rf"\b{re.escape(fold_text(word))}(es|s)?\b", folded_query
                 )
                 for word in keywords
             ):
@@ -98,3 +102,16 @@ class DeterministicQueryAnalyzer:
     @staticmethod
     def _is_negative(folded_query: str) -> bool:
         return any(marker in folded_query for marker in _NEGATION_MARKERS)
+
+    @staticmethod
+    def _split_topics(folded_query: str) -> list[str]:
+        """Divide la consulta en frases temáticas por conjunciones.
+
+        Devuelve los temas separados (mínimo 3 caracteres) solo cuando hay más
+        de uno; si la consulta no combina temas, devuelve una lista vacía.
+        """
+        parts = _MULTI_TOPIC_SPLIT_RE.split(folded_query)
+        parts = [part.strip() for part in parts if len(part.strip()) >= 3]
+        if len(parts) < 2:
+            return []
+        return parts

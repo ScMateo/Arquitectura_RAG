@@ -111,3 +111,47 @@ def test_retrieve_applies_multi_author_filter_for_comparative_query() -> None:
 
     assert store.last_search is not None
     assert store.last_search["authors"] == names
+
+
+def test_retrieve_searches_per_topic_for_multi_topic_query() -> None:
+    normalizer = _SpyNormalizer()
+
+    class _TopicStore:
+        def __init__(self) -> None:
+            self.queries: list[str] = []
+
+        def search(
+            self,
+            query_text: str,
+            query_vector: list[float],
+            authors: tuple[str, ...] | None = None,
+            section: Section | None = None,
+            top_k: int = 20,
+        ) -> list[object]:
+            self.queries.append(query_text)
+            if query_text == "tema a":
+                return [
+                    make_chunk(content="compartido", author="Marta", section=Section.ARTICULOS),
+                    make_chunk(content="solo a", author="Marta", section=Section.PROYECTOS),
+                ]
+            return [
+                make_chunk(content="compartido", author="Marta", section=Section.ARTICULOS),
+                make_chunk(content="solo b", author="Carlos", section=Section.PROYECTOS),
+            ]
+
+        def list_authors(self) -> list[str]:
+            return []
+
+    store = _TopicStore()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(query_type=QueryType.GENERAL, topics=("tema a", "tema b"))
+    )
+    service = _build_service(normalizer, analyzer, store)  # type: ignore[arg-type]
+
+    result = service.retrieve("tema a y tema b")
+
+    assert store.queries == ["tema a", "tema b"]
+    # "compartido" se recupera en ambos temas pero solo aparece una vez.
+    contents = [chunk.content for chunk in result]
+    assert contents.count("compartido") == 1
+    assert set(contents) == {"compartido", "solo a", "solo b"}
