@@ -110,6 +110,26 @@ Solo se exige la API key del proveedor activo. El adaptador de Groq usa salida
 JSON validada con Pydantic y reintentos con retroceso exponencial que respetan
 el header `Retry-After`.
 
+### Optimización de tokens
+
+Para que cada pregunta gaste lo mínimo necesario, el pipeline hace la mayor
+parte del trabajo sin llamar al LLM:
+
+- **Analizador determinista de consultas** (`IQueryAnalyzer`): clasifica la
+  intención (nombre/s, sección, negación, multi-tema) por reglas sobre el índice
+  de investigadores, en vez de una llamada al LLM. Se elimina así una llamada por
+  pregunta.
+- **Recuperación multi-tema**: las consultas relacionales ("X y además Y") se
+  recuperan por cada tema y se re-ordenan por cobertura, manteniendo acotado el
+  contexto final (`top_k_final`).
+- **Cortocircuito sin contexto**: si no se recupera nada, se devuelve una
+  respuesta canónica sin gastar generación.
+- **Contabilidad de tokens**: `ChatResponse.usage` (y el evento `done` del
+  streaming) reporta `prompt_tokens` y `completion_tokens` de cada respuesta.
+
+El LLM solo interviene para generar la respuesta final a partir del contexto
+recuperado.
+
 ## Calidad y pruebas
 
 ```bash
