@@ -74,9 +74,17 @@ investigadores y solo cambia el formato (lista vs. tabla).
 - N = 10 casos; el proveedor alternativo Groq y el juez son el **mismo modelo**
   (`gpt-oss-120b`), por lo que existe sesgo de autopreferencia en las métricas
   de generación.
+- **Modelo de razonamiento.** `openai/gpt-oss-120b` es un modelo que "piensa"
+  antes de responder: los tokens de razonamiento cuentan dentro de
+  `completion_tokens` (≈ 500 por consulta). Esto encarece cada respuesta y
+  hace inviable acotar la salida con un `max_tokens` bajo (se consume en el
+  razonamiento y la respuesta queda vacía). Para minimizar tokens en producción
+  conviene evaluar un modelo **sin razonamiento** (p. ej. `qwen/qwen3.8-27b`) o
+  desactivar el razonamiento si el proveedor lo permite.
 - La corrida oficial de la tesis sigue fijada a `gemini-3.8-flash`; estas cifras
   son preliminares y de validación funcional.
 - El corpus sintético asigna el tema "salud pública" por presencia del término
   en el texto, incluido el **nombre de revista** ("Revista de Salud Pública"),
   lo que infla los autores relevantes de las consultas relacionales y penaliza
-  su correctitud. Corrección pendiente en `evaluation/corpus.py`.
+  su correctitud. Corregido en `evaluation/corpus.py` (las revistas de salud
+  solo se usan para artículos de ese tema).
