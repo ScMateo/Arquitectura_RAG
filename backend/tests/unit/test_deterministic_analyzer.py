@@ -25,11 +25,21 @@ def test_classifies_first_name_and_surname_as_specific() -> None:
     assert analysis.researcher_names == ("Laura Gómez Gómez",)
 
 
-def test_classifies_name_omitting_middle_name() -> None:
-    analysis = _analyzer().analyze("artículos de Carlos Hernández")
+def test_classifies_name_with_first_name_and_last_surname() -> None:
+    analysis = _analyzer().analyze("artículos de Carlos Martínez")
 
     assert analysis.query_type is QueryType.SPECIFIC
     assert analysis.researcher_names == ("Carlos Andrés Hernández Martínez",)
+
+
+def test_does_not_overmatch_names_sharing_first_name() -> None:
+    analyzer = DeterministicQueryAnalyzer(
+        ["María Camila Rodríguez Gómez", "María Camila Vargas Pérez"]
+    )
+
+    analysis = analyzer.analyze("formación de María Camila Rodríguez Gómez")
+
+    assert analysis.researcher_names == ("María Camila Rodríguez Gómez",)
 
 
 def test_does_not_match_bare_shared_surname() -> None:

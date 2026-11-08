@@ -48,3 +48,10 @@ def test_rerank_keeps_default_priority_when_query_has_no_section() -> None:
     social = make_chunk(section=Section.REDES_SOCIALES, score=0.99)
     result = WeightedReranker().rerank([social, articles], query="Háblame de esta investigadora")
     assert result[0] is articles
+
+
+def test_rerank_detects_plural_section_keyword() -> None:
+    proyectos = make_chunk(section=Section.PROYECTOS, score=0.10)
+    articulos = make_chunk(section=Section.ARTICULOS, score=0.99)
+    result = WeightedReranker().rerank([articulos, proyectos], query="¿Qué proyectos tiene?")
+    assert result[0] is proyectos

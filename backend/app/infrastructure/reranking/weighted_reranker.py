@@ -39,6 +39,9 @@ class WeightedReranker:
             return None
         lowered = query.lower()
         for section, keywords in SECTION_KEYWORDS:
-            if any(re.search(rf"\b{re.escape(word)}\b", lowered) for word in keywords):
+            if any(
+                re.search(rf"\b{re.escape(word)}(es|s)?\b", lowered)
+                for word in keywords
+            ):
                 return section
         return None

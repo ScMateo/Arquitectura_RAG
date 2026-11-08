@@ -68,23 +68,36 @@ class DeterministicQueryAnalyzer:
     def _match_names(self, folded_query: str) -> list[str]:
         """Return known names mentioned in the query.
 
-        A name matches when the query contains its first token and at least one
-        of its remaining tokens (middle names or surnames). This supports the
-        full name, "nombre + apellido" and "nombre + primer apellido", while
-        avoiding a bare shared surname ("Gómez"), which would be ambiguous.
+        Two levels, from most to least specific, to avoid over-matching shared
+        names/surnames:
+
+        1. Exact: every token of the name appears in the query (the full name,
+           as used by the evaluation corpus). Unambiguous.
+        2. Partial (only if no exact match): the first token and the *last*
+           surname both appear. Catches "nombre + apellido" without matching
+           names that only share a first name or a middle name.
         """
         query_words = set(re.findall(r"[a-záéíóúüñ0-9]+", folded_query))
-        matched: list[str] = []
-        for name, folded in zip(self._names, self._folded_names):
-            tokens = re.findall(r"[a-záéíóúüñ0-9]+", folded)
-            if not tokens:
-                continue
-            first, rest = tokens[0], tokens[1:]
-            if first not in query_words:
-                continue
-            if not rest or any(token in query_words for token in rest):
-                matched.append(name)
-        return matched
+
+        def _tokens(folded: str) -> list[str]:
+            return re.findall(r"[a-záéíóúüñ0-9]+", folded)
+
+        exact = [
+            name
+            for name, folded in zip(self._names, self._folded_names)
+            if (tokens := _tokens(folded)) and all(token in query_words for token in tokens)
+        ]
+        if exact:
+            return exact
+
+        return [
+            name
+            for name, folded in zip(self._names, self._folded_names)
+            if (tokens := _tokens(folded))
+            and len(tokens) >= 2
+            and tokens[0] in query_words
+            and tokens[-1] in query_words
+        ]
 
     @staticmethod
     def _match_sections(folded_query: str) -> list[Section]:
