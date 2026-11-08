@@ -65,6 +65,19 @@ class RetrievalService:
         """Analiza la consulta sin recuperar (útil para decidir cortocircuitos)."""
         return self._analyzer.analyze(self._normalizer.normalize(query))
 
+    def covers_query(self, query: str, chunks: list[Chunk]) -> bool:
+        """Indica si algún fragmento recuperado comparte términos con la consulta.
+
+        Se usa para el cortocircuito de preguntas negativas: si la consulta niega
+        algo y ningún fragmento menciona sus términos de contenido, se responde
+        sin gastar generación. Si la consulta no tiene términos de contenido,
+        devuelve True para no producir falsos negativos.
+        """
+        words = self._content_words(self._normalizer.normalize(query))
+        if not words:
+            return True
+        return any(self._coverage(chunk, words) > 0 for chunk in chunks)
+
     def _search_multi_topic(self, topics: tuple[str, ...], content_words: set[str]) -> list[Chunk]:
         """Recupera por cada tema y prioriza fragmentos que cubren varios temas.
 

@@ -50,6 +50,7 @@ class GroqAdapter:
         timeout_ms: int = 60000,
         analysis_temperature: float = 0.0,
         generation_temperature: float = 0.5,
+        max_tokens: int = 512,
         client: Any | None = None,
     ) -> None:
         self._client = client if client is not None else Groq(
@@ -60,6 +61,7 @@ class GroqAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
+        self._max_tokens = max_tokens
         self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
@@ -90,6 +92,7 @@ class GroqAdapter:
                 model=self._model,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=self._generation_temperature,
+                max_tokens=self._max_tokens,
             )
             self._record_usage(getattr(response, "usage", None))
             content = response.choices[0].message.content
@@ -127,6 +130,7 @@ class GroqAdapter:
             model=self._model,
             messages=[{"role": "user", "content": prompt}],
             temperature=self._generation_temperature,
+            max_tokens=self._max_tokens,
             stream=True,
             extra_body={"stream_options": {"include_usage": True}},
         )

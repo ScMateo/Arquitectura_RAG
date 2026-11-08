@@ -137,3 +137,43 @@ def test_execute_stream_short_circuits_when_no_context() -> None:
     assert events[0].content == INSUFFICIENT_ANSWER
     assert events[1].sources == []
     assert llm.prompts == []
+
+
+def test_execute_short_circuits_negative_query_without_coverage() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    llm = FakeLLMProvider(answer="respuesta")
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(
+            analysis=QueryAnalysis(query_type=QueryType.GENERAL, is_negative=True)
+        ),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[make_chunk(content="texto sin relación")]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    response = use_case.execute(ChatRequest(message="¿hay alguien en astrofísica?"))
+
+    assert response.answer == INSUFFICIENT_ANSWER
+    assert llm.prompts == []  # no se llamó al modelo
+
+
+def test_execute_generates_for_negative_query_with_coverage() -> None:
+    llm = FakeLLMProvider(answer="respuesta")
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(
+            analysis=QueryAnalysis(query_type=QueryType.GENERAL, is_negative=True)
+        ),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[make_chunk(content="grupo de astrofísica")]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    response = use_case.execute(ChatRequest(message="¿hay alguien en astrofísica?"))
+
+    assert response.answer == "respuesta"
+    assert llm.prompts  # sí se llamó al modelo

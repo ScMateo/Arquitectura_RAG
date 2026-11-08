@@ -30,8 +30,11 @@ class ChatUseCase:
         session_id = request.session_id or "default"
         history = self._conversation_store.get(session_id).messages
 
+        analysis = self._retrieval_service.analyze(request.message)
         chunks = self._retrieval_service.retrieve(request.message)
-        if chunks:
+        if chunks and not (
+            analysis.is_negative and not self._retrieval_service.covers_query(request.message, chunks)
+        ):
             answer = self._generation_service.generate(request.message, chunks, history)
             usage = self._generation_service.usage()
         else:
@@ -60,10 +63,15 @@ class ChatUseCase:
         session_id = request.session_id or "default"
         history = self._conversation_store.get(session_id).messages
 
+        analysis = self._retrieval_service.analyze(request.message)
         chunks = self._retrieval_service.retrieve(request.message)
         sources = [self._to_source_dto(chunk) for chunk in chunks]
 
-        if not chunks:
+        short_circuit = not chunks or (
+            analysis.is_negative
+            and not self._retrieval_service.covers_query(request.message, chunks)
+        )
+        if short_circuit:
             answer = INSUFFICIENT_ANSWER
             self._conversation_store.add_message(
                 session_id, Message(role=MessageRole.USER, content=request.message)

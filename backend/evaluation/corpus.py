@@ -119,7 +119,7 @@ _PROJECT_TEMPLATES = [
 ]
 
 _DOMAINS = [
-    "la salud",
+    "la gestión del conocimiento",
     "la educación",
     "la agricultura",
     "el sector financiero",
@@ -151,12 +151,19 @@ _POSITIONS = [
     "Coordinador de grupo de investigación",
 ]
 
-_JOURNALS = [
+_TECH_JOURNALS = [
     "Revista Colombiana de Ingeniería",
     "Revista de la Academia Colombiana de Ciencias",
     "Revista Facultad de Ingeniería",
     "Journal of Applied Research",
+]
+
+# Las revistas de salud solo se usan para artículos del tema "salud pública",
+# de modo que el término no se filtre como nombre de revista en artículos de
+# otros temas (evita ruido en la recuperación y en el re-ranking por cobertura).
+_HEALTH_JOURNALS = [
     "Revista de Salud Pública",
+    "Revista Panamericana de Salud Pública",
 ]
 
 _FEMALE_NAMES = [
@@ -325,7 +332,8 @@ def build_researchers(seed: int = 20261018) -> list[Researcher]:
             skill, domain = _sentence(theme, index + article_index, rng)
             template = _ARTICLE_TEMPLATES[(index + article_index) % len(_ARTICLE_TEMPLATES)]
             title = template.format(theme=theme, skill=skill, domain=domain)
-            journal = _JOURNALS[(index + article_index) % len(_JOURNALS)]
+            journals = _HEALTH_JOURNALS if theme == "salud pública" else _TECH_JOURNALS
+            journal = journals[(index + article_index) % len(journals)]
             year = 2012 + (index + article_index) % 13
             articles.append((theme, f"{title}. {journal}, {year}."))
 
