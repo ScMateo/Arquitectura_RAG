@@ -128,7 +128,8 @@ parte del trabajo sin llamar al LLM:
   streaming) reporta `prompt_tokens` y `completion_tokens` de cada respuesta.
 
 El LLM solo interviene para generar la respuesta final a partir del contexto
-recuperado.
+recuperado. La medición del ahorro de tokens y de la paridad de calidad está en
+`docs/RESULTADOS_OPTIMIZACION.md`.
 
 ## Calidad y pruebas
 

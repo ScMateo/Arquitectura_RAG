@@ -58,6 +58,17 @@ La **caché explícita** (declaración de un recurso de contenido en caché) se 
 
 El costo y la velocidad de respuesta dependen del modelo seleccionado. La elección del modelo de lenguaje en su versión ligera, documentada en la selección de herramientas, constituye en sí misma un método de optimización de costo y de latencia, al ofrecer un equilibrio entre desempeño y consumo de recursos. Las versiones de mayor capacidad quedan descartadas por su mayor costo, incompatible con las restricciones del proyecto.
 
+### 3.3 Clasificación Determinista de Consultas (sin LLM)
+
+La clasificación de la consulta (tipo, investigadores mencionados, sección solicitada, negación y combinación de temas) puede resolverse mediante **reglas deterministas** sobre el índice de investigadores, en lugar de una llamada al modelo de lenguaje.
+
+| Método | L1 | L2 | L4 | Decisión |
+|---|---|---|---|---|
+| Clasificación mediante LLM (salida estructurada) | Baja | Baja | Media | Descartado |
+| **Clasificación determinista (reglas + índice de autores)** | Alta | Alta | Adecuada | Seleccionado |
+
+Se selecciona la **clasificación determinista**. Se elimina una llamada completa al LLM por consulta (de dos a una en el flujo de producción, de tres a dos con juez), reduciendo el costo (criterio L2) y la latencia (criterio L1). La detección de nombres se hace por coincidencia con el índice de autores (matching exacto, con tolerancia a acentos y a la omisión del apellido materno), y la detección de sección, negación y multi-tema por palabras clave; la calidad de la clasificación se mantiene porque el dominio es cerrado (los investigadores son un conjunto finito y conocido). El efecto medido se reporta en `RESULTADOS_OPTIMIZACION.md`.
+
 ## 4. Optimización de la Fiabilidad
 
 ### 4.1 Reintentos con Espera Progresiva
@@ -91,7 +102,7 @@ La calidad y la estabilidad de la respuesta dependen de los parámetros de muest
 
 ### 5.2 Salida Estructurada
 
-La clasificación de consultas se formaliza mediante una **salida estructurada**, en la que el modelo devuelve una respuesta conforme a un esquema predefinido en lugar de texto libre. Este método mejora la confiabilidad de la clasificación (criterio L4) al eliminar la interpretación de texto libre, y se integra en la capa de acceso al modelo de lenguaje.
+La clasificación de consultas se formaliza mediante una **salida estructurada**, en la que el modelo devuelve una respuesta conforme a un esquema predefinido en lugar de texto libre. Este método mejora la confiabilidad de la clasificación (criterio L4) al eliminar la interpretación de texto libre, y se integra en la capa de acceso al modelo de lenguaje. **Nota de evolución:** con la adopción de la clasificación determinista (véase §3.3), esta salida estructurada dejó de invocarse en el flujo normal y se conserva como respaldo ante consultas ambiguas.
 
 ## 6. Resumen de las Decisiones
 
@@ -101,6 +112,7 @@ La clasificación de consultas se formaliza mediante una **salida estructurada**
 | Latencia | Limitación del contexto a los fragmentos relevantes | L1, L2, L4 |
 | Costo | Caché implícita del prefijo del sistema | L1, L2 |
 | Costo | Modelo en versión ligera | L2 |
+| Costo | Clasificación determinista de consultas (sin LLM) | L1, L2 |
 | Fiabilidad | Reintentos con espera exponencial | L3 |
 | Fiabilidad | Límite de tiempo y respaldo local | L3 |
 | Calidad | Parámetros de generación por tarea | L4 |
