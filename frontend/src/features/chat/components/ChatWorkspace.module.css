@@ -1,0 +1,21 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--source-width);
+  flex: 1;
+  min-height: 0;
+}
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fafbf9;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}

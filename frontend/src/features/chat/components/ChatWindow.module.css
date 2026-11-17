@@ -1,0 +1,60 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.scroll {
+  width: min(100%, 800px);
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  padding: 22px 24px 44px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #cbd9d0 transparent;
+  scrollbar-width: thin;
+}
+
+.emptyWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 0;
+}
+
+.examples {
+  display: grid;
+  gap: 8px;
+}
+
+.example {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  background: #fff;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.example:hover {
+  border-color: var(--green);
+  color: var(--green-deep);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .scroll {
+    padding: 18px 14px 30px;
+  }
+}

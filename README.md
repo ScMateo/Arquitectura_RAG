@@ -13,9 +13,9 @@ un buscador tradicional.
 | Herramienta | Versión usada | Necesaria para |
 |---|---|---|
 | Python | 3.12 | Backend, ingesta y evaluación |
-| Docker + Docker Compose | Docker 29.x | Base vectorial Qdrant |
+| Docker + Docker Compose | Docker 29.x | Stack completo o solo Qdrant |
 | Clave de API de Google (Gemini) o de Groq | — | Clasificación y generación (LLM) |
-| Node.js | 18+ (opcional) | Frontend (aún no implementado) |
+| Node.js | 18.19+ (desarrollo) | Frontend con Vite |
 
 Recursos: ~2 GB de RAM libre (el modelo de embeddings `multilingual-e5-base`
 corre en CPU).
@@ -36,33 +36,78 @@ Arquitectura_RAG/
 ├── scripts/
 │   ├── index.py             # CLI de indexación de un CSV
 │   └── evaluate.py          # CLI del harness de evaluación
-├── frontend/                # Frontend (pendiente, Fase 5)
-└── docker-compose.yml       # Qdrant
+├── frontend/                # React 19 + Vite + TypeScript (Fase 5)
+│   ├── src/
+│   │   ├── components/layout|ui/
+│   │   ├── features/chat/{components,hooks,services}/
+│   │   ├── types/ | utils/
+│   │   └── App.tsx | main.tsx
+│   ├── Dockerfile           # build multi-etapa + nginx
+│   └── nginx.conf
+└── docker-compose.yml       # Qdrant + backend + frontend
 ```
 
-## Inicio rápido (WSL/Linux/macOS)
+## Inicio rápido
+
+### Modo demo: todo con Docker
 
 ```bash
-# 1. Clonar el repositorio
 git clone https://github.com/ScMateo/Arquitectura_RAG.git
 cd Arquitectura_RAG
 
-# 2. Levantar Qdrant (base vectorial)
-docker compose up -d          # quedará en http://localhost:6333
+# Configura el proveedor del LLM y su API key
+cp .env.example .env
 
-# 3. Entorno de Python
+# Levanta Qdrant + backend + frontend ya compilado
+docker compose up -d --build
+```
+
+| Servicio | URL |
+|---|---|
+| Frontend | http://localhost:8081 (`FRONTEND_PORT` para cambiarlo) |
+| API y Swagger | http://localhost:8000/docs |
+| Qdrant | http://localhost:6333/dashboard |
+
+El primer arranque descarga el modelo de embeddings (~1.1 GB) en el volumen
+`hf_cache`; las ejecuciones siguientes lo reutilizan. Para detener el stack:
+`docker compose down` (usa `-v` solo si quieres borrar también índice y caché).
+
+> El compose usa `QDRANT_COLLECTION=cvlac_eval` (corpus de prueba de 50
+> investigadores). Cámbialo cuando el corpus real esté indexado.
+
+**El volumen de Qdrant arranca vacío.** Antes de la primera consulta hay que
+indexar el corpus una sola vez (desde la raíz, con el entorno de Python del paso
+de desarrollo):
+
+```bash
+# Genera el CSV del corpus de prueba (50 investigadores)
+PYTHONPATH=backend python -m evaluation.corpus
+
+# Lo indexa en la colección que consume el backend
+QDRANT_COLLECTION=cvlac_eval PYTHONPATH=backend \
+  python scripts/index.py data/processed/eval_corpus.csv
+
+# Corpus real (cuando exista): usa la colección cvlac_researchers
+PYTHONPATH=backend python scripts/index.py "Nueva informacion/investigadores_lote.csv"
+```
+
+### Modo desarrollo: Vite con recarga en caliente
+
+```bash
+# 1. Base vectorial
+docker compose up -d qdrant
+
+# 2. Backend
 python3.12 -m venv venv
 source venv/bin/activate
 pip install -r backend/requirements.txt
-
-# 4. Configuración (copia .env.example, elige LLM_PROVIDER y define su API key)
 cp .env.example .env
-
-# 5. Indexar un CSV conforme al contrato de datos
-PYTHONPATH=backend python scripts/index.py data/sample/investigadores.csv
-
-# 6. Arrancar el backend
 PYTHONPATH=backend python -m uvicorn app.main:app --reload --port 8000
+
+# 3. Frontend (en otra terminal)
+cd frontend
+npm install
+npm run dev        # http://localhost:5173, proxy /api -> localhost:8000
 ```
 
 > En Windows (PowerShell) usa `py -3.12 -m venv venv`, activa con
@@ -88,6 +133,31 @@ curl -X POST http://localhost:8000/api/chat \
 | `POST` | `/api/chat/stream` | Igual que `/api/chat` pero en *streaming* (SSE) |
 
 Cuerpo de las peticiones de chat: `{"message": "...", "session_id": "opcional"}`.
+
+### Frontend
+
+Aplicación React 19 + TypeScript + Vite. Consume `/api/chat/stream` (SSE) y cae
+a `/api/chat` si el stream falla antes de emitir tokens.
+
+- **Respuestas:** Markdown saneado con `react-markdown` + `rehype-sanitize`.
+- **Fuentes:** tarjetas con autor, sección, extracto y enlace directo a la hoja
+  de vida (HU-03 y HU-10), siempre con `rel="noopener noreferrer"`.
+- **Historial:** conversaciones en `localStorage` (máximo 20) y un `session_id`
+  propio por conversación.
+- **Estados:** carga, streaming con botón de detener, error con reintento,
+  respuesta insuficiente y estado vacío con preguntas de ejemplo.
+- **Diseño:** identidad visual del mockup, fuentes autoalojadas con
+  `@fontsource`, responsive y accesible (foco, `aria-live`,
+  `prefers-reduced-motion`).
+
+```bash
+cd frontend
+npm run dev        # desarrollo en http://localhost:5173
+npm run build      # verificación de tipos + build de producción
+npm run lint
+npm test           # Vitest + Testing Library
+npm run coverage
+```
 
 ### Proveedor del LLM
 
@@ -140,6 +210,9 @@ cd backend && python -m pytest && cd ..
 # Lint y tipado (desde la raíz)
 ruff check backend/app backend/evaluation
 cd backend && mypy app evaluation && cd ..
+
+# Frontend (desde frontend/)
+npm run lint && npm run build && npm test
 ```
 
 Las pruebas de integración requieren un Qdrant en ejecución y se omiten
@@ -201,4 +274,6 @@ mínimo; `backend/evaluation/corpus.py` genera el corpus sintético de evaluaci�
   `.env.example` como plantilla.
 - Todo PR debe referenciar una Historia de Usuario (HU) y pasar
   `ruff`, `mypy` y `pytest` (checklist en `docs/REGLAS_PROYECTO.md` §11).
-- El frontend (`frontend/`) todavía no está implementado (Fase 5).
+- El historial del backend vive en memoria por `session_id`: al reiniciar el
+  servicio se pierde el contexto conversacional, aunque el frontend conserve la
+  transcripción en `localStorage`.
