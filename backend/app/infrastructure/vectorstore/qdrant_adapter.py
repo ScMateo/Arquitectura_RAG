@@ -25,6 +25,10 @@ _SPARSE = "sparse"
 # HU-05). List fields use the same schema and are matched with MatchAny.
 _PAYLOAD_INDEXES = ("author", "section", "researcher_id", "departamentos", "grupos")
 
+# Qdrant rejects JSON payloads above 32 MB. Real chunks average ~19 KB with the
+# metadata payload, so 128 points stay around 2.5 MB per request.
+_UPSERT_BATCH_SIZE = 128
+
 
 class QdrantAdapter:
     """Almacena y busca fragmentos en Qdrant (denso o híbrido)."""
@@ -60,7 +64,11 @@ class QdrantAdapter:
             )
             for index, (chunk, vector) in enumerate(zip(chunks, vectors))
         ]
-        self._client.upsert(collection_name=self._collection, points=points)
+        for start in range(0, len(points), _UPSERT_BATCH_SIZE):
+            self._client.upsert(
+                collection_name=self._collection,
+                points=points[start : start + _UPSERT_BATCH_SIZE],
+            )
 
     def search(
         self,

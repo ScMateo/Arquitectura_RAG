@@ -54,6 +54,26 @@ def test_add_creates_keyword_payload_indexes(adapter: QdrantAdapter, qdrant_url:
     assert {"author", "section", "researcher_id", "departamentos", "grupos"} <= set(schema)
 
 
+def test_add_batches_upserts_to_stay_under_request_limit(
+    adapter: QdrantAdapter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = adapter._client.upsert
+    calls: list[int] = []
+
+    def counting_upsert(*args, **kwargs):
+        calls.append(len(kwargs["points"]))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(adapter._client, "upsert", counting_upsert)
+    count = 200
+    chunks = [make_chunk(content=f"c{index}", author="Ana") for index in range(count)]
+
+    adapter.add(chunks, [[1.0, 0.0, 0.0]] * count)
+
+    assert sum(calls) == count
+    assert len(calls) > 1
+
+
 def test_add_and_search_roundtrip(adapter: QdrantAdapter) -> None:
     chunks = [
         make_chunk(content="uno", author="Ana"),
