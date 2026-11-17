@@ -27,11 +27,14 @@ services:
       # Muestra real de 100 hojas de vida. Cambiar a cvlac_researchers cuando
       # el corpus completo esté indexado.
       QDRANT_COLLECTION: cvlac_real_sample
+      # Metadatos opcionales; si el CSV no existe, la API arranca sin ellos.
+      CVLAC_METADATA_CSV: /app/data/processed/real_sample_100_metadata.csv
       HF_HOME: /models
     ports:
       - "8000:8000"
     volumes:
       - hf_cache:/models
+      - ./data/processed:/app/data/processed:ro
     depends_on:
       qdrant:
         condition: service_healthy

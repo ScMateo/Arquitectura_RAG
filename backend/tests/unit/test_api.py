@@ -1,10 +1,13 @@
 """Unit tests for the HTTP layer (endpoint contract with an overridden use case)."""
 
 from collections.abc import Iterator
+from types import SimpleNamespace
 
 import pytest
 from app.application.dto.chat import ChatResponse, ChatStreamEvent, SourceDTO
 from fastapi.testclient import TestClient
+
+from app.api import dependencies
 
 
 class _FakeUseCase:
@@ -74,6 +77,22 @@ def test_chat_returns_answer_and_sources(client: TestClient) -> None:
 def test_chat_requires_message_field(client: TestClient) -> None:
     response = client.post("/api/chat", json={})
     assert response.status_code == 422
+
+
+def test_metadata_provider_is_none_when_csv_is_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path
+) -> None:
+    dependencies._get_metadata_provider.cache_clear()
+    monkeypatch.setattr(
+        dependencies,
+        "get_settings",
+        lambda: SimpleNamespace(metadata_csv_path=str(tmp_path / "missing.csv")),
+    )
+
+    try:
+        assert dependencies._get_metadata_provider() is None
+    finally:
+        dependencies._get_metadata_provider.cache_clear()
 
 
 def test_chat_stream_emits_sse_events(client: TestClient) -> None:

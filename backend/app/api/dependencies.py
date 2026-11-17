@@ -4,6 +4,7 @@ Wires the adapters, services and use cases into singletons.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from app.application.services.generation_service import GenerationService
 from app.application.services.retrieval_service import RetrievalService
@@ -64,6 +65,10 @@ def _get_metadata_provider() -> IMetadataProvider | None:
     # opcional: sin el CSV, el índice funciona sin enriquecimiento.
     settings = get_settings()
     if not settings.metadata_csv_path:
+        return None
+    # The CSV is optional (and gitignored): a missing file must not prevent the
+    # API from starting, it only disables affiliation enrichment.
+    if not Path(settings.metadata_csv_path).is_file():
         return None
     return CsvMetadataRepository(settings.metadata_csv_path)
 
