@@ -8,7 +8,12 @@ import re
 from collections.abc import Sequence
 
 from ...domain.entities.chunk import Chunk
+
+# Real CvLAC profiles can have single fields well above the csv module default
+# of 128 KB (long publication/project lists), so raise the global limit.
+csv.field_size_limit(10**9)
 from ...domain.interfaces.chunker import IChunker
+from ...domain.interfaces.metadata_provider import IMetadataProvider
 from ...domain.interfaces.normalizer import INormalizer
 from ...domain.value_objects.cvlac_url import CvLACUrl
 from ...domain.value_objects.section import Section
@@ -28,10 +33,12 @@ class CsvIngestor:
         cleaner: Cleaner,
         normalizer: INormalizer,
         chunker: IChunker,
+        metadata_provider: IMetadataProvider | None = None,
     ) -> None:
         self._cleaner = cleaner
         self._normalizer = normalizer
         self._chunker = chunker
+        self._metadata_provider = metadata_provider
 
     def ingest(self, csv_path: str) -> Sequence[Chunk]:
         chunks: list[Chunk] = []
@@ -45,11 +52,24 @@ class CsvIngestor:
 
     def _process_row(self, row: dict[str, str]) -> list[Chunk]:
         url = CvLACUrl((row.get("url_cvlac") or "").strip())
+        metadata = (
+            self._metadata_provider.get(url.researcher_id)
+            if self._metadata_provider is not None
+            else None
+        )
         sections = {
             section: (row.get(section.value) or "").strip()
             for section in Section
         }
-        author = self._extract_name(sections[Section.IDENTIFICACION])
+        # The metadata name is canonical; the identification field is only a
+        # fallback because real profiles may prefix it with evaluator notices.
+        author = (
+            metadata.name
+            if metadata is not None and metadata.name
+            else self._extract_name(sections[Section.IDENTIFICACION])
+        )
+        departamentos = metadata.departamentos if metadata is not None else ()
+        grupos = metadata.grupos if metadata is not None else ()
 
         chunks: list[Chunk] = []
         for section, raw_content in sections.items():
@@ -64,6 +84,9 @@ class CsvIngestor:
                         author=author,
                         section=section,
                         url=url,
+                        researcher_id=url.researcher_id,
+                        departamentos=departamentos,
+                        grupos=grupos,
                     )
                 )
         return chunks

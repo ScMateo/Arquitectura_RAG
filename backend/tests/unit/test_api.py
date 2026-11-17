@@ -3,9 +3,8 @@
 from collections.abc import Iterator
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.application.dto.chat import ChatResponse, ChatStreamEvent, SourceDTO
+from fastapi.testclient import TestClient
 
 
 class _FakeUseCase:
@@ -61,7 +60,15 @@ def test_chat_returns_answer_and_sources(client: TestClient) -> None:
     body = response.json()
     assert body["answer"] == "eco: hola"
     assert body["sources"][0]["author"] == "Autor Uno"
-    assert set(body["sources"][0]) == {"author", "section", "url", "excerpt"}
+    assert set(body["sources"][0]) == {
+        "author",
+        "section",
+        "url",
+        "excerpt",
+        "researcher_id",
+        "departamentos",
+        "grupos",
+    }
 
 
 def test_chat_requires_message_field(client: TestClient) -> None:

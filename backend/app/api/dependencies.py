@@ -10,6 +10,7 @@ from app.application.services.retrieval_service import RetrievalService
 from app.application.use_cases.chat_use_case import ChatUseCase
 from app.core.config import get_settings
 from app.domain.interfaces.llm_provider import ILLMProvider
+from app.domain.interfaces.metadata_provider import IMetadataProvider
 from app.domain.interfaces.query_analyzer import IQueryAnalyzer
 from app.infrastructure.analysis import DeterministicQueryAnalyzer
 from app.infrastructure.conversation import InMemoryConversationStore
@@ -22,6 +23,7 @@ from app.infrastructure.ingestion import (
     LogicalUnitChunker,
 )
 from app.infrastructure.llm import build_llm_provider
+from app.infrastructure.repositories.metadata_repository import CsvMetadataRepository
 from app.infrastructure.reranking import WeightedReranker
 from app.infrastructure.vectorstore import QdrantAdapter
 
@@ -57,10 +59,30 @@ def _get_llm_provider() -> ILLMProvider:
 
 
 @lru_cache
+def _get_metadata_provider() -> IMetadataProvider | None:
+    # Metadatos de afiliación (departamento/grupo) unidos por cod_rh. Es
+    # opcional: sin el CSV, el índice funciona sin enriquecimiento.
+    settings = get_settings()
+    if not settings.metadata_csv_path:
+        return None
+    return CsvMetadataRepository(settings.metadata_csv_path)
+
+
+@lru_cache
 def _get_query_analyzer() -> IQueryAnalyzer:
     # Analizador determinista: clasifica por reglas (nombres + secciones +
-    # negación) sin gastar tokens del LLM. Los nombres salen del propio índice.
-    return DeterministicQueryAnalyzer(_get_vector_store().list_authors())
+    # negación) sin gastar tokens del LLM. Con metadatos, los nombres salen del
+    # CSV (barato) en lugar del scroll completo de la colección vectorial.
+    provider = _get_metadata_provider()
+    if provider is not None:
+        names = [
+            metadata.name
+            for metadata in provider.list_researchers()
+            if metadata.name
+        ]
+    else:
+        names = _get_vector_store().list_authors()
+    return DeterministicQueryAnalyzer(names)
 
 
 @lru_cache
@@ -94,7 +116,7 @@ def get_indexer() -> Indexer:
     cleaner = Cleaner()
     normalizer = AcronymNormalizer()
     chunker = LogicalUnitChunker(max_chunk_size=settings.chunk_size)
-    ingestor = CsvIngestor(cleaner, normalizer, chunker)
+    ingestor = CsvIngestor(cleaner, normalizer, chunker, _get_metadata_provider())
     return Indexer(
         ingestor=ingestor,
         embedding_provider=_get_embedding_provider(),

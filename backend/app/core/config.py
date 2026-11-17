@@ -66,6 +66,14 @@ class Settings(BaseSettings):
         alias="QDRANT_COLLECTION",
         description="Nombre de la colección vectorial.",
     )
+    metadata_csv_path: str | None = Field(
+        default=None,
+        alias="CVLAC_METADATA_CSV",
+        description=(
+            "CSV complementario con departamento/grupo por cod_rh. Opcional: "
+            "si falta, el índice no se enriquece con afiliación."
+        ),
+    )
 
     # --- Embeddings ---
     embedding_model_name: str = Field(

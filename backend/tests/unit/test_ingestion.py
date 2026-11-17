@@ -4,12 +4,14 @@ import csv
 from collections.abc import Sequence
 
 from app.domain.entities.chunk import Chunk
+from app.domain.value_objects.researcher_metadata import ResearcherMetadata
 from app.domain.value_objects.section import Section
 from app.infrastructure.ingestion.chunker import LogicalUnitChunker
 from app.infrastructure.ingestion.cleaner import Cleaner
 from app.infrastructure.ingestion.indexer import Indexer
 from app.infrastructure.ingestion.ingestor import CsvIngestor
 from app.infrastructure.ingestion.normalizer import AcronymNormalizer
+
 from tests.helpers import FakeEmbeddingProvider, FakeVectorStore, make_chunk
 
 
@@ -138,3 +140,91 @@ def test_indexer_embeds_and_stores() -> None:
     assert len(vector_store.added_chunks) == 2
     assert len(vector_store.added_vectors) == 2
     assert embeddings.document_calls == [["a", "bb"]]
+
+
+# --- Metadata enrichment (cod_rh join) ---
+
+
+class _StubMetadataProvider:
+    def __init__(self, entries: dict[str, ResearcherMetadata]) -> None:
+        self._entries = entries
+
+    def get(self, researcher_id: str) -> ResearcherMetadata | None:
+        return self._entries.get(researcher_id)
+
+    def list_researchers(self) -> list[ResearcherMetadata]:
+        return list(self._entries.values())
+
+
+def _cv_url(cod_rh: str) -> str:
+    return (
+        "https://scienti.minciencias.gov.co/cvlac/visualizador/"
+        f"generarCurriculoCv.do?cod_rh={cod_rh}"
+    )
+
+
+def test_csv_ingestor_uses_metadata_name_and_affiliations(tmp_path) -> None:
+    path = tmp_path / "investigadores.csv"
+    _write_csv(
+        path,
+        ["identificacion", "articulos", "url_cvlac"],
+        [["Nombre JUAN PEREZ Nacionalidad Colombiana", "Uno.", _cv_url("0001")]],
+    )
+    provider = _StubMetadataProvider(
+        {
+            "0001": ResearcherMetadata(
+                researcher_id="0001",
+                name="Juan Pérez",
+                departamentos=("META",),
+                grupos=("Grupo X",),
+            )
+        }
+    )
+    ingestor = CsvIngestor(Cleaner(), AcronymNormalizer(), LogicalUnitChunker(), provider)
+
+    chunks = ingestor.ingest(str(path))
+
+    article = next(chunk for chunk in chunks if chunk.section is Section.ARTICULOS)
+    assert article.author == "Juan Pérez"
+    assert article.researcher_id == "0001"
+    assert article.departamentos == ("META",)
+    assert article.grupos == ("Grupo X",)
+
+
+def test_csv_ingestor_handles_fields_above_csv_default_limit(tmp_path) -> None:
+    path = tmp_path / "large.csv"
+    _write_csv(
+        path,
+        ["identificacion", "articulos", "url_cvlac"],
+        [
+            [
+                "Nombre Luis Grande Nacionalidad Colombiana",
+                "Articulo. " * 20000,
+                _cv_url("0003"),
+            ]
+        ],
+    )
+
+    chunks = CsvIngestor(Cleaner(), AcronymNormalizer(), LogicalUnitChunker()).ingest(
+        str(path)
+    )
+
+    assert any(chunk.section is Section.ARTICULOS for chunk in chunks)
+
+
+def test_csv_ingestor_extracts_researcher_id_without_metadata(tmp_path) -> None:
+    path = tmp_path / "investigadores.csv"
+    _write_csv(
+        path,
+        ["identificacion", "articulos", "url_cvlac"],
+        [["Nombre Ana Gomez Nacionalidad Colombiana", "Dos.", _cv_url("0002")]],
+    )
+
+    chunks = CsvIngestor(Cleaner(), AcronymNormalizer(), LogicalUnitChunker()).ingest(
+        str(path)
+    )
+
+    article = next(chunk for chunk in chunks if chunk.section is Section.ARTICULOS)
+    assert article.researcher_id == "0002"
+    assert article.departamentos == ()
+    assert article.grupos == ()

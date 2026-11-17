@@ -109,4 +109,7 @@ class ChatUseCase:
             section=chunk.section.value,
             url=chunk.url.value,
             excerpt=chunk.content,
+            researcher_id=chunk.researcher_id,
+            departamentos=list(chunk.departamentos),
+            grupos=list(chunk.grupos),
         )

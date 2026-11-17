@@ -2,18 +2,31 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ...domain.value_objects.token_usage import TokenUsage
 
 
 class SourceDTO(BaseModel):
-    """Fuente citada en la respuesta (HU-10)."""
+    """Fuente citada en la respuesta (HU-10).
+
+    Attributes:
+        author: Nombre del investigador.
+        section: Sección de la hoja de vida.
+        url: Enlace directo a CvLAC (HU-03).
+        excerpt: Extracto del fragmento empleado.
+        researcher_id: Identificador estable del investigador (``cod_rh``).
+        departamentos: Departamentos de afiliación.
+        grupos: Grupos de investigación de afiliación.
+    """
 
     author: str
     section: str
     url: str
     excerpt: str
+    researcher_id: str = ""
+    departamentos: list[str] = Field(default_factory=list)
+    grupos: list[str] = Field(default_factory=list)
 
 
 class ChatRequest(BaseModel):

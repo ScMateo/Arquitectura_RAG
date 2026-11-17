@@ -198,8 +198,10 @@ class QdrantAdapter:
 
     @staticmethod
     def _point_id(chunk: Chunk) -> str:
-        # Deterministic ID so re-indexing is idempotent.
-        key = f"{chunk.author}:{chunk.section.value}:{chunk.content}"
+        # Deterministic ID so re-indexing is idempotent. The stable identity is
+        # cod_rh when available: author names are ambiguous (homonyms).
+        identity = chunk.researcher_id or chunk.author
+        key = f"{identity}:{chunk.section.value}:{chunk.content}"
         return str(uuid.uuid5(uuid.NAMESPACE_DNS, key))
 
     @staticmethod
@@ -209,6 +211,9 @@ class QdrantAdapter:
             "author": chunk.author,
             "section": chunk.section.value,
             "url": chunk.url.value,
+            "researcher_id": chunk.researcher_id,
+            "departamentos": list(chunk.departamentos),
+            "grupos": list(chunk.grupos),
         }
 
     @staticmethod
@@ -220,4 +225,7 @@ class QdrantAdapter:
             section=Section(payload["section"]),
             url=CvLACUrl(payload["url"]),
             score=point.score,
+            researcher_id=payload.get("researcher_id", ""),
+            departamentos=tuple(payload.get("departamentos") or ()),
+            grupos=tuple(payload.get("grupos") or ()),
         )
