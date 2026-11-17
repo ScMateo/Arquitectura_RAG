@@ -24,8 +24,9 @@ services:
       - .env
     environment:
       QDRANT_URL: http://qdrant:6333
-      # Corpus de prueba (50 investigadores). Cambiar al índice real cuando exista.
-      QDRANT_COLLECTION: cvlac_eval
+      # Muestra real de 100 hojas de vida. Cambiar a cvlac_researchers cuando
+      # el corpus completo esté indexado.
+      QDRANT_COLLECTION: cvlac_real_sample
       HF_HOME: /models
     ports:
       - "8000:8000"

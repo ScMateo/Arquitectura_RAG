@@ -73,8 +73,9 @@ El primer arranque descarga el modelo de embeddings (~1.1 GB) en el volumen
 `hf_cache`; las ejecuciones siguientes lo reutilizan. Para detener el stack:
 `docker compose down` (usa `-v` solo si quieres borrar también índice y caché).
 
-> El compose usa `QDRANT_COLLECTION=cvlac_eval` (corpus de prueba de 50
-> investigadores). Cámbialo cuando el corpus real esté indexado.
+> El compose usa `QDRANT_COLLECTION=cvlac_real_sample` (muestra real de 100
+> hojas de vida). Cambia a `cvlac_researchers` cuando el corpus completo esté
+> indexado; `cvlac_eval` se conserva para comparar contra el corpus sintético.
 
 **El volumen de Qdrant arranca vacío.** Antes de la primera consulta hay que
 indexar el corpus una sola vez (desde la raíz, con el entorno de Python del paso
