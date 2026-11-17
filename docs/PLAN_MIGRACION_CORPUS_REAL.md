@@ -366,17 +366,26 @@ Registro del avance real sobre la muestra estratificada de 100 hojas de vida.
 
 | Fase | Estado | Evidencia |
 |---|---|---|
-| 0. Muestra y línea base | Completada | `scripts/sample_corpus.py`, `data/processed/real_sample_100.csv` (100 `cod_rh`, 26 departamentos, casos borde), 2.109 fragmentos |
+| 0. Muestra y línea base | Completada | `cvlac_real_sample`: 2.108 puntos, 100 `researcher_id`, 100 autores, 5 índices de payload; consultas específicas, generales y negativas verificadas; una respuesta real con 4 fuentes y 1.338 tokens de prompt |
 | 1. Metadatos e identidad | Completada | `Chunk.researcher_id/departamentos/grupos`, `CsvMetadataRepository`, payload e índices en Qdrant, índice de nombres sin scroll |
-| 2. Recuperación y tokens | Parcial | Filtro por sección (incluido `articulos` explícito), presupuesto `max_context_tokens`, señal `sufficient`, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
+| 2. Recuperación y tokens | Parcial | Filtro por sección (incluido `articulos` explícito), presupuesto `max_context_tokens`, señal `sufficient`, rechazo fuera de dominio sin generar, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
 | 3. Corpus completo | Parcial | `Indexer` y `QdrantAdapter` ya trabajan por lotes (memoria acotada y upsert < 32 MB). Falta GPU/snapshot y reanudación por `cod_rh` |
 | 4. Frontend | Completada en lo esencial | `sufficient`, afiliaciones, citas `[n]`, 429, tokens/latencia y `ErrorBoundary`. Pendiente: colapsar fuentes |
 | 5. Validación de calidad | Bloqueada | Cuota gratuita del LLM y anotación humana pendiente |
 
-Verificación local de la muestra: 2.109 fragmentos, 100 `researcher_id`, 100
+Verificación local de la muestra: 2.108 puntos, 100 `researcher_id`, 100
 autores y todas las filas con departamento y grupo. La colección de trabajo es
 `cvlac_real_sample`; `cvlac_eval` se conserva para comparar contra el corpus
-sintético.
+sintético. La diferencia entre 2.109 fragmentos y 2.108 puntos es un fragmento
+duplicado exacto de la misma hoja y sección, colapsado por el `_point_id`
+determinista.
+
+Consultas verificadas contra el índice real: proyectos de una investigadora (4
+fuentes, solo sección `proyectos`), formación académica (1 fuente), tema general
+(15 fuentes heterogéneas), negativa explícita y pregunta fuera de dominio
+("capital de Francia"), ambas cortocircuitadas sin llamar al LLM. Una respuesta
+real de Groq devolvió 11 proyectos citando 4 fragmentos, con
+`sufficient=True` y 1.338 tokens de prompt.
 
 Hallazgo de escala durante la primera indexación: enviar los 2.109 puntos en un
 solo `upsert` produjo un HTTP 400 porque el cuerpo JSON superaba el límite de
