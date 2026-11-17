@@ -368,8 +368,8 @@ Registro del avance real sobre la muestra estratificada de 100 hojas de vida.
 |---|---|---|
 | 0. Muestra y línea base | Completada | `scripts/sample_corpus.py`, `data/processed/real_sample_100.csv` (100 `cod_rh`, 26 departamentos, casos borde), 2.109 fragmentos |
 | 1. Metadatos e identidad | Completada | `Chunk.researcher_id/departamentos/grupos`, `CsvMetadataRepository`, payload e índices en Qdrant, índice de nombres sin scroll |
-| 2. Recuperación y tokens | Parcial | Filtro por sección, presupuesto `max_context_tokens`, señal `sufficient`, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
-| 3. Corpus completo | Pendiente | Requiere GPU + snapshot; el `Indexer` aún no es reanudable por lotes |
+| 2. Recuperación y tokens | Parcial | Filtro por sección (incluido `articulos` explícito), presupuesto `max_context_tokens`, señal `sufficient`, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
+| 3. Corpus completo | Parcial | `Indexer` y `QdrantAdapter` ya trabajan por lotes (memoria acotada y upsert < 32 MB). Falta GPU/snapshot y reanudación por `cod_rh` |
 | 4. Frontend | Completada en lo esencial | `sufficient`, afiliaciones, citas `[n]`, 429, tokens/latencia y `ErrorBoundary`. Pendiente: colapsar fuentes |
 | 5. Validación de calidad | Bloqueada | Cuota gratuita del LLM y anotación humana pendiente |
 
@@ -377,6 +377,12 @@ Verificación local de la muestra: 2.109 fragmentos, 100 `researcher_id`, 100
 autores y todas las filas con departamento y grupo. La colección de trabajo es
 `cvlac_real_sample`; `cvlac_eval` se conserva para comparar contra el corpus
 sintético.
+
+Hallazgo de escala durante la primera indexación: enviar los 2.109 puntos en un
+solo `upsert` produjo un HTTP 400 porque el cuerpo JSON superaba el límite de
+32 MB de Qdrant. La ingesta ahora intercala embedding y upsert por lotes
+(128–256 fragmentos), lo que acota la memoria y mantiene cada petición bajo el
+límite.
 
 ## 13. Referencias
 
