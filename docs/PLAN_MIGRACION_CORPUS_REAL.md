@@ -387,6 +387,13 @@ fuentes, solo sección `proyectos`), formación académica (1 fuente), tema gene
 real de Groq devolvió 11 proyectos citando 4 fragmentos, con
 `sufficient=True` y 1.338 tokens de prompt.
 
+El stack Docker se reconstruyó con el código nuevo y consume la misma colección:
+el snapshot de `cvlac_real_sample` (23 MB) se importó en el Qdrant del compose.
+La API en contenedor devuelve `sufficient=false` y `sources=[]` para la pregunta
+fuera de dominio, y `sufficient=true` con 4 fuentes y afiliación `ANTIOQUIA`
+para la consulta específica. El CSV de metadatos se monta como volumen de solo
+lectura y, si falta, la API arranca sin enriquecimiento en lugar de fallar.
+
 Hallazgo de escala durante la primera indexación: enviar los 2.109 puntos en un
 solo `upsert` produjo un HTTP 400 porque el cuerpo JSON superaba el límite de
 32 MB de Qdrant. La ingesta ahora intercala embedding y upsert por lotes
