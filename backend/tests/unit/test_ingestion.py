@@ -3,6 +3,8 @@
 import csv
 from collections.abc import Sequence
 
+import pytest
+
 from app.domain.entities.chunk import Chunk
 from app.domain.value_objects.researcher_metadata import ResearcherMetadata
 from app.domain.value_objects.section import Section
@@ -130,6 +132,11 @@ class _StubIngestor:
         return [make_chunk(content="a"), make_chunk(content="bb")]
 
 
+class _ManyIngestor:
+    def ingest(self, csv_path: str) -> Sequence[Chunk]:
+        return [make_chunk(content=f"c{index}") for index in range(5)]
+
+
 def test_indexer_embeds_and_stores() -> None:
     embeddings = FakeEmbeddingProvider()
     vector_store = FakeVectorStore()
@@ -140,6 +147,24 @@ def test_indexer_embeds_and_stores() -> None:
     assert len(vector_store.added_chunks) == 2
     assert len(vector_store.added_vectors) == 2
     assert embeddings.document_calls == [["a", "bb"]]
+
+
+def test_indexer_embeds_in_batches() -> None:
+    embeddings = FakeEmbeddingProvider()
+    vector_store = FakeVectorStore()
+    indexer = Indexer(_ManyIngestor(), embeddings, vector_store)
+
+    indexer.index("cualquier.csv", batch_size=2)
+
+    assert len(vector_store.added_chunks) == 5
+    assert [len(call) for call in embeddings.document_calls] == [2, 2, 1]
+
+
+def test_indexer_rejects_non_positive_batch_size() -> None:
+    indexer = Indexer(_StubIngestor(), FakeEmbeddingProvider(), FakeVectorStore())
+
+    with pytest.raises(ValueError):
+        indexer.index("cualquier.csv", batch_size=0)
 
 
 # --- Metadata enrichment (cod_rh join) ---

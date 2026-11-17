@@ -20,14 +20,20 @@ def main() -> int:
         description="Indexa un CSV CvLAC conforme al contrato de datos (REGLAS_DATOS_CSV.md)."
     )
     parser.add_argument("csv_path", help="Ruta del archivo CSV a indexar.")
+    parser.add_argument(
+        "--batch",
+        type=int,
+        default=256,
+        help="Fragmentos por lote de embedding y upsert (default: 256).",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
     indexer = get_indexer()
 
-    print(f"Indexando: {args.csv_path}")
+    print(f"Indexando: {args.csv_path} (lote={args.batch})")
     start = time.perf_counter()
-    indexer.index(args.csv_path)
+    indexer.index(args.csv_path, batch_size=args.batch)
     elapsed = time.perf_counter() - start
 
     client = QdrantClient(url=settings.qdrant_url)
