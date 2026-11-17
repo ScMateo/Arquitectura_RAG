@@ -37,11 +37,20 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    """Respuesta de chat con sus fuentes y consumo de tokens."""
+    """Respuesta de chat con sus fuentes y consumo de tokens.
+
+    Attributes:
+        answer: Texto de la respuesta.
+        sources: Fuentes que sustentan la respuesta (HU-10).
+        usage: Consumo de tokens de la generación.
+        sufficient: False cuando el contexto no permite responder (HU-04-5);
+            el frontend lo usa para no presentar fuentes de una respuesta vacía.
+    """
 
     answer: str
     sources: list[SourceDTO]
     usage: TokenUsage | None = None
+    sufficient: bool = True
 
 
 class ChatStreamEvent(BaseModel):
@@ -52,9 +61,11 @@ class ChatStreamEvent(BaseModel):
         content: Porción de texto cuando el evento es `token`.
         sources: Fuentes citadas cuando el evento es `sources`.
         usage: Consumo de tokens cuando el evento es `done`.
+        sufficient: Suficiencia del contexto, informada en el evento `done`.
     """
 
     type: Literal["token", "sources", "done"]
     content: str | None = None
     sources: list[SourceDTO] | None = None
     usage: TokenUsage | None = None
+    sufficient: bool | None = None

@@ -52,6 +52,7 @@ def test_execute_returns_answer_and_sources() -> None:
     assert len(response.sources) == 1
     assert response.sources[0].author == "Autor Uno"
     assert response.sources[0].url.startswith("https://")
+    assert response.sufficient is True
 
 
 def test_execute_records_user_and_assistant_messages() -> None:
@@ -89,6 +90,7 @@ def test_execute_stream_emits_tokens_sources_and_done() -> None:
     assert events[0].content == "respuesta"
     assert events[1].sources is not None
     assert events[1].sources[0].author == "Autor Uno"
+    assert events[-1].sufficient is True
     assert [message.role for message in store.get("s").messages] == [
         MessageRole.USER,
         MessageRole.ASSISTANT,
@@ -113,6 +115,7 @@ def test_execute_short_circuits_when_no_context() -> None:
 
     assert response.answer == INSUFFICIENT_ANSWER
     assert response.sources == []
+    assert response.sufficient is False
     assert llm.prompts == []  # no se llamó al modelo
     assert response.usage.total_tokens == 0
 
@@ -136,6 +139,7 @@ def test_execute_stream_short_circuits_when_no_context() -> None:
     assert [event.type for event in events] == ["token", "sources", "done"]
     assert events[0].content == INSUFFICIENT_ANSWER
     assert events[1].sources == []
+    assert events[-1].sufficient is False
     assert llm.prompts == []
 
 

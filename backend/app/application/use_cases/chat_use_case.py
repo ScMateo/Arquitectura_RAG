@@ -32,14 +32,16 @@ class ChatUseCase:
 
         analysis = self._retrieval_service.analyze(request.message)
         chunks = self._retrieval_service.retrieve(request.message)
-        if chunks and not (
-            analysis.is_negative and not self._retrieval_service.covers_query(request.message, chunks)
-        ):
-            answer = self._generation_service.generate(request.message, chunks, history)
-            usage = self._generation_service.usage()
-        else:
+        short_circuit = not chunks or (
+            analysis.is_negative
+            and not self._retrieval_service.covers_query(request.message, chunks)
+        )
+        if short_circuit:
             answer = INSUFFICIENT_ANSWER
             usage = TokenUsage()
+        else:
+            answer = self._generation_service.generate(request.message, chunks, history)
+            usage = self._generation_service.usage()
 
         self._conversation_store.add_message(
             session_id, Message(role=MessageRole.USER, content=request.message)
@@ -52,6 +54,7 @@ class ChatUseCase:
             answer=answer,
             sources=[self._to_source_dto(chunk) for chunk in chunks],
             usage=usage,
+            sufficient=not short_circuit,
         )
 
     def execute_stream(self, request: ChatRequest) -> Iterator[ChatStreamEvent]:
@@ -81,7 +84,7 @@ class ChatUseCase:
             )
             yield ChatStreamEvent(type="token", content=answer)
             yield ChatStreamEvent(type="sources", sources=sources)
-            yield ChatStreamEvent(type="done", usage=TokenUsage())
+            yield ChatStreamEvent(type="done", usage=TokenUsage(), sufficient=False)
             return
 
         parts: list[str] = []
@@ -100,7 +103,11 @@ class ChatUseCase:
         )
 
         yield ChatStreamEvent(type="sources", sources=sources)
-        yield ChatStreamEvent(type="done", usage=self._generation_service.usage())
+        yield ChatStreamEvent(
+            type="done",
+            usage=self._generation_service.usage(),
+            sufficient=True,
+        )
 
     @staticmethod
     def _to_source_dto(chunk: Chunk) -> SourceDTO:
