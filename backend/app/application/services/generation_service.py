@@ -7,6 +7,10 @@ from ...domain.entities.message import Message
 from ...domain.interfaces.llm_provider import ILLMProvider
 from ...domain.value_objects.token_usage import TokenUsage
 
+# Rough token estimate for the context budget. Spanish text averages ~4 chars
+# per token; a conservative divisor keeps the prompt under the real limit.
+_CHARS_PER_TOKEN = 4
+
 _SYSTEM_INSTRUCTION = (
     "Eres un analista académico que responde preguntas sobre hojas de vida "
     "CvLAC. Responde usando exclusivamente el contexto proporcionado y no uses "
@@ -24,9 +28,11 @@ class GenerationService:
         self,
         llm_provider: ILLMProvider,
         system_instruction: str = _SYSTEM_INSTRUCTION,
+        max_context_tokens: int | None = None,
     ) -> None:
         self._llm_provider = llm_provider
         self._system_instruction = system_instruction
+        self._max_context_tokens = max_context_tokens
 
     def generate(
         self,
@@ -69,10 +75,27 @@ class GenerationService:
             "Respuesta:"
         )
 
-    @staticmethod
-    def _format_context(context: list[Chunk]) -> str:
-        return "\n".join(
-            f"[{index}] (Investigador: {chunk.author} | "
-            f"Sección: {chunk.section.value})\n{chunk.content}"
-            for index, chunk in enumerate(context, start=1)
-        )
+    def _format_context(self, context: list[Chunk]) -> str:
+        """Formatea el contexto respetando el presupuesto de tokens.
+
+        Los fragmentos llegan en orden de relevancia; se incluyen mientras quepan
+        en ``max_context_tokens``. El primero se incluye siempre para no enviar
+        un contexto vacío cuando un único fragmento supera el presupuesto.
+        """
+        blocks: list[str] = []
+        used = 0
+        for index, chunk in enumerate(context, start=1):
+            block = (
+                f"[{index}] (Investigador: {chunk.author} | "
+                f"Sección: {chunk.section.value})\n{chunk.content}"
+            )
+            cost = max(1, len(block) // _CHARS_PER_TOKEN)
+            if (
+                self._max_context_tokens is not None
+                and blocks
+                and used + cost > self._max_context_tokens
+            ):
+                break
+            blocks.append(block)
+            used += cost
+        return "\n".join(blocks)

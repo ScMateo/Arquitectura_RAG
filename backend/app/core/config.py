@@ -121,6 +121,12 @@ class Settings(BaseSettings):
     max_history: int = Field(default=10, ge=5, le=20, description="HU-07-4: mínimo 5, se adopta 10")
     top_k_retrieval: int = Field(default=20, ge=1, le=50)
     top_k_final: int = Field(default=15, ge=1, le=20)
+    max_context_tokens: int = Field(
+        default=6000,
+        ge=1000,
+        le=32000,
+        description="Tope de tokens del contexto recuperado enviado al modelo.",
+    )
 
     # --- API ---
     api_host: str = Field(default="0.0.0.0")

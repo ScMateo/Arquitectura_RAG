@@ -11,7 +11,13 @@ from ...domain.interfaces.reranker import IReranker
 from ...domain.interfaces.vector_store import IVectorStore
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
+from ...domain.value_objects.section import Section
 from ...infrastructure.analysis.deterministic_analyzer import fold_text
+
+# Sections whose keyword mapping is specific enough to filter the search. The
+# "articulos" section is excluded because the keywords "publicación/publicado"
+# also cover libros and capítulos: filtering would drop valid evidence.
+_NON_FILTERABLE_SECTIONS = frozenset({Section.ARTICULOS})
 
 
 class RetrievalService:
@@ -49,10 +55,21 @@ class RetrievalService:
         if analysis.is_multi_topic and not authors:
             return self._search_multi_topic(analysis.topics, self._content_words(normalized))
 
+        # Only for a specific researcher with a single, unambiguous section: the
+        # native filter cuts candidates and context tokens without risking
+        # recall on broad questions (HU-04, RT-3).
+        section = (
+            analysis.sections[0]
+            if authors
+            and len(analysis.sections) == 1
+            and analysis.sections[0] not in _NON_FILTERABLE_SECTIONS
+            else None
+        )
         chunks = self._vector_store.search(
             query_text=normalized,
             query_vector=query_vector,
             authors=authors or None,
+            section=section,
             top_k=self._top_k_retrieval,
         )
         # Solo en consultas a un investigador concreto la sección solicitada es

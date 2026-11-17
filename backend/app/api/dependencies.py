@@ -101,7 +101,10 @@ def get_chat_use_case() -> ChatUseCase:
         top_k_retrieval=settings.top_k_retrieval,
         top_k_final=settings.top_k_final,
     )
-    generation_service = GenerationService(llm_provider=_get_llm_provider())
+    generation_service = GenerationService(
+        llm_provider=_get_llm_provider(),
+        max_context_tokens=settings.max_context_tokens,
+    )
 
     return ChatUseCase(
         retrieval_service=retrieval_service,

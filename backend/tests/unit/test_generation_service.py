@@ -27,6 +27,29 @@ def test_generate_without_context_still_builds_prompt() -> None:
     assert "CONTEXTO:\n\n" in llm.prompts[0]
 
 
+def test_generate_respects_context_token_budget() -> None:
+    llm = FakeLLMProvider()
+    service = GenerationService(llm, max_context_tokens=60)
+    chunks = [make_chunk(content=f"CHUNK_{index} " + "x" * 200) for index in range(4)]
+
+    service.generate("q", chunks, [])
+
+    prompt = llm.prompts[0]
+    assert "CHUNK_0" in prompt
+    assert "CHUNK_3" not in prompt
+
+
+def test_generate_without_budget_includes_every_chunk() -> None:
+    llm = FakeLLMProvider()
+    service = GenerationService(llm)
+    chunks = [make_chunk(content=f"CHUNK_{index}") for index in range(4)]
+
+    service.generate("q", chunks, [])
+
+    prompt = llm.prompts[0]
+    assert all(f"CHUNK_{index}" in prompt for index in range(4))
+
+
 def test_generate_stream_yields_provider_output_with_same_prompt() -> None:
     llm = FakeLLMProvider(answer="ok")
     service = GenerationService(llm)

@@ -87,6 +87,59 @@ def test_retrieve_prioritizes_requested_section_for_specific_query() -> None:
     assert result[0].section is Section.REDES_SOCIALES
 
 
+def test_retrieve_filters_by_single_section_for_specific_query() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.SPECIFIC,
+            researcher_names=("Juan Perez",),
+            sections=(Section.PROYECTOS,),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("proyectos de juan perez")
+
+    assert store.last_search is not None
+    assert store.last_search["section"] is Section.PROYECTOS
+
+
+def test_retrieve_does_not_filter_articles_section() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.SPECIFIC,
+            researcher_names=("Juan Perez",),
+            sections=(Section.ARTICULOS,),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("publicaciones de juan perez")
+
+    assert store.last_search is not None
+    assert store.last_search["section"] is None
+
+
+def test_retrieve_does_not_filter_section_for_general_query() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.GENERAL,
+            sections=(Section.PROYECTOS,),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("proyectos sobre salud")
+
+    assert store.last_search is not None
+    assert store.last_search["section"] is None
+
+
 def test_retrieve_truncates_to_top_k_final() -> None:
     normalizer = _SpyNormalizer()
     analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
