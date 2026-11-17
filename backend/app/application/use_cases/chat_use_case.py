@@ -52,7 +52,11 @@ class ChatUseCase:
 
         return ChatResponse(
             answer=answer,
-            sources=[self._to_source_dto(chunk) for chunk in chunks],
+            sources=(
+                []
+                if short_circuit
+                else [self._to_source_dto(chunk) for chunk in chunks]
+            ),
             usage=usage,
             sufficient=not short_circuit,
         )
@@ -68,7 +72,6 @@ class ChatUseCase:
 
         analysis = self._retrieval_service.analyze(request.message)
         chunks = self._retrieval_service.retrieve(request.message)
-        sources = [self._to_source_dto(chunk) for chunk in chunks]
 
         short_circuit = self._should_short_circuit(
             request.message, analysis, chunks
@@ -82,9 +85,11 @@ class ChatUseCase:
                 session_id, Message(role=MessageRole.ASSISTANT, content=answer)
             )
             yield ChatStreamEvent(type="token", content=answer)
-            yield ChatStreamEvent(type="sources", sources=sources)
+            yield ChatStreamEvent(type="sources", sources=[])
             yield ChatStreamEvent(type="done", usage=TokenUsage(), sufficient=False)
             return
+
+        sources = [self._to_source_dto(chunk) for chunk in chunks]
 
         parts: list[str] = []
         for delta in self._generation_service.generate_stream(

@@ -125,6 +125,27 @@ def test_execute_short_circuits_general_out_of_domain_without_negation() -> None
 
     assert response.answer == INSUFFICIENT_ANSWER
     assert response.sufficient is False
+    assert response.sources == []
+    assert llm.prompts == []
+
+
+def test_execute_stream_short_circuits_general_out_of_domain() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    use_case, llm = _build_custom(
+        QueryAnalysis(query_type=QueryType.GENERAL),
+        [make_chunk(content="Producción sobre educación rural")],
+    )
+
+    events = list(
+        use_case.execute_stream(
+            ChatRequest(message="¿Cuál es la capital de Francia?", session_id="s")
+        )
+    )
+
+    assert events[0].content == INSUFFICIENT_ANSWER
+    assert events[1].sources == []
+    assert events[-1].sufficient is False
     assert llm.prompts == []
 
 
