@@ -46,6 +46,14 @@ def hybrid_adapter(qdrant_url: str) -> QdrantAdapter:
     QdrantClient(url=qdrant_url).delete_collection(collection)
 
 
+def test_add_creates_keyword_payload_indexes(adapter: QdrantAdapter, qdrant_url: str) -> None:
+    adapter.add([make_chunk(content="uno", author="Ana")], [[1.0, 0.0, 0.0]])
+
+    schema = QdrantClient(url=qdrant_url).get_collection(adapter._collection).payload_schema
+
+    assert {"author", "section", "researcher_id", "departamentos", "grupos"} <= set(schema)
+
+
 def test_add_and_search_roundtrip(adapter: QdrantAdapter) -> None:
     chunks = [
         make_chunk(content="uno", author="Ana"),

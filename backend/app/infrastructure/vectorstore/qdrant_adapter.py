@@ -21,6 +21,10 @@ from ...domain.value_objects.section import Section
 _DENSE = "dense"
 _SPARSE = "sparse"
 
+# Keyword payload indexes keep native filters fast at corpus scale (HU-04,
+# HU-05). List fields use the same schema and are matched with MatchAny.
+_PAYLOAD_INDEXES = ("author", "section", "researcher_id", "departamentos", "grupos")
+
 
 class QdrantAdapter:
     """Almacena y busca fragmentos en Qdrant (denso o híbrido)."""
@@ -34,12 +38,14 @@ class QdrantAdapter:
         self._client = QdrantClient(url=url)
         self._collection = collection_name
         self._sparse_encoder = sparse_encoder
+        self._indexes_ready = False
 
     def add(self, chunks: Sequence[Chunk], vectors: Sequence[Sequence[float]]) -> None:
         if not chunks:
             return
 
         self._ensure_collection(vector_size=len(vectors[0]))
+        self._ensure_payload_indexes()
 
         sparse_vectors = (
             self._sparse_encoder.encode_documents([chunk.content for chunk in chunks])
@@ -155,6 +161,18 @@ class QdrantAdapter:
                 _SPARSE: models.SparseVectorParams(modifier=models.Modifier.IDF)
             },
         )
+
+    def _ensure_payload_indexes(self) -> None:
+        """Creates the keyword payload indexes once per adapter instance."""
+        if self._indexes_ready:
+            return
+        for field in _PAYLOAD_INDEXES:
+            self._client.create_payload_index(
+                collection_name=self._collection,
+                field_name=field,
+                field_schema=models.PayloadSchemaType.KEYWORD,
+            )
+        self._indexes_ready = True
 
     def _build_filter(
         self,
