@@ -7,6 +7,7 @@ un buscador tradicional.
 - Documento normativo del proyecto: `docs/REGLAS_PROYECTO.md`.
 - Configuración del sistema: `backend/app/core/config.py` y `.env.example`.
 - Plan de validación y métricas: `docs/PLAN_VALIDACION.md`.
+- Plan de migración al corpus real CvLAC: `docs/PLAN_MIGRACION_CORPUS_REAL.md`.
 
 ## Requisitos
 
