@@ -59,7 +59,7 @@ La regla de dependencia indica que `api -> application -> domain <- infrastructu
 |---|---|
 | `entities` | Modelos puros: `Researcher`, `Chunk`, `Message`, `Conversation`, `Source` |
 | `value_objects` | Objetos inmutables con validación: `CvLACUrl`, `Section`, `QueryType` |
-| `interfaces` | Puertos: `IVectorStore`, `IEmbeddingProvider`, `ILLMProvider`, `IIngestor`, `IConversationStore`, `INormalizer`, `IChunker`, `IReranker` |
+| `interfaces` | Puertos: `IVectorStore`, `IEmbeddingProvider`, `ILLMProvider`, `IIngestor`, `IConversationStore`, `INormalizer`, `IChunker`, `IReranker`, `IMetadataProvider` |
 
 ### 3.2 Capa de Aplicación
 
@@ -77,7 +77,7 @@ La regla de dependencia indica que `api -> application -> domain <- infrastructu
 | `llm` | `GeminiAdapter` y `GroqAdapter`: generación, clasificación, streaming; `build_llm_provider` selecciona por `LLM_PROVIDER` | `ILLMProvider` |
 | `embeddings` | `HuggingFaceAdapter`: generación de embeddings con prefijos | `IEmbeddingProvider` |
 | `ingestion` | `CsvReader`, `Cleaner`, `Chunker`, `Normalizer`, `Indexer` | `IIngestor`, `IChunker`, `INormalizer` |
-| `repositories` | `CvLACRepository`: acceso a los datos de origen | — |
+| `repositories` | `CsvMetadataRepository`: metadatos de afiliación por `cod_rh` | `IMetadataProvider` |
 | `conversation` | `InMemoryConversationStore`: contexto por sesión | `IConversationStore` |
 
 ### 3.4 Capa de API
@@ -149,7 +149,7 @@ Etapas:
 3. **Normalización:** el `AcronymNormalizer` resuelve acrónimos mediante el mapeo basado en evidencia (HU-09).
 4. **Segmentación:** el `LogicalUnitChunker` divide cada sección por unidad lógica, con límite de tamaño.
 5. **Embeddings:** el `HuggingFaceAdapter` genera los vectores aplicando el prefijo `passage:`.
-6. **Indexación:** el `QdrantAdapter` almacena los fragmentos con metadatos de autor, sección y enlace.
+6. **Indexación:** el `QdrantAdapter` almacena los fragmentos con metadatos de autor, sección, enlace, `cod_rh`, departamentos y grupos, y crea índices de payload para los filtros nativos.
 
 ### 5.2 Flujo de Recuperación
 

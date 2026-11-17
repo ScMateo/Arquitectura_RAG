@@ -69,7 +69,9 @@ El archivo debe contener las siguientes columnas, en este orden. La columna indi
 
 Cada columna se interpreta como una sección durante la ingesta, y cada registro dentro de la columna se segmenta por unidad lógica. El metadato de cada fragmento se construye a partir de las columnas: la sección corresponde al nombre de la columna, el enlace corresponde a `url_cvlac`, y el autor se obtiene del campo de identificación.
 
-Esta relación garantiza que la trazabilidad de la información (HU-10) y la entrega del enlace (HU-03) se conserven desde el origen de los datos hasta la respuesta del sistema.
+El parámetro `cod_rh` de `url_cvlac` es además la identidad estable del investigador. Con el CSV complementario de metadatos (`departamento`, `grupo_investigacion`, `nombre_persona`, `enlace_cvlac`) se enriquece cada fragmento por ese identificador: el nombre canónico reemplaza al de identificación y `departamento`/`grupo_investigacion` se guardan como listas, porque un investigador puede tener varias afiliaciones. Sin ese CSV la ingesta sigue funcionando, pero el fragmento solo conserva la identidad y el nombre del campo de identificación.
+
+Esta relación garantiza que la trazabilidad de la información (HU-10), la entrega del enlace (HU-03) y la desambiguación por identidad (HU-04, HU-05) se conserven desde el origen de los datos hasta la respuesta del sistema.
 
 ## 6. Ejemplo de Registro
 

@@ -360,7 +360,25 @@ El juez LLM y el modelo generador son el mismo, por lo que la anotación humana 
 
 ---
 
-## 12. Referencias
+## 12. Estado de Implementación (muestra de 100)
+
+Registro del avance real sobre la muestra estratificada de 100 hojas de vida.
+
+| Fase | Estado | Evidencia |
+|---|---|---|
+| 0. Muestra y línea base | Completada | `scripts/sample_corpus.py`, `data/processed/real_sample_100.csv` (100 `cod_rh`, 26 departamentos, casos borde), 2.109 fragmentos |
+| 1. Metadatos e identidad | Completada | `Chunk.researcher_id/departamentos/grupos`, `CsvMetadataRepository`, payload e índices en Qdrant, índice de nombres sin scroll |
+| 2. Recuperación y tokens | Parcial | Filtro por sección, presupuesto `max_context_tokens`, señal `sufficient`, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
+| 3. Corpus completo | Pendiente | Requiere GPU + snapshot; el `Indexer` aún no es reanudable por lotes |
+| 4. Frontend | Completada en lo esencial | `sufficient`, afiliaciones, citas `[n]`, 429, tokens/latencia y `ErrorBoundary`. Pendiente: colapsar fuentes |
+| 5. Validación de calidad | Bloqueada | Cuota gratuita del LLM y anotación humana pendiente |
+
+Verificación local de la muestra: 2.109 fragmentos, 100 `researcher_id`, 100
+autores y todas las filas con departamento y grupo. La colección de trabajo es
+`cvlac_real_sample`; `cvlac_eval` se conserva para comparar contra el corpus
+sintético.
+
+## 13. Referencias
 
 - `docs/REGLAS_PROYECTO.md` — reglas normativas (arquitectura, nombres, SOLID, testing).
 - `docs/REGLAS_DATOS_CSV.md` — contrato CSV de 23 columnas.

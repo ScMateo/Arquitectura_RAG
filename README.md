@@ -88,9 +88,27 @@ PYTHONPATH=backend python -m evaluation.corpus
 QDRANT_COLLECTION=cvlac_eval PYTHONPATH=backend \
   python scripts/index.py data/processed/eval_corpus.csv
 
-# Corpus real (cuando exista): usa la colección cvlac_researchers
+# Muestra real de 100 hojas de vida, con metadatos de afiliación por cod_rh
+PYTHONPATH=backend python scripts/sample_corpus.py \
+  --lote "Nueva informacion/database/investigadores_lote.csv" \
+  --metadata "Nueva informacion/database/investigadores.csv" \
+  --output data/processed/real_sample_100.csv \
+  --metadata-output data/processed/real_sample_100_metadata.csv \
+  --size 100
+
+QDRANT_COLLECTION=cvlac_real_sample \
+CVLAC_METADATA_CSV=data/processed/real_sample_100_metadata.csv \
+PYTHONPATH=backend python scripts/index.py data/processed/real_sample_100.csv
+
+# Corpus real completo (cuando se indexe en GPU): usa la colección cvlac_researchers
 PYTHONPATH=backend python scripts/index.py "Nueva informacion/investigadores_lote.csv"
 ```
+
+`CVLAC_METADATA_CSV` es opcional. Cuando se define, la ingesta une
+`departamento` y `grupo_investigacion` por el `cod_rh` del `url_cvlac`, los
+guarda como listas en el payload y usa el nombre canónico del CSV. Sin esa
+variable el índice funciona igual, pero sin afiliación ni índice de nombres
+precalculado.
 
 ### Modo desarrollo: Vite con recarga en caliente
 
@@ -140,9 +158,15 @@ Cuerpo de las peticiones de chat: `{"message": "...", "session_id": "opcional"}`
 Aplicación React 19 + TypeScript + Vite. Consume `/api/chat/stream` (SSE) y cae
 a `/api/chat` si el stream falla antes de emitir tokens.
 
-- **Respuestas:** Markdown saneado con `react-markdown` + `rehype-sanitize`.
-- **Fuentes:** tarjetas con autor, sección, extracto y enlace directo a la hoja
-  de vida (HU-03 y HU-10), siempre con `rel="noopener noreferrer"`.
+- **Respuestas:** Markdown saneado con `react-markdown` + `rehype-sanitize`;
+  las referencias `[n]` del modelo enlazan a la hoja de vida citada (HU-10).
+- **Fuentes:** tarjetas con autor, sección, departamento, grupo, extracto y
+  enlace directo a la hoja de vida (HU-03 y HU-10), siempre con
+  `rel="noopener noreferrer"`.
+- **Suficiencia:** el backend informa `sufficient`; si es `false` no se
+  presentan fuentes de una respuesta no fundamentada (HU-04-5).
+- **Consumo:** cada respuesta muestra tokens y latencia; el error 429 de cuota
+  del proveedor se explica con una acción de reintento.
 - **Historial:** conversaciones en `localStorage` (máximo 20) y un `session_id`
   propio por conversación.
 - **Estados:** carga, streaming con botón de detener, error con reintento,
