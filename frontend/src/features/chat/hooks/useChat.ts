@@ -137,10 +137,12 @@ export function useChat({
               applyAssistant(assistantId, (message) => ({ ...message, sources }));
             } else if (event.type === "done") {
               const usage: TokenUsage | null = event.usage ?? null;
+              const sufficient = event.sufficient ?? undefined;
               applyAssistant(assistantId, (message) => ({
                 ...message,
                 status: "complete",
                 usage,
+                sufficient,
               }));
             }
           },
@@ -163,6 +165,7 @@ export function useChat({
               content: response.answer,
               sources: response.sources,
               usage: response.usage ?? null,
+              sufficient: response.sufficient,
               status: "complete",
             }));
           } catch (fallbackError) {
@@ -244,6 +247,7 @@ export function useChat({
       content: "",
       sources: [],
       usage: null,
+      sufficient: undefined,
       status: "streaming",
     }));
     await execute(question, sessionIdRef.current, lastAssistant.id);

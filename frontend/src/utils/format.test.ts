@@ -6,6 +6,7 @@ import {
   formatRelativeTime,
   initials,
   isInsufficientAnswer,
+  isInsufficientMessage,
   pluralize,
   truncate,
   uniqueSources,
@@ -73,6 +74,46 @@ describe("isInsufficientAnswer", () => {
   });
 });
 
+describe("isInsufficientMessage", () => {
+  const message = (overrides: Partial<ChatMessage> = {}): ChatMessage => ({
+    id: "m1",
+    role: "assistant",
+    content: "Respuesta fundamentada",
+    sources: [],
+    status: "complete",
+    createdAt: new Date().toISOString(),
+    ...overrides,
+  });
+
+  it("prefers the structured flag over the answer text", () => {
+    expect(isInsufficientMessage(message({ sufficient: false }))).toBe(true);
+    expect(
+      isInsufficientMessage(
+        message({
+          sufficient: true,
+          content: "No hay información suficiente en las hojas de vida para responder.",
+        }),
+      ),
+    ).toBe(false);
+  });
+
+  it("falls back to the answer text for older stored conversations", () => {
+    expect(
+      isInsufficientMessage(
+        message({
+          content: "No hay información suficiente en las hojas de vida para responder.",
+        }),
+      ),
+    ).toBe(true);
+  });
+
+  it("is false while the answer is still streaming", () => {
+    expect(isInsufficientMessage(message({ status: "streaming", sufficient: false }))).toBe(
+      false,
+    );
+  });
+});
+
 describe("citedSources", () => {
   const message = (overrides: Partial<ChatMessage> = {}): ChatMessage => ({
     id: "m1",
@@ -93,6 +134,10 @@ describe("citedSources", () => {
       content: "No hay información suficiente en las hojas de vida para responder.",
     });
     expect(citedSources(insufficient)).toEqual([]);
+  });
+
+  it("drops the sources when the structured flag reports insufficiency", () => {
+    expect(citedSources(message({ sufficient: false, content: "Texto libre" }))).toEqual([]);
   });
 
   it("keeps the sources while the answer is still streaming", () => {

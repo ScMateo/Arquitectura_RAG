@@ -61,6 +61,26 @@ export function isInsufficientAnswer(answer: string): boolean {
 }
 
 /**
+ * Tells whether an assistant message reports insufficient information.
+ *
+ * The backend sends a structured `sufficient` flag (HU-04-5). Older stored
+ * conversations predate that flag, so the exact answer text is still used as a
+ * fallback.
+ *
+ * Args:
+ *   message: Assistant message to inspect.
+ */
+export function isInsufficientMessage(message: ChatMessage): boolean {
+  if (message.status !== "complete") {
+    return false;
+  }
+  if (typeof message.sufficient === "boolean") {
+    return !message.sufficient;
+  }
+  return isInsufficientAnswer(message.content);
+}
+
+/**
  * Returns the sources that actually support a message.
  *
  * An insufficient answer is not grounded in the corpus, so any retrieved
@@ -70,7 +90,7 @@ export function isInsufficientAnswer(answer: string): boolean {
  *   message: Message whose citations are needed.
  */
 export function citedSources(message: ChatMessage): Source[] {
-  if (message.status === "complete" && isInsufficientAnswer(message.content)) {
+  if (isInsufficientMessage(message)) {
     return [];
   }
   return message.sources;

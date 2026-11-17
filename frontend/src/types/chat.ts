@@ -3,6 +3,9 @@ export type Source = {
   section: string;
   url: string;
   excerpt: string;
+  researcher_id?: string;
+  departamentos?: string[];
+  grupos?: string[];
 };
 
 export type TokenUsage = {
@@ -19,12 +22,13 @@ export type ChatResponse = {
   answer: string;
   sources: Source[];
   usage?: TokenUsage | null;
+  sufficient?: boolean;
 };
 
 export type StreamEvent =
   | { type: "token"; content?: string | null }
   | { type: "sources"; sources?: Source[] | null }
-  | { type: "done"; usage?: TokenUsage | null };
+  | { type: "done"; usage?: TokenUsage | null; sufficient?: boolean | null };
 
 export type ChatRole = "user" | "assistant";
 
@@ -36,6 +40,7 @@ export type ChatMessage = {
   content: string;
   sources: Source[];
   usage?: TokenUsage | null;
+  sufficient?: boolean;
   status: MessageStatus;
   createdAt: string;
 };

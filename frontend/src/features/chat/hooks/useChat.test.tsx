@@ -77,6 +77,7 @@ describe("useChat", () => {
       answer: "Respuesta de respaldo",
       sources: [source],
       usage: null,
+      sufficient: true,
     });
 
     const { result } = renderChat();
@@ -87,6 +88,7 @@ describe("useChat", () => {
     expect(sendChatMock).toHaveBeenCalledTimes(1);
     expect(result.current.messages[1].content).toBe("Respuesta de respaldo");
     expect(result.current.messages[1].status).toBe("complete");
+    expect(result.current.messages[1].sufficient).toBe(true);
     expect(result.current.sources).toEqual([source]);
   });
 
@@ -103,11 +105,11 @@ describe("useChat", () => {
     expect(onNotice).toHaveBeenCalledWith("servicio caído", "error");
   });
 
-  it("does not report sources for an insufficient answer", async () => {
+  it("does not report sources when the stream reports insufficiency", async () => {
     streamChatMock.mockImplementation(async (_request, onEvent) => {
       onEvent({ type: "token", content: "No hay información suficiente en las hojas de vida para responder." });
       onEvent({ type: "sources", sources: [source] });
-      onEvent({ type: "done", usage: null });
+      onEvent({ type: "done", usage: null, sufficient: false });
     });
 
     const { result } = renderChat();
@@ -115,8 +117,25 @@ describe("useChat", () => {
       await result.current.send("¿Cuál es la capital de Francia?");
     });
 
+    expect(result.current.messages[1].sufficient).toBe(false);
     expect(result.current.messages[1].sources).toEqual([source]);
     expect(result.current.sources).toEqual([]);
+  });
+
+  it("marks the answer as sufficient when the stream says so", async () => {
+    streamChatMock.mockImplementation(async (_request, onEvent) => {
+      onEvent({ type: "token", content: "Respuesta fundamentada" });
+      onEvent({ type: "sources", sources: [source] });
+      onEvent({ type: "done", usage: null, sufficient: true });
+    });
+
+    const { result } = renderChat();
+    await act(async () => {
+      await result.current.send("¿Quién investiga sobre agua?");
+    });
+
+    expect(result.current.messages[1].sufficient).toBe(true);
+    expect(result.current.sources).toEqual([source]);
   });
 
   it("marks a stopped answer when the user aborts", async () => {

@@ -1,5 +1,5 @@
 import type { ChatMessage } from "../../../types/chat";
-import { citedSources, isInsufficientAnswer, pluralize, uniqueSources } from "../../../utils/format";
+import { citedSources, isInsufficientMessage, pluralize, uniqueSources } from "../../../utils/format";
 import { Badge } from "../../../components/ui/Badge";
 import { CopyIcon, InfoIcon, RefreshIcon, SparkIcon } from "../../../components/ui/Icons";
 import { Spinner } from "../../../components/ui/Spinner";
@@ -22,7 +22,7 @@ export type AnswerPanelProps = {
 export function AnswerPanel({ message, onCopy, onRetry }: AnswerPanelProps) {
   const sources = citedSources(message);
   const cvs = uniqueSources(sources).filter((source) => source.url);
-  const insufficient = message.status === "complete" && isInsufficientAnswer(message.content);
+  const insufficient = isInsufficientMessage(message);
   const hasBody = message.content.trim().length > 0;
 
   return (

@@ -11,10 +11,12 @@ export type SourceCardProps = {
  * Citation card mapped from the backend SourceDTO.
  *
  * Args:
- *   source: Author, section, excerpt and CV URL.
+ *   source: Author, section, affiliations, excerpt and CV URL.
  *   index: 1-based position inside the sources panel.
  */
 export function SourceCard({ source, index }: SourceCardProps) {
+  const departamentos = source.departamentos ?? [];
+  const grupos = source.grupos ?? [];
   return (
     <article className={styles.card}>
       <div className={styles.head}>
@@ -24,6 +26,18 @@ export function SourceCard({ source, index }: SourceCardProps) {
         <span className={styles.author}>{source.author}</span>
       </div>
       {source.section ? <p className={styles.section}>{source.section}</p> : null}
+      {departamentos.length > 0 ? (
+        <p className={styles.affiliation}>
+          <span className={styles.affiliationLabel}>Departamento</span>
+          {departamentos.join(" · ")}
+        </p>
+      ) : null}
+      {grupos.length > 0 ? (
+        <p className={styles.affiliation}>
+          <span className={styles.affiliationLabel}>Grupo</span>
+          {grupos.join(" · ")}
+        </p>
+      ) : null}
       {source.excerpt ? <p className={styles.excerpt}>{source.excerpt}</p> : null}
       {source.url ? (
         <a

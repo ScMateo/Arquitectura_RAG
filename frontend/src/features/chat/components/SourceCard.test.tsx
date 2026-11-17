@@ -31,4 +31,26 @@ describe("SourceCard", () => {
     render(<SourceCard source={{ ...source, url: "" }} index={1} />);
     expect(screen.queryByRole("link")).toBeNull();
   });
+
+  it("renders the department and group affiliations", () => {
+    render(
+      <SourceCard
+        source={{
+          ...source,
+          departamentos: ["ANTIOQUIA", "CUNDINAMARCA"],
+          grupos: ["Grupo A", "Grupo B"],
+        }}
+        index={1}
+      />,
+    );
+
+    expect(screen.getByText("ANTIOQUIA · CUNDINAMARCA")).toBeInTheDocument();
+    expect(screen.getByText("Grupo A · Grupo B")).toBeInTheDocument();
+  });
+
+  it("omits affiliations when the source has none", () => {
+    render(<SourceCard source={source} index={1} />);
+    expect(screen.queryByText("Departamento")).toBeNull();
+    expect(screen.queryByText("Grupo")).toBeNull();
+  });
 });
