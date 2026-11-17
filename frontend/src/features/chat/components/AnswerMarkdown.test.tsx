@@ -67,6 +67,21 @@ describe("AnswerMarkdown", () => {
     );
   });
 
+  it("keeps marker positions when an intermediate source has no url", () => {
+    const sources = [
+      { author: "Ana", section: "Artículos", url: "https://example.com/ana", excerpt: "" },
+      { author: "Luis", section: "Proyectos", url: "", excerpt: "" },
+      { author: "Eva", section: "Libros", url: "https://example.com/eva", excerpt: "" },
+    ];
+
+    render(<AnswerMarkdown content="Ver [3]." sources={sources} />);
+
+    expect(screen.getByRole("link", { name: "[3]" })).toHaveAttribute(
+      "href",
+      "https://example.com/eva",
+    );
+  });
+
   it("leaves markers without a source as text", () => {
     render(
       <AnswerMarkdown

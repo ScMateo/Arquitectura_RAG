@@ -35,7 +35,8 @@ export type AnswerMarkdownProps = {
  *   sources: Sources in the same order as the numbered context.
  */
 export function AnswerMarkdown({ content, sources = [] }: AnswerMarkdownProps) {
-  const urls = sources.map((source) => source.url).filter((url) => url.length > 0);
+  // Keep the position: marker n maps to sources[n - 1] even if a URL is empty.
+  const urls = sources.map((source) => source.url);
   const remarkPlugins: Options["remarkPlugins"] =
     urls.length > 0 ? [remarkGfm, [remarkCitations, urls]] : [remarkGfm];
 
