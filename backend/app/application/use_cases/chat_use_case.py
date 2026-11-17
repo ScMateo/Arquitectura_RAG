@@ -7,6 +7,7 @@ from ...domain.entities.chunk import Chunk
 from ...domain.entities.message import Message
 from ...domain.interfaces.conversation_store import IConversationStore
 from ...domain.value_objects.message_role import MessageRole
+from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.token_usage import TokenUsage
 from ..dto.chat import ChatRequest, ChatResponse, ChatStreamEvent, SourceDTO
 from ..services.generation_service import GenerationService
@@ -32,9 +33,8 @@ class ChatUseCase:
 
         analysis = self._retrieval_service.analyze(request.message)
         chunks = self._retrieval_service.retrieve(request.message)
-        short_circuit = not chunks or (
-            analysis.is_negative
-            and not self._retrieval_service.covers_query(request.message, chunks)
+        short_circuit = self._should_short_circuit(
+            request.message, analysis, chunks
         )
         if short_circuit:
             answer = INSUFFICIENT_ANSWER
@@ -70,9 +70,8 @@ class ChatUseCase:
         chunks = self._retrieval_service.retrieve(request.message)
         sources = [self._to_source_dto(chunk) for chunk in chunks]
 
-        short_circuit = not chunks or (
-            analysis.is_negative
-            and not self._retrieval_service.covers_query(request.message, chunks)
+        short_circuit = self._should_short_circuit(
+            request.message, analysis, chunks
         )
         if short_circuit:
             answer = INSUFFICIENT_ANSWER
@@ -108,6 +107,34 @@ class ChatUseCase:
             usage=self._generation_service.usage(),
             sufficient=True,
         )
+
+    def _should_short_circuit(
+        self,
+        query: str,
+        analysis: QueryAnalysis,
+        chunks: list[Chunk],
+    ) -> bool:
+        """Decide si se responde sin generar (HU-04-5).
+
+        Rules:
+
+        1. No retrieved evidence: always insufficient.
+        2. Retrieved evidence with no lexical overlap with the question: an
+           out-of-domain general question (e.g. "¿capital de Francia?"). It is
+           rejected without spending generation tokens. Short or greeting
+           questions have no distinctive terms and keep the normal path.
+        3. A specific researcher question keeps generating even without lexical
+           overlap: the author filter is the evidence, and the name rarely
+           appears inside the researcher's own excerpts. Negative specific
+           questions are still rejected to avoid inventing data.
+        """
+        if not chunks:
+            return True
+        if self._retrieval_service.covers_query(query, chunks):
+            return False
+        if not self._retrieval_service.has_distinctive_terms(query):
+            return False
+        return analysis.is_negative or not analysis.researcher_names
 
     @staticmethod
     def _to_source_dto(chunk: Chunk) -> SourceDTO:

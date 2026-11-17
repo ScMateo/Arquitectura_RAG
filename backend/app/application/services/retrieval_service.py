@@ -14,6 +14,11 @@ from ...domain.value_objects.query_type import QueryType
 from ...domain.value_objects.section import Section
 from ...infrastructure.analysis.deterministic_analyzer import fold_text
 
+# Minimum length of a content word that can signal an out-of-domain question.
+# Short greetings ("hola") must not trigger the rejection heuristic, while
+# topical words ("capital", "astrofísica") do.
+_MIN_DISTINCTIVE_LENGTH = 5
+
 # Sections whose keyword mapping is specific enough to filter the search. The
 # "articulos" section is excluded by default because the keywords
 # "publicación/publicado" also cover libros and capítulos: filtering would drop
@@ -86,6 +91,16 @@ class RetrievalService:
     def analyze(self, query: str) -> QueryAnalysis:
         """Analiza la consulta sin recuperar (útil para decidir cortocircuitos)."""
         return self._analyzer.analyze(self._normalizer.normalize(query))
+
+    def has_distinctive_terms(self, query: str) -> bool:
+        """Indica si la consulta tiene algún término temático distintivo.
+
+        Se usa para no rechazar saludos o consultas muy cortas por falta de
+        coincidencia léxica. Solo las palabras de contenido suficientemente
+        largas cuentan como señal de tema.
+        """
+        words = self._content_words(self._normalizer.normalize(query))
+        return any(len(word) >= _MIN_DISTINCTIVE_LENGTH for word in words)
 
     def covers_query(self, query: str, chunks: list[Chunk]) -> bool:
         """Indica si algún fragmento recuperado comparte términos con la consulta.

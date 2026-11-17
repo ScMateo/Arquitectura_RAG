@@ -32,7 +32,11 @@ def _build_use_case(
 ) -> tuple[ChatUseCase, InMemoryConversationStore, FakeLLMProvider]:
     llm = llm or FakeLLMProvider(answer="respuesta")
     store = store or InMemoryConversationStore()
-    vector_store = FakeVectorStore(results=[make_chunk(content="c", section=Section.ARTICULOS)])
+    # The excerpt shares a term with every query below, so the out-of-domain
+    # rejection does not apply and the orchestration path is exercised.
+    vector_store = FakeVectorStore(
+        results=[make_chunk(content="hola pregunta turno", section=Section.ARTICULOS)]
+    )
     analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
     retrieval = RetrievalService(
         normalizer=_NoopNormalizer(),
@@ -95,6 +99,60 @@ def test_execute_stream_emits_tokens_sources_and_done() -> None:
         MessageRole.USER,
         MessageRole.ASSISTANT,
     ]
+
+
+def _build_custom(analysis: QueryAnalysis, chunks: list) -> tuple[ChatUseCase, FakeLLMProvider]:
+    llm = FakeLLMProvider(answer="respuesta")
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=analysis),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=chunks),
+        reranker=WeightedReranker(),
+    )
+    return ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore()), llm
+
+
+def test_execute_short_circuits_general_out_of_domain_without_negation() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    use_case, llm = _build_custom(
+        QueryAnalysis(query_type=QueryType.GENERAL),
+        [make_chunk(content="Producción sobre educación rural")],
+    )
+
+    response = use_case.execute(ChatRequest(message="¿Cuál es la capital de Francia?"))
+
+    assert response.answer == INSUFFICIENT_ANSWER
+    assert response.sufficient is False
+    assert llm.prompts == []
+
+
+def test_execute_generates_for_general_query_with_coverage() -> None:
+    use_case, llm = _build_custom(
+        QueryAnalysis(query_type=QueryType.GENERAL),
+        [make_chunk(content="Proyecto sobre educacion rural")],
+    )
+
+    response = use_case.execute(ChatRequest(message="¿Quién investiga sobre educación?"))
+
+    assert response.answer == "respuesta"
+    assert llm.prompts
+
+
+def test_execute_generates_for_specific_query_without_lexical_coverage() -> None:
+    use_case, llm = _build_custom(
+        QueryAnalysis(
+            query_type=QueryType.SPECIFIC,
+            researcher_names=("Ana Gomez",),
+        ),
+        [make_chunk(content="Proyecto sobre educacion rural")],
+    )
+
+    response = use_case.execute(ChatRequest(message="¿Qué proyectos tiene Ana Gomez?"))
+
+    assert response.answer == "respuesta"
+    assert llm.prompts
 
 
 def test_execute_short_circuits_when_no_context() -> None:

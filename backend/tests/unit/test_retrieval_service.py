@@ -158,6 +158,22 @@ def test_retrieve_does_not_filter_section_for_general_query() -> None:
     assert store.last_search["section"] is None
 
 
+def test_has_distinctive_terms_detects_topic_words() -> None:
+    normalizer = _SpyNormalizer()
+    service = _build_service(normalizer, FakeQueryAnalyzer(), FakeVectorStore())
+
+    assert service.has_distinctive_terms("¿Cuál es la capital de Francia?") is True
+    assert service.has_distinctive_terms("¿Quién investiga sobre astrofísica?") is True
+
+
+def test_has_distinctive_terms_ignores_greetings_and_stopwords() -> None:
+    normalizer = _SpyNormalizer()
+    service = _build_service(normalizer, FakeQueryAnalyzer(), FakeVectorStore())
+
+    assert service.has_distinctive_terms("hola") is False
+    assert service.has_distinctive_terms("¿qué investigadores trabajan?") is False
+
+
 def test_retrieve_truncates_to_top_k_final() -> None:
     normalizer = _SpyNormalizer()
     analyzer = FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL))
