@@ -7,6 +7,7 @@ import "@fontsource/dm-sans/700.css";
 import "@fontsource/newsreader/400.css";
 import "@fontsource/newsreader/500.css";
 import App from "./App";
+import { ErrorBoundary } from "./components/ui/ErrorBoundary";
 import "./index.css";
 
 const container = document.getElementById("root");
@@ -16,6 +17,8 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

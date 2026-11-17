@@ -1,0 +1,34 @@
+.fallback {
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 32px;
+  text-align: center;
+  background: var(--paper, #f7f8f5);
+  color: var(--ink, #1c2a24);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.text {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--muted, #5a6a62);
+  line-height: 1.6;
+}
+
+.action {
+  justify-self: center;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green-deep, #28564a);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
