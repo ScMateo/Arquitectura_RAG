@@ -105,6 +105,24 @@ def test_retrieve_filters_by_single_section_for_specific_query() -> None:
     assert store.last_search["section"] is Section.PROYECTOS
 
 
+def test_retrieve_filters_articles_when_query_is_explicit() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.SPECIFIC,
+            researcher_names=("Juan Perez",),
+            sections=(Section.ARTICULOS,),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("¿cuantos articulos tiene juan perez?")
+
+    assert store.last_search is not None
+    assert store.last_search["section"] is Section.ARTICULOS
+
+
 def test_retrieve_does_not_filter_articles_section() -> None:
     normalizer = _SpyNormalizer()
     analyzer = FakeQueryAnalyzer(

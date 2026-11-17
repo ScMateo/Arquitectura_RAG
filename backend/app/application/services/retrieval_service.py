@@ -15,9 +15,11 @@ from ...domain.value_objects.section import Section
 from ...infrastructure.analysis.deterministic_analyzer import fold_text
 
 # Sections whose keyword mapping is specific enough to filter the search. The
-# "articulos" section is excluded because the keywords "publicación/publicado"
-# also cover libros and capítulos: filtering would drop valid evidence.
+# "articulos" section is excluded by default because the keywords
+# "publicación/publicado" also cover libros and capítulos: filtering would drop
+# valid evidence. It is allowed when the query says "artículo(s)" explicitly.
 _NON_FILTERABLE_SECTIONS = frozenset({Section.ARTICULOS})
+_ARTICLES_RE = re.compile(r"\bart[ií]culos?\b", re.IGNORECASE)
 
 
 class RetrievalService:
@@ -62,7 +64,10 @@ class RetrievalService:
             analysis.sections[0]
             if authors
             and len(analysis.sections) == 1
-            and analysis.sections[0] not in _NON_FILTERABLE_SECTIONS
+            and (
+                analysis.sections[0] not in _NON_FILTERABLE_SECTIONS
+                or _ARTICLES_RE.search(normalized)
+            )
             else None
         )
         chunks = self._vector_store.search(
