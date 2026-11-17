@@ -41,6 +41,7 @@ export type ChatMessage = {
   sources: Source[];
   usage?: TokenUsage | null;
   sufficient?: boolean;
+  latencyMs?: number;
   status: MessageStatus;
   createdAt: string;
 };

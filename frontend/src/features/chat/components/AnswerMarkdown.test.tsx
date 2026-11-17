@@ -38,4 +38,57 @@ describe("AnswerMarkdown", () => {
     expect(region).toContainElement(screen.getByRole("table"));
     expect(region).toHaveAttribute("tabindex", "0");
   });
+
+  it("links [n] markers to the matching source", () => {
+    const sources = [
+      {
+        author: "Ana",
+        section: "Artículos",
+        url: "https://example.com/ana",
+        excerpt: "Texto",
+      },
+      {
+        author: "Luis",
+        section: "Proyectos",
+        url: "https://example.com/luis",
+        excerpt: "Texto",
+      },
+    ];
+
+    render(<AnswerMarkdown content="Ver [1] y [2]." sources={sources} />);
+
+    expect(screen.getByRole("link", { name: "[1]" })).toHaveAttribute(
+      "href",
+      "https://example.com/ana",
+    );
+    expect(screen.getByRole("link", { name: "[2]" })).toHaveAttribute(
+      "href",
+      "https://example.com/luis",
+    );
+  });
+
+  it("leaves markers without a source as text", () => {
+    render(
+      <AnswerMarkdown
+        content="Ver [3]."
+        sources={[
+          { author: "Ana", section: "Artículos", url: "https://example.com/ana", excerpt: "" },
+        ]}
+      />,
+    );
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByText(/Ver \[3\]\./)).toBeInTheDocument();
+  });
+
+  it("does not rewrite markers inside code spans", () => {
+    render(
+      <AnswerMarkdown
+        content={"`[1]`"}
+        sources={[
+          { author: "Ana", section: "Artículos", url: "https://example.com/ana", excerpt: "" },
+        ]}
+      />,
+    );
+    expect(screen.queryByRole("link")).toBeNull();
+  });
 });

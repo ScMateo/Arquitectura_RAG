@@ -29,6 +29,9 @@ function isAbort(error: unknown): boolean {
 }
 
 function messageFrom(error: unknown): string {
+  if (error instanceof ChatApiError && error.status === 429) {
+    return "Se alcanzó el límite de consultas del proveedor. Espera un momento e inténtalo de nuevo.";
+  }
   return error instanceof ChatApiError
     ? error.message
     : "No fue posible obtener la respuesta. Inténtalo de nuevo.";
@@ -119,6 +122,7 @@ export function useChat({
       busyRef.current = true;
       setBusy(true);
       lastQuestionRef.current = question;
+      const startedAt = Date.now();
       let received = 0;
 
       try {
@@ -143,6 +147,7 @@ export function useChat({
                 status: "complete",
                 usage,
                 sufficient,
+                latencyMs: Date.now() - startedAt,
               }));
             }
           },
@@ -166,6 +171,7 @@ export function useChat({
               sources: response.sources,
               usage: response.usage ?? null,
               sufficient: response.sufficient,
+              latencyMs: Date.now() - startedAt,
               status: "complete",
             }));
           } catch (fallbackError) {
@@ -248,6 +254,7 @@ export function useChat({
       sources: [],
       usage: null,
       sufficient: undefined,
+      latencyMs: undefined,
       status: "streaming",
     }));
     await execute(question, sessionIdRef.current, lastAssistant.id);

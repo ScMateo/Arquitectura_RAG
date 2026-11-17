@@ -1,5 +1,12 @@
 import type { ChatMessage } from "../../../types/chat";
-import { citedSources, isInsufficientMessage, pluralize, uniqueSources } from "../../../utils/format";
+import {
+  citedSources,
+  formatLatency,
+  formatTokens,
+  isInsufficientMessage,
+  pluralize,
+  uniqueSources,
+} from "../../../utils/format";
 import { Badge } from "../../../components/ui/Badge";
 import { CopyIcon, InfoIcon, RefreshIcon, SparkIcon } from "../../../components/ui/Icons";
 import { Spinner } from "../../../components/ui/Spinner";
@@ -24,6 +31,8 @@ export function AnswerPanel({ message, onCopy, onRetry }: AnswerPanelProps) {
   const cvs = uniqueSources(sources).filter((source) => source.url);
   const insufficient = isInsufficientMessage(message);
   const hasBody = message.content.trim().length > 0;
+  const tokens = formatTokens(message.usage);
+  const latency = formatLatency(message.latencyMs);
 
   return (
     <article className={styles.panel} aria-busy={message.status === "streaming"}>
@@ -52,7 +61,7 @@ export function AnswerPanel({ message, onCopy, onRetry }: AnswerPanelProps) {
           <span>{message.content}</span>
         </div>
       ) : hasBody ? (
-        <AnswerMarkdown content={message.content} />
+        <AnswerMarkdown content={message.content} sources={sources} />
       ) : message.status === "streaming" ? (
         <p className={styles.insufficient}>
           <InfoIcon size={16} />
@@ -65,6 +74,8 @@ export function AnswerPanel({ message, onCopy, onRetry }: AnswerPanelProps) {
           <div className={styles.meta}>
             <span>{pluralize(sources.length, "referencia", "referencias")}</span>
             <span>{pluralize(cvs.length, "hoja de vida", "hojas de vida")}</span>
+            {tokens ? <span>{tokens}</span> : null}
+            {latency ? <span>{latency}</span> : null}
           </div>
           {message.status === "error" && onRetry ? (
             <button type="button" className={styles.copy} onClick={onRetry}>

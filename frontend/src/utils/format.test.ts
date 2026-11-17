@@ -3,7 +3,9 @@ import type { ChatMessage, Source } from "../types/chat";
 import {
   citedSources,
   createId,
+  formatLatency,
   formatRelativeTime,
+  formatTokens,
   initials,
   isInsufficientAnswer,
   isInsufficientMessage,
@@ -142,6 +144,29 @@ describe("citedSources", () => {
 
   it("keeps the sources while the answer is still streaming", () => {
     expect(citedSources(message({ status: "streaming" }))).toHaveLength(1);
+  });
+});
+
+describe("formatTokens", () => {
+  it("adds prompt and completion tokens", () => {
+    expect(formatTokens({ prompt_tokens: 1200, completion_tokens: 300 })).toBe("1.500 tokens");
+  });
+
+  it("returns an empty string without usage", () => {
+    expect(formatTokens(null)).toBe("");
+    expect(formatTokens(undefined)).toBe("");
+  });
+});
+
+describe("formatLatency", () => {
+  it("renders seconds with one decimal", () => {
+    expect(formatLatency(2350)).toBe("2.4 s");
+  });
+
+  it("returns an empty string for unknown or invalid values", () => {
+    expect(formatLatency(undefined)).toBe("");
+    expect(formatLatency(Number.NaN)).toBe("");
+    expect(formatLatency(-1)).toBe("");
   });
 });
 

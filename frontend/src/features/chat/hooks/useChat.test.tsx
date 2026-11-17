@@ -105,6 +105,22 @@ describe("useChat", () => {
     expect(onNotice).toHaveBeenCalledWith("servicio caído", "error");
   });
 
+  it("explains the provider quota error when the status is 429", async () => {
+    streamChatMock.mockRejectedValue(new ChatApiError("demasiadas solicitudes", 429));
+    sendChatMock.mockRejectedValue(new ChatApiError("demasiadas solicitudes", 429));
+
+    const { result, onNotice } = renderChat();
+    await act(async () => {
+      await result.current.send("Pregunta");
+    });
+
+    expect(result.current.messages[1].status).toBe("error");
+    expect(onNotice).toHaveBeenCalledWith(
+      "Se alcanzó el límite de consultas del proveedor. Espera un momento e inténtalo de nuevo.",
+      "error",
+    );
+  });
+
   it("does not report sources when the stream reports insufficiency", async () => {
     streamChatMock.mockImplementation(async (_request, onEvent) => {
       onEvent({ type: "token", content: "No hay información suficiente en las hojas de vida para responder." });

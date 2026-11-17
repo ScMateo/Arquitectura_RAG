@@ -1,4 +1,4 @@
-import type { ChatMessage, Source } from "../types/chat";
+import type { ChatMessage, Source, TokenUsage } from "../types/chat";
 import { INSUFFICIENT_ANSWER } from "./constants";
 
 const timeFormatter = new Intl.DateTimeFormat("es-CO", {
@@ -94,6 +94,33 @@ export function citedSources(message: ChatMessage): Source[] {
     return [];
   }
   return message.sources;
+}
+
+/**
+ * Formats the token usage of an answer, or an empty string when unknown.
+ *
+ * Args:
+ *   usage: Prompt and completion tokens reported by the backend.
+ */
+export function formatTokens(usage?: TokenUsage | null): string {
+  if (!usage) {
+    return "";
+  }
+  const total = usage.prompt_tokens + usage.completion_tokens;
+  return `${new Intl.NumberFormat("es-CO").format(total)} tokens`;
+}
+
+/**
+ * Formats a response latency in seconds, or an empty string when unknown.
+ *
+ * Args:
+ *   latencyMs: Elapsed milliseconds for the answer.
+ */
+export function formatLatency(latencyMs?: number): string {
+  if (typeof latencyMs !== "number" || !Number.isFinite(latencyMs) || latencyMs < 0) {
+    return "";
+  }
+  return `${(latencyMs / 1000).toFixed(1)} s`;
 }
 
 export function truncate(text: string, max: number): string {
