@@ -55,3 +55,10 @@ def test_count_many_skips_non_countable_sections() -> None:
     counts = counter.count_many(("Ana", "Luis"), Section.FORMACION_ACADEMICA)
 
     assert counts == {}
+
+
+def test_has_cv_detects_indexed_researchers_only() -> None:
+    counter = RecordCounter(_store())
+
+    assert counter.has_cv("Ana") is True
+    assert counter.has_cv("Nadie") is False

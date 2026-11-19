@@ -62,19 +62,7 @@ class RetrievalService:
         if analysis.is_multi_topic and not authors:
             return self._search_multi_topic(analysis.topics, self._content_words(normalized))
 
-        # Only for a specific researcher with a single, unambiguous section: the
-        # native filter cuts candidates and context tokens without risking
-        # recall on broad questions (HU-04, RT-3).
-        section = (
-            analysis.sections[0]
-            if authors
-            and len(analysis.sections) == 1
-            and (
-                analysis.sections[0] not in _NON_FILTERABLE_SECTIONS
-                or _ARTICLES_RE.search(normalized)
-            )
-            else None
-        )
+        section = self.filtered_section(analysis, normalized)
         chunks = self._vector_store.search(
             query_text=normalized,
             query_vector=query_vector,
@@ -91,6 +79,29 @@ class RetrievalService:
     def analyze(self, query: str) -> QueryAnalysis:
         """Analiza la consulta sin recuperar (útil para decidir cortocircuitos)."""
         return self._analyzer.analyze(self._normalizer.normalize(query))
+
+    def filtered_section(self, analysis: QueryAnalysis, query: str) -> Section | None:
+        """Devuelve la sección aplicada como filtro nativo, si corresponde.
+
+        Solo se filtra en consultas a un investigador concreto con una única
+        sección inequívoca: el filtro nativo reduce candidatos y tokens sin
+        arriesgar el recuerdo en consultas amplias (HU-04, RT-3). ``articulos``
+        se excluye salvo que la consulta pida "artículo(s)" explícitamente,
+        porque "publicación/publicado" también cubre libros y capítulos.
+
+        Args:
+            analysis: Análisis determinista de la consulta.
+            query: Consulta normalizada.
+
+        Returns:
+            Sección a filtrar, o ``None`` si la búsqueda debe ser abierta.
+        """
+        if not analysis.researcher_names or len(analysis.sections) != 1:
+            return None
+        section = analysis.sections[0]
+        if section in _NON_FILTERABLE_SECTIONS and not _ARTICLES_RE.search(query):
+            return None
+        return section
 
     def has_distinctive_terms(self, query: str) -> bool:
         """Indica si la consulta tiene algún término temático distintivo.

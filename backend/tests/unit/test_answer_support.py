@@ -73,6 +73,37 @@ def test_insufficient_answer_names_the_researcher() -> None:
     assert "No se encontraron registros de Ana Perez" in message
 
 
+def test_insufficient_answer_mentions_the_empty_section_of_an_indexed_cv() -> None:
+    store = FakeVectorStore()
+    store.added_chunks = [make_chunk(content="Perfil", author="Ana")]
+    analysis = QueryAnalysis(
+        query_type=QueryType.SPECIFIC,
+        researcher_names=("Ana",),
+        sections=(Section.PROYECTOS,),
+    )
+
+    message = insufficient_answer(analysis, Section.PROYECTOS, RecordCounter(store))
+
+    assert message == (
+        "No se encontraron registros de Ana en la sección proyectos "
+        "de su hoja de vida indexada."
+    )
+
+
+def test_insufficient_answer_reports_a_missing_cv() -> None:
+    analysis = QueryAnalysis(
+        query_type=QueryType.SPECIFIC,
+        researcher_names=("Ana",),
+        sections=(Section.PROYECTOS,),
+    )
+
+    message = insufficient_answer(
+        analysis, Section.PROYECTOS, RecordCounter(FakeVectorStore())
+    )
+
+    assert message == "No se encontró la hoja de vida de Ana en el corpus indexado."
+
+
 def test_insufficient_answer_is_generic_for_thematic_questions() -> None:
     analysis = QueryAnalysis(query_type=QueryType.GENERAL)
 

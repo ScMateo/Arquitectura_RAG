@@ -11,6 +11,7 @@ import re
 from ...core.constants import INSUFFICIENT_ANSWER
 from ...domain.entities.chunk import Chunk
 from ...domain.value_objects.query_analysis import QueryAnalysis
+from ...domain.value_objects.section import Section
 from .record_counter import RecordCounter
 
 # Questions that ask for a total or a comparison need a deterministic count:
@@ -77,17 +78,39 @@ def cited_chunks(answer: str, chunks: list[Chunk]) -> list[Chunk]:
     return selected or chunks
 
 
-def insufficient_answer(analysis: QueryAnalysis) -> str:
+def insufficient_answer(
+    analysis: QueryAnalysis,
+    section: Section | None = None,
+    counter: RecordCounter | None = None,
+) -> str:
     """Mensaje de rechazo sin generación (HU-04-5).
 
     Si la consulta nombra a un investigador concreto, la ausencia de fragmentos
-    se refiere a esa consulta y no a todo el corpus; decirlo así evita afirmar
-    que no hay información sobre alguien que sí está indexado.
+    se refiere a esa consulta y no a todo el corpus. Con ``counter`` se distingue
+    además entre una hoja de vida ausente y una sección vacía, para no afirmar
+    que falta el investigador cuando solo falta la sección pedida.
+
+    Args:
+        analysis: Análisis determinista con nombres y secciones detectados.
+        section: Sección aplicada como filtro nativo, si la hubo.
+        counter: Contador con acceso a las hojas indexadas; ``None`` desactiva
+            la comprobación de existencia.
+
+    Returns:
+        Mensaje de rechazo adecuado al alcance de la consulta.
     """
-    if len(analysis.researcher_names) == 1:
-        name = " ".join(analysis.researcher_names[0].split())
+    if len(analysis.researcher_names) != 1:
+        return INSUFFICIENT_ANSWER
+    raw_name = analysis.researcher_names[0]
+    name = " ".join(raw_name.split())
+    if counter is not None and not counter.has_cv(raw_name):
+        return f"No se encontró la hoja de vida de {name} en el corpus indexado."
+    if section is not None:
         return (
-            f"No se encontraron registros de {name} para esa consulta "
-            "en las hojas de vida indexadas."
+            f"No se encontraron registros de {name} en la sección "
+            f"{section.value} de su hoja de vida indexada."
         )
-    return INSUFFICIENT_ANSWER
+    return (
+        f"No se encontraron registros de {name} para esa consulta "
+        "en su hoja de vida indexada."
+    )

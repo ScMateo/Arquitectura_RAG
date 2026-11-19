@@ -69,3 +69,17 @@ class RecordCounter:
             if total is not None:
                 counts[author] = total
         return counts
+
+    def has_cv(self, author: str) -> bool:
+        """Indica si el investigador tiene al menos un fragmento indexado.
+
+        Permite distinguir "no está en el corpus" de "su hoja no tiene la
+        sección solicitada" al redactar un rechazo.
+
+        Args:
+            author: Nombre del investigador tal como aparece indexado.
+
+        Returns:
+            ``True`` si la hoja de vida está indexada.
+        """
+        return bool(self._vector_store.list_by_author(author, limit=1))

@@ -422,9 +422,11 @@ de Olena (126), las fuentes coinciden con las citas (1–12 por respuesta) y P4/
 se rechazan sin gastar generación. El coste por caso queda en 390–4.947 tokens de
 prompt, dentro del límite de 8.000 TPM de Groq con una petición por minuto.
 
-Limitación conocida: si el investigador existe pero no tiene registros en la
-sección pedida, la respuesta indica que no se encontraron registros para esa
-consulta, sin distinguir todavía entre investigador ausente y sección vacía.
+Distinción de rechazos: cuando la consulta nombra a un investigador y no hay
+fragmentos, el mensaje consulta su hoja completa con `list_by_author` y separa
+tres casos: hoja ausente del corpus, sección solicitada vacía (se nombra la
+sección) y consulta sin coincidencias dentro de una hoja indexada. El filtro por
+sección solo se menciona si realmente se aplicó en la búsqueda.
 
 ## 13. Referencias
 

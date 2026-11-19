@@ -47,7 +47,11 @@ class ChatUseCase:
             request.message, analysis, chunks
         )
         if short_circuit:
-            answer = insufficient_answer(analysis)
+            answer = insufficient_answer(
+                analysis,
+                self._retrieval_service.filtered_section(analysis, request.message),
+                self._record_counter,
+            )
             usage = TokenUsage()
             sufficient = False
         else:
@@ -100,7 +104,11 @@ class ChatUseCase:
             request.message, analysis, chunks
         )
         if short_circuit:
-            answer = insufficient_answer(analysis)
+            answer = insufficient_answer(
+                analysis,
+                self._retrieval_service.filtered_section(analysis, request.message),
+                self._record_counter,
+            )
             self._conversation_store.add_message(
                 session_id, Message(role=MessageRole.USER, content=request.message)
             )

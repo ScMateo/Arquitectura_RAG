@@ -72,6 +72,42 @@ def test_short_circuit_names_the_researcher_when_there_are_no_chunks() -> None:
     assert response.sources == []
 
 
+def test_short_circuit_reports_the_empty_section_when_the_cv_is_indexed() -> None:
+    from app.application.services.record_counter import RecordCounter
+
+    vector_store = FakeVectorStore(results=[])
+    vector_store.added_chunks = [
+        make_chunk(content="Perfil", author="Ana Perez", section=Section.IDENTIFICACION)
+    ]
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(
+            analysis=QueryAnalysis(
+                query_type=QueryType.SPECIFIC,
+                researcher_names=("Ana Perez",),
+                sections=(Section.PROYECTOS,),
+            )
+        ),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=vector_store,
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(
+        retrieval,
+        GenerationService(FakeLLMProvider()),
+        InMemoryConversationStore(),
+        RecordCounter(vector_store),
+    )
+
+    response = use_case.execute(ChatRequest(message="¿Qué proyectos tiene Ana Perez?"))
+
+    assert response.answer == (
+        "No se encontraron registros de Ana Perez en la sección proyectos "
+        "de su hoja de vida indexada."
+    )
+    assert response.sufficient is False
+
+
 def test_execute_injects_verified_counts_for_counting_questions() -> None:
     from app.application.services.record_counter import RecordCounter
 
