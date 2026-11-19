@@ -426,7 +426,10 @@ Distinción de rechazos: cuando la consulta nombra a un investigador y no hay
 fragmentos, el mensaje consulta su hoja completa con `list_by_author` y separa
 tres casos: hoja ausente del corpus, sección solicitada vacía (se nombra la
 sección) y consulta sin coincidencias dentro de una hoja indexada. El filtro por
-sección solo se menciona si realmente se aplicó en la búsqueda.
+sección solo se menciona si realmente se aplicó en la búsqueda. Verificado en
+vivo con P4: ahora responde "No se encontraron registros de PABLO ANDRES
+MENDOZA SANCHEZ en la sección proyectos de su hoja de vida indexada." en lugar
+de atribuir la ausencia a todo el corpus.
 
 ## 13. Referencias
 
