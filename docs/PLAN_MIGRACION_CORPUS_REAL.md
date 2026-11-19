@@ -415,11 +415,12 @@ casos respondieron sin error HTTP, pero aparecieron cinco defectos de calidad:
 
 Validación del conteo: los separadores de registro detectados en los fragmentos
 coinciden exactamente con el campo original del CSV (Elena Stashenko: 314
-artículos; Olena Klimenko: 126). Tras las correcciones, P1 lista 13 proyectos sin
-truncarse (631 tokens de salida), P3 responde 314 artículos, C1 responde Elena
-(314) por encima de Olena (126) y las fuentes coinciden con las citas. El coste
-por caso queda en 3,6–5,0 mil tokens de prompt, dentro del límite de 8.000 TPM
-de Groq con una petición por minuto.
+artículos; Olena Klimenko: 126). Tras las correcciones, la corrida final de 10
+casos terminó sin errores en 0,1–2,8 s: P1 lista 18 proyectos sin truncarse (930
+tokens de salida), P3 responde 314 artículos, C1 responde Elena (314) por encima
+de Olena (126), las fuentes coinciden con las citas (1–12 por respuesta) y P4/N1
+se rechazan sin gastar generación. El coste por caso queda en 390–4.947 tokens de
+prompt, dentro del límite de 8.000 TPM de Groq con una petición por minuto.
 
 Limitación conocida: si el investigador existe pero no tiene registros en la
 sección pedida, la respuesta indica que no se encontraron registros para esa
