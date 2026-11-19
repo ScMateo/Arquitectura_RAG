@@ -39,6 +39,19 @@ def test_generate_respects_context_token_budget() -> None:
     assert "CHUNK_3" not in prompt
 
 
+def test_used_context_returns_only_the_chunks_sent_to_the_model() -> None:
+    llm = FakeLLMProvider()
+    service = GenerationService(llm, max_context_tokens=60)
+    chunks = [make_chunk(content=f"CHUNK_{index} " + "x" * 200) for index in range(4)]
+
+    service.generate("q", chunks, [])
+
+    used = service.used_context()
+    assert used
+    assert used == chunks[: len(used)]
+    assert len(used) < len(chunks)
+
+
 def test_generate_without_budget_includes_every_chunk() -> None:
     llm = FakeLLMProvider()
     service = GenerationService(llm)

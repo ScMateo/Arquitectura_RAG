@@ -12,6 +12,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from ...core.exceptions import LLMQuotaError, LLMUnavailableError
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
 from ...domain.value_objects.token_usage import TokenUsage
@@ -34,6 +35,7 @@ class GeminiAdapter:
         timeout_ms: int = 60000,
         analysis_temperature: float = 0.0,
         generation_temperature: float = 0.5,
+        max_output_tokens: int = 1800,
     ) -> None:
         self._client = genai.Client(
             api_key=api_key,
@@ -42,6 +44,7 @@ class GeminiAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
+        self._max_output_tokens = max_output_tokens
         self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
@@ -83,6 +86,7 @@ class GeminiAdapter:
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     temperature=self._generation_temperature,
+                    max_output_tokens=self._max_output_tokens,
                 ),
             )
             self._record_usage(getattr(response, "usage_metadata", None))
@@ -98,6 +102,7 @@ class GeminiAdapter:
             contents=prompt,
             config=types.GenerateContentConfig(
                 temperature=self._generation_temperature,
+                max_output_tokens=self._max_output_tokens,
             ),
         ):
             self._record_usage(getattr(chunk, "usage_metadata", None))
@@ -130,10 +135,29 @@ class GeminiAdapter:
                 return operation()
             except Exception as exc:
                 if not self._is_retryable(exc) or attempt == max_attempts - 1:
-                    raise
+                    translated = self._translate_error(exc)
+                    if translated is exc:
+                        raise
+                    raise translated from exc
                 time.sleep(wait)
                 wait *= 2
         raise RuntimeError("No se obtuvo respuesta del modelo.")
+
+    @staticmethod
+    def _translate_error(exc: Exception) -> Exception:
+        """Convierte errores del SDK en errores de dominio con estado HTTP."""
+        code = getattr(exc, "code", None)
+        message = str(exc).lower()
+        if (
+            code == 429
+            or "429" in message
+            or "resource_exhausted" in message
+            or "quota" in message
+        ):
+            return LLMQuotaError(str(exc))
+        if code == 503 or "503" in message or "unavailable" in message:
+            return LLMUnavailableError(str(exc))
+        return exc
 
     @staticmethod
     def _is_retryable(exc: Exception) -> bool:

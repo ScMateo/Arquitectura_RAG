@@ -55,3 +55,24 @@ class IVectorStore(Protocol):
             Nombres distintos de autores indexados.
         """
         ...
+
+    def list_by_author(
+        self,
+        author: str,
+        section: Section | None = None,
+        limit: int = 5000,
+    ) -> list[Chunk]:
+        """Devuelve todos los fragmentos de un investigador (sin búsqueda).
+
+        Se usa para conteos deterministas sobre la hoja de vida completa: un
+        total no puede calcularse a partir del contexto truncado del prompt.
+
+        Args:
+            author: Nombre del investigador.
+            section: Sección opcional a la que restringir el listado.
+            limit: Número máximo de fragmentos a recuperar.
+
+        Returns:
+            Fragmentos del investigador, sin puntuación de relevancia.
+        """
+        ...

@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.application.services.generation_service import GenerationService
+from app.application.services.record_counter import RecordCounter
 from app.application.services.retrieval_service import RetrievalService
 from app.application.use_cases.chat_use_case import ChatUseCase
 from app.core.config import get_settings
@@ -115,6 +116,7 @@ def get_chat_use_case() -> ChatUseCase:
         retrieval_service=retrieval_service,
         generation_service=generation_service,
         conversation_store=conversation_store,
+        record_counter=RecordCounter(_get_vector_store()),
     )
 
 

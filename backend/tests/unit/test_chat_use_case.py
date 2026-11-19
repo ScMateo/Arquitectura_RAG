@@ -49,6 +49,106 @@ def _build_use_case(
     return ChatUseCase(retrieval, generation, store), store, llm
 
 
+def test_short_circuit_names_the_researcher_when_there_are_no_chunks() -> None:
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(
+            analysis=QueryAnalysis(
+                query_type=QueryType.SPECIFIC,
+                researcher_names=("Ana Perez",),
+                sections=(Section.PROYECTOS,),
+            )
+        ),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(FakeLLMProvider()), InMemoryConversationStore())
+
+    response = use_case.execute(ChatRequest(message="¿Qué proyectos tiene Ana Perez?"))
+
+    assert "No se encontraron registros de Ana Perez" in response.answer
+    assert response.sufficient is False
+    assert response.sources == []
+
+
+def test_execute_injects_verified_counts_for_counting_questions() -> None:
+    from app.application.services.record_counter import RecordCounter
+
+    vector_store = FakeVectorStore(
+        results=[
+            make_chunk(
+                content="artículos de Elena Stashenko",
+                author="Elena Stashenko",
+            )
+        ]
+    )
+    vector_store.added_chunks = [
+        make_chunk(
+            content="Producción bibliográfica - Artículo uno",
+            author="Elena Stashenko",
+        ),
+        make_chunk(
+            content="Producción bibliográfica - Artículo dos",
+            author="Elena Stashenko",
+        ),
+    ]
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.SPECIFIC,
+            researcher_names=("Elena Stashenko",),
+            sections=(Section.ARTICULOS,),
+        )
+    )
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=analyzer,
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=vector_store,
+        reranker=WeightedReranker(),
+    )
+    llm = FakeLLMProvider(answer="Elena Stashenko tiene 2 artículos [1].")
+    use_case = ChatUseCase(
+        retrieval,
+        GenerationService(llm),
+        InMemoryConversationStore(),
+        RecordCounter(vector_store),
+    )
+
+    response = use_case.execute(
+        ChatRequest(message="¿Cuántos artículos tiene Elena Stashenko?")
+    )
+
+    assert "DATOS VERIFICADOS" in llm.prompts[0]
+    assert "Elena Stashenko: 2 registros en la sección articulos" in llm.prompts[0]
+    assert response.sufficient is True
+
+
+def test_execute_keeps_only_cited_sources() -> None:
+    vector_store = FakeVectorStore(
+        results=[
+            make_chunk(content="dato uno sobre hola"),
+            make_chunk(content="dato dos sobre hola"),
+        ]
+    )
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(
+            analysis=QueryAnalysis(query_type=QueryType.GENERAL)
+        ),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=vector_store,
+        reranker=WeightedReranker(),
+    )
+    llm = FakeLLMProvider(answer="La respuesta es el segundo dato [2].")
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    response = use_case.execute(ChatRequest(message="hola"))
+
+    assert len(response.sources) == 1
+    assert "dos" in response.sources[0].excerpt
+
+
 def test_execute_returns_answer_and_sources() -> None:
     use_case, _, _ = _build_use_case()
     response = use_case.execute(ChatRequest(message="hola"))
@@ -174,6 +274,60 @@ def test_execute_generates_for_specific_query_without_lexical_coverage() -> None
 
     assert response.answer == "respuesta"
     assert llm.prompts
+
+
+def test_execute_marks_insufficient_when_model_refuses() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    llm = FakeLLMProvider(answer=INSUFFICIENT_ANSWER)
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL)),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[make_chunk(content="educación rural")]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    response = use_case.execute(ChatRequest(message="¿Quién investiga sobre educación?"))
+
+    assert response.answer == INSUFFICIENT_ANSWER
+    assert response.sufficient is False
+    assert response.sources == []
+
+
+def test_execute_stream_marks_insufficient_when_model_refuses() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    llm = FakeLLMProvider(answer=INSUFFICIENT_ANSWER)
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL)),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=FakeVectorStore(results=[make_chunk(content="educación rural")]),
+        reranker=WeightedReranker(),
+    )
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    events = list(
+        use_case.execute_stream(
+            ChatRequest(message="¿Quién investiga sobre educación?", session_id="s")
+        )
+    )
+
+    assert events[-1].sufficient is False
+    assert events[-2].sources == []
+
+
+def test_is_refusal_tolerates_punctuation_and_accents() -> None:
+    from app.core.constants import INSUFFICIENT_ANSWER
+
+    assert ChatUseCase._is_refusal(INSUFFICIENT_ANSWER.upper())
+    assert ChatUseCase._is_refusal(f"{INSUFFICIENT_ANSWER}.")
+    assert not ChatUseCase._is_refusal(
+        "No hay información suficiente en una sección, pero la hoja registra "
+        "tres proyectos y dos artículos."
+    )
 
 
 def test_execute_short_circuits_when_no_context() -> None:

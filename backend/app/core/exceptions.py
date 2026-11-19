@@ -15,3 +15,15 @@ class ConfigurationError(DomainError):
 
 class IngestionError(DomainError):
     """Fallo en cleaner/chunker/indexer."""
+
+
+class LLMQuotaError(DomainError):
+    """El proveedor del LLM agotó su cuota o límite por minuto (HTTP 429)."""
+
+    def __init__(self, message: str, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+class LLMUnavailableError(DomainError):
+    """El proveedor del LLM no está disponible temporalmente (HTTP 503)."""

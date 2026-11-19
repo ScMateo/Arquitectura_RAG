@@ -16,6 +16,7 @@ from typing import Any, Literal, TypeVar
 from groq import Groq
 from pydantic import BaseModel, Field
 
+from ...core.exceptions import LLMQuotaError, LLMUnavailableError
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
 from ...domain.value_objects.token_usage import TokenUsage
@@ -50,6 +51,8 @@ class GroqAdapter:
         timeout_ms: int = 60000,
         analysis_temperature: float = 0.0,
         generation_temperature: float = 0.5,
+        max_output_tokens: int = 2200,
+        reasoning_effort: str = "low",
         client: Any | None = None,
     ) -> None:
         self._client = client if client is not None else Groq(
@@ -60,7 +63,20 @@ class GroqAdapter:
         self._model = model
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
+        self._max_output_tokens = max_output_tokens
+        self._reasoning_effort = reasoning_effort
         self._last_usage = TokenUsage()
+
+    def _generation_kwargs(self) -> dict[str, Any]:
+        """Argumentos de generación; el esfuerzo de razonamiento solo aplica a gpt-oss.
+
+        ``gpt-oss`` es un modelo de razonamiento: sin acotarlo, los tokens
+        ocultos consumen el presupuesto de salida y truncan la respuesta.
+        """
+        kwargs: dict[str, Any] = {"max_tokens": self._max_output_tokens}
+        if "gpt-oss" in self._model:
+            kwargs["reasoning_effort"] = self._reasoning_effort
+        return kwargs
 
     def analyze_query(self, query: str) -> QueryAnalysis:
         prompt = _ANALYSIS_PROMPT.format(query=query)
@@ -90,6 +106,7 @@ class GroqAdapter:
                 model=self._model,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=self._generation_temperature,
+                **self._generation_kwargs(),
             )
             self._record_usage(getattr(response, "usage", None))
             content = response.choices[0].message.content
@@ -129,6 +146,7 @@ class GroqAdapter:
             temperature=self._generation_temperature,
             stream=True,
             extra_body={"stream_options": {"include_usage": True}},
+            **self._generation_kwargs(),
         )
 
     def _retry(
@@ -149,13 +167,31 @@ class GroqAdapter:
                 return operation()
             except Exception as exc:
                 if not self._is_retryable(exc) or attempt == max_attempts - 1:
-                    raise
+                    translated = self._translate_error(exc)
+                    if translated is exc:
+                        raise
+                    raise translated from exc
                 delay = self._retry_after(exc)
                 if delay is None:
                     delay = wait
                     wait *= 2
                 sleep(delay)
         raise RuntimeError("No se obtuvo respuesta del modelo.")
+
+    @staticmethod
+    def _translate_error(exc: Exception) -> Exception:
+        """Convierte errores del SDK en errores de dominio con estado HTTP.
+
+        Groq responde 413 cuando la petición supera el límite de tokens por
+        minuto (no solo cuando el cuerpo es demasiado grande); se trata igual
+        que un 429 para que la API devuelva una cuota agotada y no un 500.
+        """
+        status = getattr(exc, "status_code", None)
+        if status in {413, 429}:
+            return LLMQuotaError(str(exc), retry_after=GroqAdapter._retry_after(exc))
+        if isinstance(status, int) and 500 <= status < 600:
+            return LLMUnavailableError(str(exc))
+        return exc
 
     @staticmethod
     def _retry_after(exc: Exception) -> float | None:

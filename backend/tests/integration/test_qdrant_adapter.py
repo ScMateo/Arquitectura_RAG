@@ -174,3 +174,24 @@ def test_multi_author_filter_is_applied(adapter: QdrantAdapter) -> None:
     assert results
     assert {chunk.author for chunk in results} == {"Ana", "Luis"}
 
+
+def test_list_by_author_returns_all_chunks_without_score(
+    adapter: QdrantAdapter,
+) -> None:
+    adapter.add(
+        [
+            make_chunk(content="a1", author="Ana", section=Section.ARTICULOS),
+            make_chunk(content="a2", author="Ana", section=Section.ARTICULOS),
+            make_chunk(content="a3", author="Ana", section=Section.PROYECTOS),
+            make_chunk(content="l1", author="Luis", section=Section.ARTICULOS),
+        ],
+        [[1.0, 0.0, 0.0]] * 4,
+    )
+
+    articles = adapter.list_by_author("Ana", Section.ARTICULOS)
+    everything = adapter.list_by_author("Ana")
+
+    assert len(articles) == 2
+    assert len(everything) == 3
+    assert all(chunk.score is None for chunk in everything)
+

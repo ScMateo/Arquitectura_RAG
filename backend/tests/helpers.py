@@ -63,8 +63,8 @@ class FakeVectorStore:
         self.added_vectors: list[list[float]] = []
         self.results = list(results or [])
         self.last_search: dict | None = None
+        self.last_list: dict | None = None
         self.authors: list[str] = []
-
     def add(self, chunks: Sequence[Chunk], vectors: Sequence[Sequence[float]]) -> None:
         self.added_chunks.extend(chunks)
         self.added_vectors.extend([list(vector) for vector in vectors])
@@ -88,6 +88,19 @@ class FakeVectorStore:
 
     def list_authors(self) -> list[str]:
         return list(self.authors)
+
+    def list_by_author(
+        self,
+        author: str,
+        section: Section | None = None,
+        limit: int = 5000,
+    ) -> list[Chunk]:
+        self.last_list = {"author": author, "section": section, "limit": limit}
+        return [
+            chunk
+            for chunk in self.added_chunks
+            if chunk.author == author and (section is None or chunk.section == section)
+        ][:limit]
 
 
 class FakeQueryAnalyzer:

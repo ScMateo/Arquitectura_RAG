@@ -1,6 +1,12 @@
 import type { Link, Node, Root, Text } from "mdast";
 
-const CITATION = /\[(\d+)\]/g;
+/**
+ * Citation markers accepted by the renderer.
+ *
+ * The model normally emits `[1]`, but some providers use full-width brackets
+ * (`【1】`) or append a line range (`【1†L1-L4】`); both are linked the same way.
+ */
+const CITATION = /(?:\[|【)\s*(\d+)(?:\s*†[^\]】]*)?\s*(?:\]|】)/g;
 
 /** Node types whose children must not be rewritten as citations. */
 const SKIP = new Set([

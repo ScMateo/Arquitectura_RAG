@@ -33,6 +33,7 @@ def build_llm_provider(settings: Settings) -> ILLMProvider:
             timeout_ms=settings.llm_timeout_ms,
             analysis_temperature=settings.llm_temperature_analysis,
             generation_temperature=settings.llm_temperature_generation,
+            max_output_tokens=settings.max_output_tokens,
         )
 
     if settings.google_api_key is None:
@@ -43,4 +44,5 @@ def build_llm_provider(settings: Settings) -> ILLMProvider:
         timeout_ms=settings.llm_timeout_ms,
         analysis_temperature=settings.llm_temperature_analysis,
         generation_temperature=settings.llm_temperature_generation,
+        max_output_tokens=settings.max_output_tokens,
     )

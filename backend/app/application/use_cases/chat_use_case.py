@@ -9,8 +9,16 @@ from ...domain.interfaces.conversation_store import IConversationStore
 from ...domain.value_objects.message_role import MessageRole
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.token_usage import TokenUsage
+from ...infrastructure.analysis.deterministic_analyzer import fold_text
 from ..dto.chat import ChatRequest, ChatResponse, ChatStreamEvent, SourceDTO
+from ..services.answer_support import (
+    cited_chunks,
+    insufficient_answer,
+    normalize_citations,
+    verified_facts,
+)
 from ..services.generation_service import GenerationService
+from ..services.record_counter import RecordCounter
 from ..services.retrieval_service import RetrievalService
 
 
@@ -22,10 +30,12 @@ class ChatUseCase:
         retrieval_service: RetrievalService,
         generation_service: GenerationService,
         conversation_store: IConversationStore,
+        record_counter: RecordCounter | None = None,
     ) -> None:
         self._retrieval_service = retrieval_service
         self._generation_service = generation_service
         self._conversation_store = conversation_store
+        self._record_counter = record_counter
 
     def execute(self, request: ChatRequest) -> ChatResponse:
         session_id = request.session_id or "default"
@@ -37,11 +47,19 @@ class ChatUseCase:
             request.message, analysis, chunks
         )
         if short_circuit:
-            answer = INSUFFICIENT_ANSWER
+            answer = insufficient_answer(analysis)
             usage = TokenUsage()
+            sufficient = False
         else:
-            answer = self._generation_service.generate(request.message, chunks, history)
+            facts = verified_facts(request.message, analysis, self._record_counter)
+            answer = self._generation_service.generate(
+                request.message, chunks, history, facts
+            )
+            answer = normalize_citations(answer)
             usage = self._generation_service.usage()
+            sufficient = not self._is_refusal(answer)
+            if not sufficient:
+                answer = INSUFFICIENT_ANSWER
 
         self._conversation_store.add_message(
             session_id, Message(role=MessageRole.USER, content=request.message)
@@ -54,11 +72,16 @@ class ChatUseCase:
             answer=answer,
             sources=(
                 []
-                if short_circuit
-                else [self._to_source_dto(chunk) for chunk in chunks]
+                if not sufficient
+                else [
+                    self._to_source_dto(chunk)
+                    for chunk in cited_chunks(
+                        answer, self._generation_service.used_context()
+                    )
+                ]
             ),
             usage=usage,
-            sufficient=not short_circuit,
+            sufficient=sufficient,
         )
 
     def execute_stream(self, request: ChatRequest) -> Iterator[ChatStreamEvent]:
@@ -77,7 +100,7 @@ class ChatUseCase:
             request.message, analysis, chunks
         )
         if short_circuit:
-            answer = INSUFFICIENT_ANSWER
+            answer = insufficient_answer(analysis)
             self._conversation_store.add_message(
                 session_id, Message(role=MessageRole.USER, content=request.message)
             )
@@ -89,16 +112,22 @@ class ChatUseCase:
             yield ChatStreamEvent(type="done", usage=TokenUsage(), sufficient=False)
             return
 
-        sources = [self._to_source_dto(chunk) for chunk in chunks]
-
         parts: list[str] = []
+        facts = verified_facts(request.message, analysis, self._record_counter)
         for delta in self._generation_service.generate_stream(
-            request.message, chunks, history
+            request.message, chunks, history, facts
         ):
             parts.append(delta)
             yield ChatStreamEvent(type="token", content=delta)
 
-        answer = "".join(parts)
+        answer = normalize_citations("".join(parts))
+        sufficient = not self._is_refusal(answer)
+        sources = [
+            self._to_source_dto(chunk)
+            for chunk in cited_chunks(
+                answer, self._generation_service.used_context()
+            )
+        ]
         self._conversation_store.add_message(
             session_id, Message(role=MessageRole.USER, content=request.message)
         )
@@ -106,11 +135,11 @@ class ChatUseCase:
             session_id, Message(role=MessageRole.ASSISTANT, content=answer)
         )
 
-        yield ChatStreamEvent(type="sources", sources=sources)
+        yield ChatStreamEvent(type="sources", sources=sources if sufficient else [])
         yield ChatStreamEvent(
             type="done",
             usage=self._generation_service.usage(),
-            sufficient=True,
+            sufficient=sufficient,
         )
 
     def _should_short_circuit(
@@ -140,6 +169,21 @@ class ChatUseCase:
         if not self._retrieval_service.has_distinctive_terms(query):
             return False
         return analysis.is_negative or not analysis.researcher_names
+
+    @staticmethod
+    def _is_refusal(answer: str) -> bool:
+        """Detecta si el modelo declaró que el contexto no permite responder.
+
+        El prompt exige la frase canónica cuando no hay relación entre contexto
+        y pregunta. Se compara sin acentos ni puntuación para tolerar pequeñas
+        variaciones del proveedor, y solo se acepta como rechazo si no añade
+        contenido sustantivo (HU-04-5).
+        """
+        folded = " ".join(fold_text(answer).split()).strip(" .")
+        canonical = " ".join(fold_text(INSUFFICIENT_ANSWER).split()).strip(" .")
+        return folded == canonical or (
+            folded.startswith(canonical) and len(folded) <= len(canonical) + 40
+        )
 
     @staticmethod
     def _to_source_dto(chunk: Chunk) -> SourceDTO:

@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from app.core.exceptions import LLMQuotaError, LLMUnavailableError
 from app.domain.value_objects.query_type import QueryType
 from app.infrastructure.llm.groq_adapter import GroqAdapter
 
@@ -28,6 +29,14 @@ class _Client:
 def _response(content: str | None) -> object:
     message = SimpleNamespace(content=content)
     return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+
+class _ProviderError(Exception):
+    """Error con el atributo ``status_code`` que expone el SDK de Groq."""
+
+    def __init__(self, status_code: int) -> None:
+        super().__init__(f"status {status_code}")
+        self.status_code = status_code
 
 
 def _chunk(content: str | None) -> object:
@@ -74,6 +83,30 @@ def test_generate_returns_content() -> None:
 
     assert adapter.generate("prompt") == "respuesta"
     assert completions.calls[0]["model"] == "openai/gpt-oss-120b"
+    assert completions.calls[0]["max_tokens"] == 2200
+    assert completions.calls[0]["reasoning_effort"] == "low"
+
+
+def test_generate_omits_reasoning_effort_for_non_reasoning_models() -> None:
+    completions = _Completions([_response("respuesta")])
+    adapter = GroqAdapter(
+        api_key="test", model="llama-3.3-70b-versatile", client=_Client(completions)
+    )
+
+    adapter.generate("prompt")
+
+    assert "reasoning_effort" not in completions.calls[0]
+
+
+def test_generate_uses_configured_output_limit() -> None:
+    completions = _Completions([_response("respuesta")])
+    adapter = GroqAdapter(
+        api_key="test", client=_Client(completions), max_output_tokens=700
+    )
+
+    adapter.generate("prompt")
+
+    assert completions.calls[0]["max_tokens"] == 700
 
 
 def test_generate_raises_on_empty_content() -> None:
@@ -181,3 +214,33 @@ def test_retry_raises_on_permanent_error() -> None:
 
     with pytest.raises(RuntimeError, match="400"):
         adapter._retry(operation, base_wait=0.0)
+
+
+def test_retry_translates_request_too_large_into_quota_error() -> None:
+    adapter = GroqAdapter(api_key="test", client=_Client(_Completions([])))
+
+    def operation() -> str:
+        raise _ProviderError(413)
+
+    with pytest.raises(LLMQuotaError):
+        adapter._retry(operation, base_wait=0.0)
+
+
+def test_retry_translates_exhausted_rate_limit_into_quota_error() -> None:
+    adapter = GroqAdapter(api_key="test", client=_Client(_Completions([])))
+
+    def operation() -> str:
+        raise _ProviderError(429)
+
+    with pytest.raises(LLMQuotaError):
+        adapter._retry(operation, base_wait=0.0, max_attempts=1)
+
+
+def test_retry_translates_server_error_into_unavailable_error() -> None:
+    adapter = GroqAdapter(api_key="test", client=_Client(_Completions([])))
+
+    def operation() -> str:
+        raise _ProviderError(503)
+
+    with pytest.raises(LLMUnavailableError):
+        adapter._retry(operation, base_wait=0.0, max_attempts=1)

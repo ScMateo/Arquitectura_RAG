@@ -121,6 +121,36 @@ class QdrantAdapter:
                 break
         return sorted(authors)
 
+    def list_by_author(
+        self,
+        author: str,
+        section: Section | None = None,
+        limit: int = 5000,
+    ) -> list[Chunk]:
+        """Recupera por scroll todos los fragmentos de un investigador.
+
+        El conteo de registros (p. ej. artículos) exige la hoja completa, no el
+        contexto truncado que se envía al modelo.
+        """
+        if not self._client.collection_exists(self._collection):
+            return []
+        chunks: list[Chunk] = []
+        offset: Any = None
+        query_filter = self._build_filter([author], section)
+        while len(chunks) < limit:
+            points, offset = self._client.scroll(
+                collection_name=self._collection,
+                scroll_filter=query_filter,
+                with_payload=True,
+                with_vectors=False,
+                limit=min(256, limit - len(chunks)),
+                offset=offset,
+            )
+            chunks.extend(self._to_chunk(point) for point in points)
+            if offset is None:
+                break
+        return chunks
+
     def _prefetch(
         self,
         query_text: str,
@@ -250,7 +280,7 @@ class QdrantAdapter:
             author=payload["author"],
             section=Section(payload["section"]),
             url=CvLACUrl(payload["url"]),
-            score=point.score,
+            score=getattr(point, "score", None),
             researcher_id=payload.get("researcher_id", ""),
             departamentos=tuple(payload.get("departamentos") or ()),
             grupos=tuple(payload.get("grupos") or ()),

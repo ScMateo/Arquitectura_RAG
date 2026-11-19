@@ -105,3 +105,44 @@ def test_chat_stream_emits_sse_events(client: TestClient) -> None:
     assert '"type":"token"' in body
     assert '"type":"sources"' in body
     assert '"type":"done"' in body
+
+
+def test_chat_maps_quota_error_to_429() -> None:
+    from app.api.dependencies import get_chat_use_case
+    from app.core.exceptions import LLMQuotaError
+    from app.main import app
+
+    class _QuotaUseCase:
+        def execute(self, request) -> ChatResponse:
+            raise LLMQuotaError("tokens per minute exceeded", retry_after=12)
+
+    app.dependency_overrides[get_chat_use_case] = lambda: _QuotaUseCase()
+    try:
+        with TestClient(app) as test_client:
+            response = test_client.post("/api/chat", json={"message": "hola"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 429
+    assert response.headers["retry-after"] == "12"
+    assert "cuota" in response.json()["detail"]
+
+
+def test_chat_maps_unavailable_error_to_503() -> None:
+    from app.api.dependencies import get_chat_use_case
+    from app.core.exceptions import LLMUnavailableError
+    from app.main import app
+
+    class _UnavailableUseCase:
+        def execute(self, request) -> ChatResponse:
+            raise LLMUnavailableError("provider down")
+
+    app.dependency_overrides[get_chat_use_case] = lambda: _UnavailableUseCase()
+    try:
+        with TestClient(app) as test_client:
+            response = test_client.post("/api/chat", json={"message": "hola"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 503
+    assert "no está disponible" in response.json()["detail"]

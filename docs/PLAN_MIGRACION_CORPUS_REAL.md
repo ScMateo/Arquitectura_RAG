@@ -132,7 +132,7 @@ Se introduce `max_context_tokens` (config, p. ej. 4.000–6.000). El contexto se
 
 ### 4.5 Conteo determinista
 
-Las consultas "¿cuántos/cuántas/número de ... tiene X?" (específica + sección + verbo de cantidad) se resuelven **contando unidades lógicas** de la sección, sin pasar por el LLM. Evita el problema de `Answer Correctness` en comparativas (0,463 medido) y ahorra generación.
+Las consultas "¿cuántos/cuántas/número de ... tiene X?" (específica + sección + verbo de cantidad) se resuelven **contando registros sobre la hoja completa**, sin pedirle el total al LLM. `RecordCounter` cuenta los separadores de registro que emite cada sección (`Producción bibliográfica - Artículo`, `Tipo de proyecto:`, `Producción bibliográfica - Libro`); los conteos se validaron contra el CSV y coinciden exactamente con el campo original. El resultado se inyecta en el prompt como `DATOS VERIFICADOS`, de modo que comparativas como "quién tiene más artículos" no dependan de los pocos fragmentos que caben en el contexto.
 
 ### 4.6 Embedding en GPU + snapshot
 
@@ -368,10 +368,10 @@ Registro del avance real sobre la muestra estratificada de 100 hojas de vida.
 |---|---|---|
 | 0. Muestra y línea base | Completada | `cvlac_real_sample`: 2.108 puntos, 100 `researcher_id`, 100 autores, 5 índices de payload; consultas específicas, generales y negativas verificadas; una respuesta real con 4 fuentes y 1.338 tokens de prompt |
 | 1. Metadatos e identidad | Completada | `Chunk.researcher_id/departamentos/grupos`, `CsvMetadataRepository`, payload e índices en Qdrant, índice de nombres sin scroll |
-| 2. Recuperación y tokens | Parcial | Filtro por sección (incluido `articulos` explícito), presupuesto `max_context_tokens`, señal `sufficient`, rechazo fuera de dominio sin generar, índices de payload. Pendiente: conteo determinista, acrónimos y deduplicación |
+| 2. Recuperación y tokens | Completada | Filtro por sección (incluido `articulos` explícito), presupuesto `max_context_tokens`, señal `sufficient`, rechazo fuera de dominio sin generar, índices de payload, conteo determinista (`RecordCounter`) y fuentes recortadas a las citadas |
 | 3. Corpus completo | Parcial | `Indexer` y `QdrantAdapter` ya trabajan por lotes (memoria acotada y upsert < 32 MB). Falta GPU/snapshot y reanudación por `cod_rh` |
 | 4. Frontend | Completada en lo esencial | `sufficient`, afiliaciones, citas `[n]`, 429, tokens/latencia y `ErrorBoundary`. Pendiente: colapsar fuentes |
-| 5. Validación de calidad | Bloqueada | Cuota gratuita del LLM y anotación humana pendiente |
+| 5. Validación de calidad | Parcial | Batería de 10 casos sobre la muestra con sesiones aisladas y cuota controlada; falta la anotación humana y la corrida oficial de 40 casos con Gemini |
 
 Verificación local de la muestra: 2.108 puntos, 100 `researcher_id`, 100
 autores y todas las filas con departamento y grupo. La colección de trabajo es
@@ -399,6 +399,31 @@ solo `upsert` produjo un HTTP 400 porque el cuerpo JSON superaba el límite de
 32 MB de Qdrant. La ingesta ahora intercala embedding y upsert por lotes
 (128–256 fragmentos), lo que acota la memoria y mantiene cada petición bajo el
 límite.
+
+### 12.1 Calidad de respuestas (batería de 10 casos)
+
+Primera corrida real sobre la muestra con una sesión aislada por caso. Los 10
+casos respondieron sin error HTTP, pero aparecieron cinco defectos de calidad:
+
+| Defecto | Evidencia | Corrección |
+|---|---|---|
+| Respuesta truncada | P1 agotó los 1.800 tokens de salida y cortó a mitad de palabra | `reasoning_effort=low` en `gpt-oss` y `max_output_tokens=2200` |
+| Conteo parcial como total | P3 respondió "39 artículos" contando solo los 11 fragmentos del prompt | `RecordCounter` inyecta el total real (314) como `DATOS VERIFICADOS` |
+| Comparación invertida | C1 concluyó que Olena tenía más artículos que Elena | mismo conteo determinista: 314 frente a 126 |
+| Fuentes no usadas | 15 fuentes para respuestas que citaban 2 fragmentos | `used_context()` y recorte a las citas `[n]` |
+| Citas con formato ajeno | `【1†L1-L4】` en lugar de `[n]` | instrucción de citar solo fragmentos del contexto con `[n]` |
+
+Validación del conteo: los separadores de registro detectados en los fragmentos
+coinciden exactamente con el campo original del CSV (Elena Stashenko: 314
+artículos; Olena Klimenko: 126). Tras las correcciones, P1 lista 13 proyectos sin
+truncarse (631 tokens de salida), P3 responde 314 artículos, C1 responde Elena
+(314) por encima de Olena (126) y las fuentes coinciden con las citas. El coste
+por caso queda en 3,6–5,0 mil tokens de prompt, dentro del límite de 8.000 TPM
+de Groq con una petición por minuto.
+
+Limitación conocida: si el investigador existe pero no tiene registros en la
+sección pedida, la respuesta indica que no se encontraron registros para esa
+consulta, sin distinguir todavía entre investigador ausente y sección vacía.
 
 ## 13. Referencias
 

@@ -122,10 +122,23 @@ class Settings(BaseSettings):
     top_k_retrieval: int = Field(default=20, ge=1, le=50)
     top_k_final: int = Field(default=15, ge=1, le=20)
     max_context_tokens: int = Field(
-        default=6000,
+        default=4000,
         ge=1000,
         le=32000,
-        description="Tope de tokens del contexto recuperado enviado al modelo.",
+        description=(
+            "Tope de tokens del contexto recuperado enviado al modelo. "
+            "4000 deja margen para la instrucción, el historial y la salida "
+            "dentro del límite de 8000 tokens por minuto de la cuota gratuita."
+        ),
+    )
+    max_output_tokens: int = Field(
+        default=2200,
+        ge=256,
+        le=8192,
+        description=(
+            "Tope de tokens de la respuesta generada. Acota el consumo y evita "
+            "que la reserva de salida agote el límite por minuto del proveedor."
+        ),
     )
 
     # --- API ---
