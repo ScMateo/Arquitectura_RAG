@@ -22,6 +22,9 @@ scripts/check_credentials.sh
 scripts/check_credentials2.sh
 scripts/security_check.sh
 
+# Corpus y datos crudos CvLAC aportados localmente (no versionados)
+Nueva informacion/
+
 # Chroma / Data procesada
 data/processed/chroma.sqlite3
 data/processed/db_index/
@@ -30,6 +33,7 @@ db_index/
 
 # Artefactos generados por el harness de evaluación (corpus y resultados)
 data/processed/*.csv
+data/processed/*.log
 
 # Frontend
 frontend/node_modules/

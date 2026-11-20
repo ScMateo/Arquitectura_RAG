@@ -5,6 +5,7 @@ sobre hojas de vida de investigadores registradas en CvLAC, como alternativa a
 un buscador tradicional.
 
 - Documento normativo del proyecto: `docs/REGLAS_PROYECTO.md`.
+- Guía para clonar e instalar desde cero: `docs/GUIA_CLONACION.md`.
 - Configuración del sistema: `backend/app/core/config.py` y `.env.example`.
 - Plan de validación y métricas: `docs/PLAN_VALIDACION.md`.
 - Plan de migración al corpus real CvLAC: `docs/PLAN_MIGRACION_CORPUS_REAL.md`.
@@ -13,13 +14,17 @@ un buscador tradicional.
 
 | Herramienta | Versión usada | Necesaria para |
 |---|---|---|
+| Git | — | Clonar y versionar |
 | Python | 3.12 | Backend, ingesta y evaluación |
-| Docker + Docker Compose | Docker 29.x | Stack completo o solo Qdrant |
+| Docker + Docker Compose | Docker 29.x | Qdrant y/o stack completo |
 | Clave de API de Google (Gemini) o de Groq | — | Clasificación y generación (LLM) |
 | Node.js | 18.19+ (desarrollo) | Frontend con Vite |
 
 Recursos: ~2 GB de RAM libre (el modelo de embeddings `multilingual-e5-base`
-corre en CPU).
+corre en CPU) y ~1.1 GB de descarga inicial del modelo. En máquinas sin GPU se
+recomienda instalar `torch` en build CPU antes de
+`pip install -r backend/requirements.txt` para no descargar la variante CUDA
+(~2.5 GB); ver `docs/GUIA_CLONACION.md`.
 
 ## Estructura
 
@@ -49,6 +54,14 @@ Arquitectura_RAG/
 ```
 
 ## Inicio rápido
+
+> **Sobre los datos.** El repositorio trae todo el código, la documentación y
+> las pruebas, pero **no incluye el corpus CvLAC real** (solo un ejemplo mínimo
+> de contrato en `data/sample/`). Para tener contenido que responder hay que
+> aportar los CSV de las hojas de vida e indexarlos. Los pasos completos, con
+> los prerrequisitos y los comandos exactos, están en
+> `docs/GUIA_CLONACION.md`. Los comandos de abajo que citan `Nueva informacion/`
+> asumen que ya copiaste localmente esos archivos.
 
 ### Modo demo: todo con Docker
 
@@ -102,7 +115,7 @@ CVLAC_METADATA_CSV=data/processed/real_sample_100_metadata.csv \
 PYTHONPATH=backend python scripts/index.py data/processed/real_sample_100.csv
 
 # Corpus real completo (cuando se indexe en GPU): usa la colección cvlac_researchers
-PYTHONPATH=backend python scripts/index.py "Nueva informacion/investigadores_lote.csv"
+PYTHONPATH=backend python scripts/index.py "Nueva informacion/database/investigadores_lote.csv"
 ```
 
 `CVLAC_METADATA_CSV` es opcional. Cuando se define, la ingesta une
