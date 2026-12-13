@@ -43,6 +43,12 @@ Cuando solo hay una persona disponible:
 Este protocolo **no es equivalente** a dos anotadores independientes. Es una
 adaptación documentada, no un cumplimiento estricto del §5.4.
 
+> **No se debe documentar como “dos evaluadores”.** Es una sola persona con dos
+> pasadas separadas en el tiempo. Si el requisito institucional exige dos
+> personas, hace falta una segunda persona para el 30 % doble-anotado y el
+> 100 % de negativas/comparativas; el test-retest no sustituye el κ
+> humano-humano.
+
 ## 2. Materiales
 
 | Archivo | Contenido |
