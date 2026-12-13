@@ -1,0 +1,8 @@
+# Reproducibilidad de hashes: los artefactos de aceptación se guardan con LF.
+*.csv text eol=lf
+*.jsonl text eol=lf
+data/eval/**/*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
