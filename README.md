@@ -455,9 +455,10 @@ base (sin solape con la muestra de 1.000) + 20 de suplemento de homónimos, 219
 evidencia 3.296 fragmentos. El estado, los hashes y la representatividad están
 en `docs/INFORME_ACEPTACION_B.md`.
 
-Los 60 casos están en `data/eval/cases_acceptance.draft.jsonl`; son un
-**borrador** y necesitan anotación humana antes de usarse como aceptación. La
-guía está en `docs/GUIA_ANOTACION_ACEPTACION.md`.
+Los 60 casos están congelados en `data/eval/cases_acceptance.v1.jsonl`; el
+borrador anterior se conserva como historial. La anotación humana y el paquete
+ciego de A2 están en `data/eval/annotation/`. La guía está en
+`docs/GUIA_ANOTACION_ACEPTACION.md`.
 
 La extensión del harness para leer los casos reales (`--cases`, `--judge-only`)
 y el cierre de los qrels siguen especificados en el §9.2 y el §9.4 del plan.

@@ -1,8 +1,8 @@
 # Conjunto de aceptación B — estado y evidencia
 
 > **Fecha:** 2026-12-13
-> **Estado:** corpus B construido, indexado y probado; los 60 casos están en
-> borrador y pendientes de anotación humana.
+> **Estado:** corpus B construido, indexado y probado; los 60 casos están
+> **congelados en v1** y pendientes de la anotación A1/A2.
 > **Regla:** B no se usa para ajustar el sistema. Cualquier cambio posterior
 > invalida la corrida de aceptación.
 
@@ -20,7 +20,7 @@
 | Conjunto combinado para indexar | **219** únicos (1 coincide entre base y suplemento) |
 | Solapamiento base B ∩ A | **0** |
 | Colección | `cvlac_acceptance` |
-| Casos | **60** (borrador) |
+| Casos | **60** (v1 congelada; SHA-256 `2bb7b0e5…`) |
 
 El suplemento incluye 3 `cod_rh` que también están en A. Se conservan para que
 los pares de homónimos queden completos y se marcan como control; no se usan en
@@ -66,7 +66,7 @@ El manifiesto completo, con la lista de `cod_rh` y sus banderas, está en
 La diferencia entre fragmentos y puntos se debe a identificadores lógicos
 duplicados que Qdrant consolida; no hay investigadores sin indexar.
 
-## 5. Casos de aceptación (borrador)
+## 5. Casos de aceptación (v1 congelada)
 
 | Tipo | Casos | Estado |
 |---|---:|---|
@@ -86,9 +86,13 @@ duplicados que Qdrant consolida; no hay investigadores sin indexar.
 
 Archivos:
 
-- `data/eval/cases_acceptance.draft.jsonl`
+- `data/eval/cases_acceptance.v1.jsonl` (**congelado**, SHA-256
+  `2bb7b0e5388e3e05…`)
 - `data/eval/annotation/qrels_A1.csv` (94 filas)
-- `data/eval/annotation/qrels_A2.csv` (94 filas)
+- `data/eval/annotation/A2/casos_A2.csv` (18 casos: 12 negativas/comparativas +
+  6 generales/relacionales)
+- `data/eval/annotation/A2/qrels_A2.csv` (35 filas)
+- `data/eval/annotation/A2/INSTRUCCIONES_A2.md`
 - `data/eval/annotation/casos_revision.csv` (60 filas)
 - `docs/GUIA_ANOTACION_ACEPTACION.md`
 
@@ -165,13 +169,14 @@ python scripts/index.py data/eval/acceptance/acceptance_all.csv `
   --checkpoint data/processed/cvlac_acceptance.checkpoint.json --restart
 python scripts/build_evidence_index.py --collection cvlac_acceptance --rebuild
 
-# 3. Borrador de casos
+# 3. Casos v1 congelados y paquete ciego de A2
 python scripts/build_acceptance_cases.py
+python scripts/prepare_a2_package.py
 
 # 4. Diagnóstico de recuperación (candidatos, no qrels)
 $env:PYTHONPATH="backend"
 python scripts/evaluate_acceptance.py `
-  --cases data/eval/cases_acceptance.draft.jsonl `
+  --cases data/eval/cases_acceptance.v1.jsonl `
   --collection cvlac_acceptance `
   --metadata data/eval/acceptance/acceptance_all_metadata.csv `
   --use-candidates

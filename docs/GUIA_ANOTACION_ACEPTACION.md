@@ -28,7 +28,8 @@ las discrepancias.
 1. A1 anota los 60 casos en `qrels_A1.csv` y `casos_revision.csv`.
 2. Se selecciona el 30 % de los casos y se añaden todas las negativas y
    comparativas.
-3. A2 anota ese subconjunto en `qrels_A2.csv` sin ver la anotación de A1.
+3. A2 anota ese subconjunto en `data/eval/annotation/A2/qrels_A2.csv` sin ver la
+   anotación de A1.
 4. A3 compara A1 y A2, adjudica las discrepancias y registra el motivo en
    `adjudicacion.csv`.
 5. Se calcula el **κ de Cohen humano-humano** sobre el subconjunto
@@ -52,9 +53,11 @@ las discrepancias.
 | `data/eval/acceptance/representativeness.json` | TVD y mínimos de representatividad |
 | `data/eval/acceptance/homonym_pairs.csv` | Pares de homónimos y marca `en_A` |
 | `data/eval/acceptance/ambiguous_names.csv` | Claves parciales ambiguas de B |
-| `data/eval/cases_acceptance.draft.jsonl` | Borrador de los 60 casos (se entrega aparte) |
+| `data/eval/cases_acceptance.v1.jsonl` | **Versión congelada v1** de los 60 casos |
 | `data/eval/annotation/qrels_A1.csv` | Plantilla de anotación de A1 |
-| `data/eval/annotation/qrels_A2.csv` | Plantilla del segundo anotador independiente (A2) |
+| `data/eval/annotation/A2/casos_A2.csv` | 18 casos del subconjunto de A2 |
+| `data/eval/annotation/A2/qrels_A2.csv` | Qrels ciegos del subconjunto de A2 |
+| `data/eval/annotation/A2/INSTRUCCIONES_A2.md` | Instrucciones aisladas para A2 |
 | `data/eval/annotation/correcciones.csv` | Correcciones de consulta, referencia o hechos |
 | `data/eval/annotation/adjudicacion.csv` | Decisiones de A3 |
 
@@ -78,7 +81,7 @@ las discrepancias.
 
 ## 4. Esquema de un caso
 
-Cada línea de `cases_acceptance.jsonl` debe tener:
+Cada línea de `cases_acceptance.v1.jsonl` debe tener:
 
 ```json
 {
