@@ -11,10 +11,10 @@ LLM-based analyzer produced.
 from __future__ import annotations
 
 import re
-import unicodedata
 from collections.abc import Sequence
 
 from ...core.constants import SECTION_KEYWORDS, SECTION_WEAK_KEYWORDS
+from ...core.normalization import fold_text
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
 from ...domain.value_objects.section import Section
@@ -37,15 +37,6 @@ _MULTI_TOPIC_SPLIT_RE = re.compile(r"\b(?:y|ademas|además|tambien|también)\b")
 
 # Tope de afiliaciones detectadas para no sobrerrestringir la búsqueda.
 _MAX_AFFILIATIONS = 5
-
-
-def fold_text(text: str) -> str:
-    """Lowercase and strip accents so "Gómez" matches "gomez"."""
-    normalized = unicodedata.normalize("NFD", text)
-    without_accents = "".join(
-        char for char in normalized if unicodedata.category(char) != "Mn"
-    )
-    return without_accents.lower()
 
 
 class DeterministicQueryAnalyzer:

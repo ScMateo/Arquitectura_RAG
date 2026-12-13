@@ -37,6 +37,8 @@ data/processed/*.sqlite-shm
 
 # Artefactos generados por el harness de evaluación (corpus y resultados)
 data/processed/*.csv
+# Evidencia pequena y reproducible del analisis de normalizacion
+!data/processed/normalization_inventory.csv
 data/processed/*.log
 data/processed/*.checkpoint.json
 

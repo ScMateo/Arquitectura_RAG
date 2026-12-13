@@ -14,6 +14,7 @@ un buscador tradicional.
 - Informe de ampliación a 1.000 registros: `docs/INFORME_AMPLIACION_1000.md`.
 - Informe de ajustes y umbrales (2026-11-27): `docs/INFORME_AJUSTES_2026-11-27.md`.
 - Protocolo de prueba con usuarios: `docs/PROTOCOLO_PRUEBA_USUARIOS.md`.
+- Estrategia de normalización, abreviaturas y acrónimos: `docs/ESTRATEGIA_NORMALIZACION_CVLAC.md`.
 - Plan de migración al corpus real CvLAC: `docs/PLAN_MIGRACION_CORPUS_REAL.md`.
 
 ## Requisitos

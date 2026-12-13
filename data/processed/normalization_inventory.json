@@ -1,0 +1,2797 @@
+{
+  "corpus": {
+    "source": "Nueva informacion\\database\\investigadores_lote.csv",
+    "sha256": "b41b3b41ab176b14cca8e214fdd9ef9211eda220e94e0d8bfe90865837bb47b8",
+    "rows_analyzed": 17029,
+    "metadata_cod_rh": 17029
+  },
+  "researchers": {
+    "normalized_names": 17019,
+    "named_cod_rh": 17019,
+    "variant_keys": 7,
+    "top_variants": [
+      {
+        "key": "juan fernando cucuyame morales",
+        "forms": {
+          "Juan Fernando Cucuyame  Morales": 1,
+          "Juan Fernando Cucuyame Morales": 1
+        }
+      },
+      {
+        "key": "francisco javier diaz toledo",
+        "forms": {
+          "Francisco Javier Diaz Toledo": 1,
+          "Francisco Javier Díaz Toledo": 1
+        }
+      },
+      {
+        "key": "jose vericat",
+        "forms": {
+          "Jose  Vericat": 1,
+          "JOSÉ  VERICAT": 1
+        }
+      },
+      {
+        "key": "jose hipolito palomo zurique",
+        "forms": {
+          "José Hipólito Palomo Zurique": 1,
+          "José Hipólito Palomo  Zurique": 1
+        }
+      },
+      {
+        "key": "consuelo maria munoz sandoval",
+        "forms": {
+          "CONSUELO MARÍA MUÑOZ  SANDOVAL": 1,
+          "Consuelo Maria Muñoz Sandoval": 1
+        }
+      },
+      {
+        "key": "arnold adrian carvajal martinez",
+        "forms": {
+          "ARNOLD ADRIAN CARVAJAL   MARTINEZ": 1,
+          "ARNOLD ADRIAN CARVAJAL MARTINEZ": 1
+        }
+      },
+      {
+        "key": "german augusto quintero duarte",
+        "forms": {
+          "GERMAN AUGUSTO QUINTERO DUARTE": 1,
+          "German Augusto Quintero Duarte": 1
+        }
+      }
+    ],
+    "exact_homonyms": 10,
+    "exact_homonym_examples": [
+      {
+        "key": "arnold adrian carvajal martinez",
+        "cod_rh": [
+          "0000017494",
+          "0001384605"
+        ]
+      },
+      {
+        "key": "claudia patricia leguizamon londono",
+        "cod_rh": [
+          "0000000817",
+          "0001356109"
+        ]
+      },
+      {
+        "key": "consuelo maria munoz sandoval",
+        "cod_rh": [
+          "0001589089",
+          "0001590111"
+        ]
+      },
+      {
+        "key": "daniel camilo duran camacho",
+        "cod_rh": [
+          "0001442758",
+          "0001512756"
+        ]
+      },
+      {
+        "key": "francisco javier diaz toledo",
+        "cod_rh": [
+          "0000738840",
+          "0001051024"
+        ]
+      },
+      {
+        "key": "german augusto quintero duarte",
+        "cod_rh": [
+          "0001441052",
+          "0001452679"
+        ]
+      },
+      {
+        "key": "jose hipolito palomo zurique",
+        "cod_rh": [
+          "0000312916",
+          "0001436346"
+        ]
+      },
+      {
+        "key": "jose vericat",
+        "cod_rh": [
+          "0001501684",
+          "0001501715"
+        ]
+      },
+      {
+        "key": "juan fernando cucuyame morales",
+        "cod_rh": [
+          "0000060408",
+          "0000115849"
+        ]
+      },
+      {
+        "key": "mikhail krasnov",
+        "cod_rh": [
+          "0000047812",
+          "0000124928"
+        ]
+      }
+    ],
+    "partial_ambiguous": 1640,
+    "partial_ambiguous_examples": [
+      {
+        "key": "adrian mauricio",
+        "cod_rh": [
+          "0001035703",
+          "0001609735"
+        ]
+      },
+      {
+        "key": "adriana carolina",
+        "cod_rh": [
+          "0000122875",
+          "0000995274",
+          "0001608952",
+          "0002159536",
+          "0002480483"
+        ]
+      },
+      {
+        "key": "adriana carolina rojas",
+        "cod_rh": [
+          "0000995274",
+          "0002159536"
+        ]
+      },
+      {
+        "key": "adriana cecilia",
+        "cod_rh": [
+          "0000417408",
+          "0000999504"
+        ]
+      },
+      {
+        "key": "adriana del",
+        "cod_rh": [
+          "0001417716",
+          "0001605223"
+        ]
+      },
+      {
+        "key": "adriana isabel",
+        "cod_rh": [
+          "0000155576",
+          "0000303437",
+          "0002294513"
+        ]
+      },
+      {
+        "key": "adriana jineth",
+        "cod_rh": [
+          "0001388555",
+          "0001469634"
+        ]
+      },
+      {
+        "key": "adriana lorena",
+        "cod_rh": [
+          "0001341781",
+          "0001370356"
+        ]
+      },
+      {
+        "key": "adriana lucia",
+        "cod_rh": [
+          "0000032097",
+          "0000047291",
+          "0000148121",
+          "0001362507",
+          "0001982229"
+        ]
+      },
+      {
+        "key": "adriana marcela",
+        "cod_rh": [
+          "0000024983",
+          "0000153289",
+          "0000426377",
+          "0001464774",
+          "0001483178",
+          "0001593299",
+          "0001724262",
+          "0001742613",
+          "0002307777"
+        ]
+      },
+      {
+        "key": "adriana maria",
+        "cod_rh": [
+          "0000025359",
+          "0000613789",
+          "0000969699",
+          "0001174509",
+          "0001420953",
+          "0001427054",
+          "0001428405",
+          "0001553087",
+          "0001578006",
+          "0001956555"
+        ]
+      },
+      {
+        "key": "adriana maritza",
+        "cod_rh": [
+          "0000114648",
+          "0001468533"
+        ]
+      },
+      {
+        "key": "adriana milena",
+        "cod_rh": [
+          "0000029586",
+          "0000972720",
+          "0001334242",
+          "0001586150",
+          "0001847313"
+        ]
+      },
+      {
+        "key": "adriana patricia",
+        "cod_rh": [
+          "0000215074",
+          "0000537179",
+          "0001353026",
+          "0001356074",
+          "0001370736",
+          "0001414537",
+          "0001464418",
+          "0001490185",
+          "0001544105",
+          "0001625666"
+        ]
+      },
+      {
+        "key": "adriana pineda",
+        "cod_rh": [
+          "0001318845",
+          "0001436603"
+        ]
+      },
+      {
+        "key": "adriana sofia",
+        "cod_rh": [
+          "0001419194",
+          "0002170756"
+        ]
+      },
+      {
+        "key": "alba lorena",
+        "cod_rh": [
+          "0000215724",
+          "0001623586"
+        ]
+      },
+      {
+        "key": "alba lucia",
+        "cod_rh": [
+          "0000066766",
+          "0000182024",
+          "0000259217",
+          "0001334801",
+          "0001433101"
+        ]
+      },
+      {
+        "key": "alba lucia perez",
+        "cod_rh": [
+          "0000066766",
+          "0000182024"
+        ]
+      },
+      {
+        "key": "alba luz",
+        "cod_rh": [
+          "0000091050",
+          "0001333906",
+          "0001401422"
+        ]
+      },
+      {
+        "key": "alba rocio",
+        "cod_rh": [
+          "0000041724",
+          "0000156329"
+        ]
+      },
+      {
+        "key": "alberto carlos",
+        "cod_rh": [
+          "0000036489",
+          "0001594117"
+        ]
+      },
+      {
+        "key": "alberto enrique",
+        "cod_rh": [
+          "0000104553",
+          "0000985953"
+        ]
+      },
+      {
+        "key": "alberto mario",
+        "cod_rh": [
+          "0001229451",
+          "0001671053"
+        ]
+      },
+      {
+        "key": "alberto sanchez",
+        "cod_rh": [
+          "0000200689",
+          "0000567574"
+        ]
+      },
+      {
+        "key": "alejandra maria",
+        "cod_rh": [
+          "0000007091",
+          "0000061514",
+          "0000088489",
+          "0000154694",
+          "0000298735",
+          "0000922013",
+          "0001371902",
+          "0001392510",
+          "0001478506",
+          "0001503543",
+          "0001553009",
+          "0001633369"
+        ]
+      },
+      {
+        "key": "alejandro antonio",
+        "cod_rh": [
+          "0000135516",
+          "0001618187"
+        ]
+      },
+      {
+        "key": "alejandro castro",
+        "cod_rh": [
+          "0000098234",
+          "0001421246"
+        ]
+      },
+      {
+        "key": "alejandro delgado",
+        "cod_rh": [
+          "0000053465",
+          "0001352366"
+        ]
+      },
+      {
+        "key": "alejandro giraldo",
+        "cod_rh": [
+          "0000137039",
+          "0002533845"
+        ]
+      }
+    ]
+  },
+  "groups": {
+    "normalized_groups": 397,
+    "parenthetical_acronyms": 40,
+    "prefix_acronyms": 10,
+    "variant_keys": 0,
+    "top_variants": [],
+    "aliases": 49,
+    "ambiguous_aliases": [
+      {
+        "alias": "FPI",
+        "groups": [
+          "GRUPO DE INVESTIGACIÓN EN INNOVACIÓN Y ESTRATEGIA  (FPI)",
+          "GRUPO DE INVESTIGACIÓN EN PROCESOS INDUSTRIALES SOSTENIBLES - GIPIND (FPI)"
+        ]
+      }
+    ]
+  },
+  "institutions": {
+    "mentions": 548411,
+    "distinct": 253938,
+    "variant_keys": 9327,
+    "top_variants": [
+      {
+        "key": "universidad tecnologica del choco diego luis cordoba",
+        "forms": {
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCO DIEGO LUIS CORDOBA": 735,
+          "Universidad Tecnológica del Chocó ¿Diego Luis Córdoba¿": 1,
+          "Universidad Tecnológica del Chocó Diego Luis Córdoba": 56,
+          "Universidad Tecnológica Del Choco - Diego Luis Cordoba": 2,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ Diego Luis Córdoba": 2,
+          "Universidad Tecnológica del Chocó ¿Diego Luís Córdoba": 1,
+          "Universidad Tecnológica del Chocó-Diego Luis Córdoba": 1,
+          "Universidad Tecnológica del Chocó Diego Luis Cordoba": 5,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÓ DIEGO LUIS CORDOBA": 2,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCO DIEGO LUIS CÓRDOBA": 3,
+          "Universidad Tecnologica del Choco Diego Luis Cordoba": 2,
+          "Universidad TEcnologica del Choco Diego Luis Cordoba": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCO ¿DIEGO LUÍS CÓRDOBA¿": 1,
+          "universidad tecnológica del Chocó ¿diego Luis Córdoba¿": 2,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCO DIEGO lUIS CORDOBA": 1,
+          "Universidad Tecnológica del Chocó Diego Luis córdoba": 1,
+          "Universidad Tecnológica Del Chocó Diego Luis Córdoba": 1,
+          "Universidad Tecnológica Del Choco ¿Diego Luis Córdoba¿": 1,
+          "universidad tecnológica del Chocó ¿Diego Luis Córdoba¿": 2,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ DIEGO LUIS CORDOBA": 2,
+          "Universidad Tecnológica del Chocó Diego Luís Córdoba": 6,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ DIEGO LUIS CÓRDOBA": 6,
+          "Universidad tecnológica del choco ¿Diego Luis Córdoba¿": 1,
+          "Universidad Tecnologica del Chocó - Diego Luis Córdoba": 1,
+          "Universidad Tecnológica Del Choco Diego Luis Córdoba": 1,
+          "Universidad Tecnologica del Choco Diego Luis Córdoba": 3,
+          "Universidad Tecnológica del Chocó ¿Diego Luis Córdoba": 1,
+          "Universidad Tecnológica del ¿Chocó Diego Luís Córdoba¿": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ ¿ DIEGO LUIS CÓRDOBA¿": 1,
+          "Universidad Tecnológica del Chocó ¿Diego Luís Córdoba¿": 1,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÓ ¿DIEGO LUIS CÓRDOBA¿": 1,
+          "universidad tecnologica del chocó DIEGO LUIS CORDOBA": 3,
+          "Universidad Tecnologica del Chocó DIEGO LUIS CORDOBA": 4,
+          "universidad tecnologica del chocó diego luis cordoba": 2,
+          "Universidad Tecnológica Del Chocó - Diego Luis Cordoba": 1,
+          "Universidad Tecnologica del Chocò Diego Luìs Còrdoba": 1,
+          "universidad tecnológica del Chocó Diego Luis Córdoba": 1,
+          "Universidad Tecnologica del Chocó Diego Luís Córdoba": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ Diego luís Córdoba": 1,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÓ DIEGO LUÍS CÓRDOBA": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ DIEGO LUÍS CÓRDOBA": 2,
+          "Universidad Tecnológica del Choco Diego Luis Córdoba": 1,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÒ DIEGO LUIS CORDOBA": 1,
+          "Universidad Tecnológica del chocó diego Luis Córdoba": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÒ DIEGO LUIS CÒRDOBA": 2,
+          "universidad tecnológica del choco diego luis córdoba": 1,
+          "universidad tecnologica del choco diego luis cordoba": 1,
+          "Universidad Tecnologica del Chocò Diego Luis Cordoba": 1,
+          "Universidad Tecnològica del Chocò Diego Luìs Còrdoba": 1,
+          "Universidad Tecnologica del Chocó Diego Luis Cordoba": 1,
+          "Universidad Tecnológica del Chocó Diego luis Córdoba": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ DIEGO LUIS CÒRDOBA": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ, Diego Luis Córdoba": 1,
+          "Universidad Tecnológica del Chocó- Diego Luis Cordoba": 1
+        }
+      },
+      {
+        "key": "universidad nacional de colombia sede bogota",
+        "forms": {
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE BOGOTA": 844,
+          "Universidad Nacional de Colombia - Sede Bogotá": 48,
+          "Universidad Nacional de Colombia, sede Bogotá": 24,
+          "Universidad Nacional De Colombia Sede Bogotá": 1,
+          "Universidad Nacional de Colombia, Sede Bogotá": 17,
+          "Universidad Nacional de Colombia -sede Bogotá": 1,
+          "Universidad Nacional De Colombia - Sede Bogotá": 16,
+          "Universidad Nacional de Colombia sede Bogotá": 34,
+          "Universidad Nacional de Colombia- Sede Bogotá": 6,
+          "Universidad Nacional de Colombia Sede Bogotá": 28,
+          "Universidad Nacional de Colombia sede Bogota": 7,
+          "universidad nacional de colombia sede bogotá": 1,
+          "Universidad Nacional de Colombia - Sede Bogota": 5,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA-SEDE BOGOTA": 2,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA - SEDE BOGOTÁ": 3,
+          "Universidad Nacional de Colombia(Sede Bogota)": 1,
+          "Universidad Nacional de Colombia -Sede Bogotá": 2,
+          "Universidad Nacional De Colombia, Sede Bogotá": 1,
+          "Universidad nacional de colombia sede bogota": 2,
+          "Universidad Nacional de Colombia - sede: Bogotá": 1,
+          "Universidad Nacional de Colombia- sede: Bogotá": 1,
+          "Universidad Nacional de Colombia, Sede Bogota": 1,
+          "Universidad Nacional de Colombia (Sede Bogotá)": 2,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA-SEDE BOGOTÁ": 2,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA - SEDE BOGOTA": 2,
+          "Universidad Nacional de Colombia Sede Bogota": 7,
+          "Universidad Nacional de Colombia - sede Bogotá": 2,
+          "Universidad Nacional de Colombia-sede Bogotá": 5,
+          "Universidad Nacional de Colombia-Sede Bogotá": 7,
+          "Universidad nacional de Colombia sede Bogota": 1,
+          "Universidad Nacional de Colombia- sede Bogotá": 2,
+          "Universidad Nacional de Colombia, sede Bogota": 1,
+          "Universidad Nacional de Colombia (sede Bogota)": 1,
+          "Universidad Nacional de Colombia/sede Bogotá": 1,
+          "Universidad Nacional de Colombia (sede Bogotá)": 1,
+          "Universidad Nacional De Colombia Sede Bogota": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE BOGOTÁ": 3,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA, SEDE BOGOTA": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA-Sede Bogota": 1,
+          "Universidad Nacional de Colombia, SEDE BOGOTÁ": 1,
+          "Universidad Nacional De Colombia sede Bogóta": 1,
+          "Universidad Nacional de Colombia- Sede Bogota": 3,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA, sede Bogotá": 1,
+          "Universidad Nacional de Colombia Sede (Bogotá)": 1,
+          "Universidad nacional de Colombia Sede Bogota": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA -SEDE BOGOTÁ": 1,
+          "Universidad Nacional de Colombia, Sede Bogotá)": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA, SEDE BOGOTÁ": 1,
+          "Universidad Nacional de Colombia - SEDE Bogotá": 1
+        }
+      },
+      {
+        "key": "corporacion universitaria del caribe cecar",
+        "forms": {
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE - CECAR": 390,
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE CECAR": 11,
+          "Corporación Universitaria del Caribe - CECAR": 15,
+          "Corporación Universitaria del Caribe CECAR": 25,
+          "Corporación Universitaria del Caribe Cecar": 5,
+          "Corporación Universitaria del Caribe ¿ CECAR": 3,
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE¿CECAR": 4,
+          "Corporación Universitaria del Caribe (CECAR)": 9,
+          "Corporacion Universitaria del caribe CECAR": 2,
+          "Corporación Universitaria del Caribe-CECAR": 3,
+          "corporación Universitaria del caribe CECAR": 1,
+          "Corporación Universitaria del Caribe( CECAR)": 1,
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE ¿ CECAR": 1,
+          "CORPORACION UNIVERSITARIA DEL CARIBE -CECAR": 1,
+          "Corporación Universitaria del Caribe- CECAR": 7,
+          "Corporacion Universitaria del Caribe CECAR": 5,
+          "Corporacion Universitaria del Caribe (CECAR)": 1,
+          "Corporación Universitaria del Caribe ¿CECAR": 1,
+          "CORPORACION UNIVERSITARIA DEL CARIBE CECAR": 18,
+          "corporación universitaria del Caribe CECAR": 1,
+          "CORPORACION UNIVERSITARIA DEL CARIBE- CECAR": 1,
+          "Corporacion Universitaria del Caribe-CECAR": 2,
+          "CORPORACION UNIVERSITARIA DEL CARIBE - CECAR": 5,
+          "Corporación Universitaria del Caribe, CECAR": 3,
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE -CECAR": 1,
+          "corporacion universitaria del caribe CECAR": 1,
+          "Corporación universitaria del Caribe CECAR": 6,
+          "Corporación universitaria del Caribe Cecar": 2,
+          "Corporación Universitaria del Caribe, Cecar": 1,
+          "Corporación Universitaria Del Caribe (CECAR)": 3,
+          "corporación universitaria del caribe CECAR": 1,
+          "Corporación Universitaria del Caribe- Cecar": 1,
+          "Corporación universitaria del caribe - Cecar": 1,
+          "CORPORACIÓN UNIVERSITARIA DEL CARIBE (CECAR)": 1,
+          "Corporación Universitaria del caribe CECAR": 1
+        }
+      },
+      {
+        "key": "universidad nacional de colombia sede medellin",
+        "forms": {
+          "Universidad nacional de colombia- sede Medellín": 1,
+          "Universidad Nacional de Colombia Sede Medellín": 38,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MEDELLÍN": 578,
+          "Universidad Nacional de Colombia - Sede Medellín": 32,
+          "Universidad Nacional de Colombia, Sede Medellín": 52,
+          "Universidad Nacional de Colombia sede Medellín": 17,
+          "Universidad Nacional de Colombia sede Medellin": 11,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MEDELLIN": 3,
+          "Universidad Nacional de Colombia, sede Medellín": 17,
+          "Universidad Nacional de Colombia - Sede Medellìn": 2,
+          "universidad Nacional de Colombia sede Medellín": 1,
+          "Universidad Nacional de Colombia Sede Medellin": 11,
+          "Universidad Nacional de Colombia, sede Medellin": 1,
+          "Universidad Nacional De Colombia - Sede Medellín": 10,
+          "Universidad Nacional de Colombia-Sede Medellín": 4,
+          "Universidad Nacional de Colombia (sede Medellín)": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA- SEDE MEDELLÍN": 1,
+          "Universidad Nacional de Colombia, Sede Medellin": 2,
+          "Universidad Nacional de Colombia sede Medellìn": 1,
+          "Universidad Nacional de Colombia - sede Medellín": 1,
+          "Universidad Nacional de Colombia-Sede Medellin": 2,
+          "Universidad Nacional de Colombia sede medellin": 1,
+          "Universidad Nacional de Colombia -Sede Medellin": 1,
+          "Universidad Nacional de Colombia - Sede Medellin": 3,
+          "Universidad Nacional de Colombia- sede Medellín": 1,
+          "Universidad Nacional de Colombia- Sede Medellin": 2,
+          "Universidad nacional de Colombia Sede Medellín": 1,
+          "Universidad Nacional de colombia sede medellin": 1,
+          "Universidad Nacional de Colombia- Sede Medellín": 1,
+          "Universidad Nacional de Colombia - Sede medellín": 2,
+          "Universidad Nacional de Colombia-sede Medellin": 1,
+          "Universidad Nacional de Colombia, Sede medellín": 1,
+          "Universidad nacional de Colombia sede Medellín": 1
+        }
+      },
+      {
+        "key": "universidad tecnologica del choco",
+        "forms": {
+          "Universidad Tecnológica del Chocó": 225,
+          "Universidad Tecnológica Del Choco": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCO": 21,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCO": 111,
+          "Universidad Tecnológica del choco": 2,
+          "Universidad Tecnologica del chocó": 1,
+          "Universidad Tecnológica del Choco": 7,
+          "Universidad tecnológica del Chocó": 5,
+          "Universidad Tecnólogica del Chocó": 5,
+          "Universidad Tecnologica del Chocó": 59,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ": 21,
+          "Universidad Tecnologica del Choco": 13,
+          "universidad tecnológica del Chocó": 6,
+          "Universidad Tecnológica del chocó": 11,
+          "universidad Tecnologica del Chocó": 2,
+          "Universidad Tecnológica Del Chocó": 4,
+          "universidad tecnológica del chocó": 5,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÒ": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÓ¿¿": 1,
+          "UNIVERSIDAD ́ TECNOLÓGICA DEL CHOCO": 1,
+          "universidad tecnologica del choco": 5,
+          "universidad tecnológica del choco": 1,
+          "Universidad Tecnológica del Chocó)": 1,
+          "Universidad tecnologica del Choco": 7,
+          "Universidad Tecnològica del Chocò": 2,
+          "Universidad Tecnológica del Chocò": 1,
+          "UNIVERSIDAD TECNOLÒGICA DEL CHOCÓ": 1,
+          "UNIVERSIDAD TECNOLÓGICA DEL CHOCÒ": 2,
+          "UNIVERSIDAD TECNOLOGICA DEL CHOCÓ": 4,
+          "universidad tecnologica del chocó": 2,
+          "Universidad Tecnológica del Chóco": 1
+        }
+      },
+      {
+        "key": "universidad pedagogica y tecnologica de colombia",
+        "forms": {
+          "Universidad Pedagógica y Tecnológica de Colombia": 1578,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA": 506,
+          "Universidad Pedagógica Y Tecnológica De Colombia": 14,
+          "UNIVERSIDAD PEDAGOGICA Y TECNOLOGICA DE COLOMBIA": 44,
+          "Universidad Pedagógica y Tecnologíca de Colombia": 1,
+          "universidad pedagogica y tecnologica de colombia": 5,
+          "Universidad Pedagógica y tecnológica de Colombia": 20,
+          "Universidad Pedagogica y Tecnologica de Colombia": 60,
+          "Universidad pedagogica y tecnologica de Colombia": 1,
+          "Universidad Pedagógica Y Tecnológica de Colombia": 3,
+          "Universidad Pedagógica y Tecnologica de Colombia": 4,
+          "Universidad pedagógica y tecnológica de Colombia": 11,
+          "universidad pedagógica y tecnológica de colombia": 2,
+          "universidad Pedagógica y tecnológica de Colombia": 1,
+          "Universidad pedagógica y Tecnológica de Colombia": 4,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLOGICA DE COLOMBIA": 1,
+          "Universidad Pedagogica Y Tecnologica De Colombia": 3,
+          "universidad pedagógica y tecnológica de Colombia": 1,
+          "UNIVERSIDAD PEDAGÒGICA Y TECNOLÒGICA DE COLOMBIA": 3,
+          "Universidad pedagogica y tecnologica de colombia": 2,
+          "universidad Pedagogica y Tecnologica de Colombia": 1,
+          "Universidad Pedagògica y Tecnològica de Colombia": 2,
+          "Universidad Pedagogica y tecnológica de Colombia": 1,
+          "Universidad Pedagogica y Técnologica de Colombia": 1,
+          "UNIVERSIDAD PEDAGOGÍCA Y TÉCNOLOGICA DE COLOMBIA": 1,
+          "Universidad Pedagógica y Tecnológica de colombia": 1,
+          "Universidad Pedagogica y tecnologica de Colombia": 2,
+          "Universidad Pedagógica y Técnologica de Colombia": 1,
+          "Universidad Pedagogica y Tecnológica de Colombia": 4,
+          "Universidad pedagógica y tecnológica de colombia": 1,
+          "UNIVERSIDAD PEDÁGOGICA Y TECNOLÓGICA DE COLOMBIA": 1
+        }
+      },
+      {
+        "key": "universidad nacional de colombia sede palmira",
+        "forms": {
+          "Universidad Nacional de Colombia - Sede Palmira": 427,
+          "Universidad Nacional de Colombia sede Palmira": 37,
+          "Universidad Nacional de Colombia Sede Palmira": 195,
+          "Universidad Nacional De Colombia - Sede Palmira": 16,
+          "Universidad Nacional de Colombia, sede Palmira": 17,
+          "Universidad Nacional de Colombia- Sede Palmira": 19,
+          "Universidad Nacional De Colombia sede Palmira": 1,
+          "Universidad Nacional de Colombia ¿ Sede Palmira": 11,
+          "Universidad Nacional de Colombia- sede Palmira": 2,
+          "Universidad Nacional de Colombia, Sede Palmira": 13,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE PALMIRA": 39,
+          "Universidad Nacional de colombia Sede Palmira": 3,
+          "Universidad Nacional de Colombia-Sede Palmira": 6,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA- SEDE PALMIRA": 2,
+          "Universidad Nacional De Colombia Sede Palmira": 5,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA , SEDE PALMIRA": 1,
+          "Universidad Nacional de colombia, sede Palmira": 1,
+          "Universidad Nacional de Colombia (Sede Palmira)": 3,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA ( SEDE PALMIRA)": 1,
+          "Universidad NAcional de Colombia - sede Palmira": 2,
+          "universidad nacional de Colombia sede Palmira": 1,
+          "Universidad Nacional de Colombia-sede Palmira": 2,
+          "Universidad nacional de Colombia - Sede Palmira": 6,
+          "Universidad Nacional de Colombia - sede Palmira": 5,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA-SEDE PALMIRA": 5,
+          "universidad nacional de colombia sede palmira": 1,
+          "Universidad nacional de Colombia sede Palmira": 3,
+          "Universidad nacional de Colombia Sede Palmira": 3,
+          "Universidad nacional de colombia sede palmira": 1
+        }
+      },
+      {
+        "key": "fundacion universitaria de san gil unisangil",
+        "forms": {
+          "Fundación Universitaria de San Gil - UNISANGIL": 1025,
+          "FUNDACIÓN UNIVERSITARIA DE SAN GIL - UNISANGIL": 11,
+          "Fundación Universitaria de San Gil UNISANGIL": 34,
+          "fundación Universitaria de San Gil - UNISANGIL": 1,
+          "fUNDACIÓN UNIVERSITARIA DE SAN GIL -UNISANGIL": 1,
+          "Fundación Universitaria de San Gil, UNISANGIL": 14,
+          "Fundación Universitaria de San gil - UNISANGIL": 3,
+          "Fundación Universitaria de San Gil - Unisangil": 16,
+          "fundación universitaria de San Gil UNISANGIL": 1,
+          "Fundación Universitaria de San Gil -UNISANGIL": 3,
+          "Fundación Universitaria de San Gil ¿ UNISANGIL": 2,
+          "Fundación Universitaria de San Gil, Unisangil": 1,
+          "FUNDACION UNIVERSITARIA DE SAN GIL - UNISANGIL": 7,
+          "FUNDACIÓN UNIVERSITARIA DE SAN GIL, UNISANGIL": 6,
+          "FUNDACION UNIVERSITARIA DE SAN GIL UNISANGIL": 3,
+          "FUNDACIÓN UNIVERSITARIA DE SAN GIL-UNISANGIL": 10,
+          "fundación universitaria de San Gil ¿ Unisangil": 1,
+          "Fundación Universitaria de San Gil ¿UNISANGIL¿": 1,
+          "Fundacion Universitaria de San Gil - UNISANGIL": 1,
+          "Fundación Universitaria de San Gil Unisangil": 5,
+          "Fundación Universitaria de San Gil- UNISANGIL": 13,
+          "Fundación Universitaria de San Gil - unisangil": 1,
+          "fundación Universitaria de San Gil UNISANGIL": 1,
+          "FUNDACIÓN UNIVERSITARIA DE SAN GIL UNISANGIL": 3,
+          "FUNDACIÓN UNIVERSITARIA DE SAN GIL ¿UNISANGIL¿": 1,
+          "Fundación Universitaria de San Gil-UNISANGIL": 1
+        }
+      },
+      {
+        "key": "corporacion universitaria minuto de dios uniminuto",
+        "forms": {
+          "CORPORACIÓN UNIVERSITARIA MINUTO DE DIOS - UNIMINUTO": 1039,
+          "Corporación Universitaria Minuto De Dios - Uniminuto": 7,
+          "Corporación Universitaria Minuto de Dios - UNIMINUTO": 12,
+          "Corporación Universitaria Minuto de Dios UNIMINUTO": 15,
+          "Corporación Universitaria Minuto de Dios (UNIMINUTO)": 2,
+          "Corporación universitaria minuto de Dios - UNIMINUTO": 1,
+          "Corporación Universitaria Minuto de Dios - Uniminuto": 8,
+          "Corporación Universitaria Minuto de Dios Uniminuto": 3,
+          "Corporación Universitaria Minuto de Dios ¿ Uniminuto": 1,
+          "Corporación Universitaria Minuto De Dios - UNIMINUTO": 1,
+          "Corporación Universitaria Minuto de Dios ¿ UNIMINUTO": 3,
+          "Corporación Universitaria Minuto de Dios-UNIMINUTO": 2,
+          "Corporación Universitaria Minuto de Dios, UNIMINUTO": 2,
+          "Corporación universitaria Minuto de Dios-UNIMINUTO": 4,
+          "Corporación UNIversitaria Minuto de Dios - UNIMINUTO": 2,
+          "Corporación Universitaria Minuto de Dios- UNIMINUTO": 4,
+          "Corporación Universitaria Minuto de dios - UNIMINUTO": 4,
+          "Corporación universitaria minuto de Dios UNIMINUTO": 1,
+          "Corporación Universitaria Minuto de Dios, Uniminuto": 2,
+          "Corporación Universitaria Minuto De Dios (Uniminuto)": 1,
+          "CORPORACIÓN UNIVERSITARIA MINUTO DE DIOS-UNIMINUTO": 1,
+          "CORPORACION UNIVERSITARIA MINUTO DE DIOS - UNIMINUTO": 2,
+          "Corporación universitaria MINUTO DE DIOS-UNIMINUTO": 1,
+          "Corporacion Universitaria Minuto de Dios UNIMINUTO": 1,
+          "Corporación universitaria Minuto de Dios - Uniminuto": 1
+        }
+      },
+      {
+        "key": "universidad de la guajira sede maicao",
+        "forms": {
+          "UNIVERSIDAD DE LA GUAJIRA SEDE MAICAO": 30,
+          "UNIVERSIDAD DE LA GUAJIRA -SEDE MAICAO": 1,
+          "Universidad De La Guajira, Sede Maicao": 1,
+          "Universidad de La Guajira, sede Maicao": 1,
+          "Universidad de La Guajira sede Maicao": 11,
+          "Universidad de la Guajira sede Maicao": 3,
+          "universidad de la Guajira sede Maicao": 2,
+          "UNIVERSIDAD DE LA GUAJIRA, SEDE MAICAO": 3,
+          "universidad de la guajira sede maicao": 1,
+          "Universidad de la guajira sede Maicao": 1,
+          "Universidad De La Guajira Sede Maicao": 1,
+          "Universidad de La Guajira-Sede Maicao": 1,
+          "universidad de La Guajira sede Maicao": 3,
+          "Universidad de la Guajira Sede Maicao": 4,
+          "Universidad de la guajira sede MAICAO": 2,
+          "Universidad de La Guajira, Sede Maicao": 2,
+          "universidad de La Guajira Sede Maicao": 1,
+          "Universidad de La Guajira Sede Maicao": 4,
+          "Universidad de La Guajira - Sede Maicao": 1,
+          "Universidad de La Guajira - sede Maicao": 4,
+          "Universidad de la guajira sede maicao": 1,
+          "universidad de la Guajira Sede Maicao": 1,
+          "universidad de la guajira sede Maicao": 6,
+          "UNIVERSIDAD DE LA GUAJIRA - SEDE MAICAO": 1,
+          "Universidad de la Guajira, Sede Maicao": 3
+        }
+      },
+      {
+        "key": "corporacion universitaria empresarial alexander von humboldt",
+        "forms": {
+          "CORPORACIÓN UNIVERSITARIA EMPRESARIAL ALEXANDER VON HUMBOLDT": 268,
+          "Corporación Universitaria Empresarial Alexander von Humboldt": 34,
+          "Corporación Universitaria Empresarial Alexander Von Humboldt": 12,
+          "Corporacion universitaria Empresarial Alexander von Humboldt": 4,
+          "CORPORACION UNIVERSITARIA EMPRESARIAL ALEXANDER VON HUMBOLDT": 3,
+          "corporación universitaria empresarial Alexander von humboldt": 7,
+          "Corporacion Universitaria Empresarial Alexander von Humboldt": 6,
+          "Corporacion universitaria empresarial alexander von humboldt": 3,
+          "Corporación universitaria Empresarial Alexander Von Humboldt": 1,
+          "corporacion universitaria empresarial alexander von humboldt": 1,
+          "Corporación Universitaria Empresarial ALexander von Humboldt": 1,
+          "Corporacion Universitaria Empresarial Alexander Von Humboldt": 5,
+          "Corporacion universitaria empresarial Alexander von humboldt": 1,
+          "Corporación Universitaria empresarial Alexander von Humboldt": 1,
+          "Corporación Universitaria Empresarial Alexander von humboldt": 1,
+          "Corporación universitaria Empresarial Alexander Von humboldt": 1,
+          "Corporacion Universitaria empresarial Alexander von Humboldt": 1,
+          "corporacion universitaria empresarial Alexander von humboldt": 1,
+          "Corporación universitaria empresarial alexander von humboldt": 1,
+          "Corporacion universitaria Empresarial Alexander von humboldt": 1,
+          "Corporación universitaria empresarial Alexander Von Humboldt": 2,
+          "Corporacion universitaria empresarial alexander von Humboldt": 7,
+          "Corporación universitaria empresarial Alexander von Humboldt": 4,
+          "corporación universitaria empresarial Alexander von Humboldt": 2
+        }
+      },
+      {
+        "key": "universidad nacional abierta y a distancia unad",
+        "forms": {
+          "Universidad Nacional Abierta y a Distancia UNAD": 70,
+          "Universidad Nacional Abierta y a Distancia - UNAD": 467,
+          "Universidad Nacional Abierta y a Distancia (UNAD)": 17,
+          "Universidad nacional abierta y a distancia- UNAD": 86,
+          "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA UNAD": 23,
+          "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA-UNAD": 3,
+          "Universidad Nacional Abierta y a Distancia -UNAD": 6,
+          "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA - UNAD": 4,
+          "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA (UNAD)": 2,
+          "Universidad Nacional Abierta y A Distancia Unad": 1,
+          "Universidad Nacional Abierta y a Distancia-UNAD": 2,
+          "Universidad Nacional Abierta y a Distancia ¿UNAD": 1,
+          "Universidad Nacional Abierta y a Distancia- UNAD": 1,
+          "Universidad Nacional Abierta y A Distancia - UNAD": 3,
+          "Universidad Nacional abierta y a Distancia Unad": 2,
+          "Universidad Nacional Abierta y a Distancia, UNAD": 2,
+          "universidad Nacional Abierta y a Distancia - UNAD": 2,
+          "Universidad Nacional abierta y a distancia - UNAD": 1,
+          "universidad nacional abierta y a distancia ¿ UNAD": 1,
+          "Universidad nacional abierta y a distancia UNAD": 1,
+          "Universidad Nacional Abierta y a Distancia ¿UNAD¿": 1,
+          "Universidad Nacional Abierta y a distancia UNAD": 1,
+          "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA, UNAD": 1
+        }
+      },
+      {
+        "key": "universidad nacional de colombia sede manizales",
+        "forms": {
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE MANIZALES": 307,
+          "Universidad Nacional de Colombia Sede Manizales": 119,
+          "Universidad Nacional de Colombia -sede Manizales": 1,
+          "Universidad Nacional de Colombia, Sede Manizales": 15,
+          "Universidad Nacional de Colombia - Sede Manizales": 21,
+          "Universidad Nacional de Colombia sede Manizales": 30,
+          "Universidad Nacional de Colombia - sede Manizales": 14,
+          "Universidad Nacional de Colombia, sede Manizales": 16,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA - SEDE MANIZALES": 4,
+          "universidad nacional de Colombia sede Manizales": 1,
+          "universidad nacional de Colombia sede Manizales*": 1,
+          "Universidad Nacional De Colombia - Sede Manizales": 5,
+          "Universidad Nacional de Colombia- sede Manizales": 1,
+          "Universidad Nacional de Colombia- Sede Manizales": 5,
+          "Universidad Nacional de Colombia-Sede Manizales": 7,
+          "Universidad Nacional de Colombia/Sede Manizales": 1,
+          "Universidad Nacional de Colombia -Sede Manizales": 1,
+          "Universidad Nacional de Colombia (sede Manizales)": 4,
+          "Universidad nacional de Colombia ( sede Manizales)": 1,
+          "Universidad Nacional de Colombia-sede Manizales": 1,
+          "UniversidaD NACIONAL DE COLOMBIa sede manizales": 1,
+          "Universidad Nacional de Colombia ¿ Sede Manizales": 1,
+          "Universidad Nacional De Colombia (Sede Manizales)": 1
+        }
+      },
+      {
+        "key": "centro de convenciones cartagena de indias",
+        "forms": {
+          "Centro de Convenciones Cartagena de Indias": 208,
+          "Centro de convenciones Cartagena de Indias": 43,
+          "Centro de Convenciones CARTAGENA DE INDIAS": 1,
+          "centro de convenciones cartagena de indias": 7,
+          "CENTRO DE CONVENCIONES CARTAGENA DE INDIAS": 33,
+          "Centro de Convenciones, Cartagena de Indias": 4,
+          "CENTRO DE CONVENCIONES, Cartagena de Indias": 1,
+          "CENTRO DE CONVENCIONES, CARTAGENA DE INDIAS": 1,
+          "Centro de Convenciones Cartagena de indias": 5,
+          "Centro de convenciones Cartagena de indias": 9,
+          "Centro de Convenciones - Cartagena de Indias": 4,
+          "Centro de convenciones, Cartagena de Indias": 4,
+          "Centro de Convenciones Cartagena De indias": 1,
+          "centro de convenciones Cartagena de Indias": 2,
+          "Centro de convenciones cartagena de Indias": 1,
+          "Centro de Convenciones Cartagena de Indías": 1,
+          "Centro de Convenciones cartagena de indias": 1,
+          "CENTRO DE CONVENCIONES - CARTAGENA DE INDIAS": 1,
+          "Centro de convenciones - Cartagena de indias": 1,
+          "Centro de convenciones -Cartagena de Indias": 1,
+          "Centro de convenciones-Cartagena de Indias": 1,
+          "centro de Convenciones Cartagena de Indias": 1,
+          "Centro de Convenciones Cartagena De Indias": 1
+        }
+      },
+      {
+        "key": "universidad pedagogica y tecnologica de colombia uptc",
+        "forms": {
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA UPTC": 658,
+          "Universidad Pedagógica y Tecnológica de Colombia UPTC": 16,
+          "Universidad Pedagógica y Tecnológica de Colombia - UPTC": 24,
+          "Universidad Pedagógica y Tecnológica de Colombia (UPTC)": 21,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA - UPTC": 1,
+          "Universidad Pedagógica y Tecnológica de Colombia/UPTC": 1,
+          "Universidad Pedagógica y Tecnológica de Colombia ¿ UPTC": 5,
+          "Universidad Pedagógica y Tecnológica de Colombia-UPTC": 2,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA ¿ UPTC": 1,
+          "Universidad Pedagogíca y Tecnologíca de Colombia (UPTC)": 5,
+          "UNIVERSIDAD PEDAGOGICA Y TECNOLOGICA DE COLOMBIA UPTC": 6,
+          "Universidad Pedagógica y Tecnológica de Colombia- Uptc": 9,
+          "Universidad pedagógica y tecnológica de Colombia -UPTC": 1,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA (UPTC)": 1,
+          "UNIVERSIDAD PEDAGOGICA Y TECNOLOGICA DE COLOMBIA - UPTC": 2,
+          "Universidad Pedagógica y Tecnológica de Colombia- UPTC": 1,
+          "universidad Pedagógica y Tecnológica de Colombia, UPTC": 1,
+          "Universidad Pedagógica y Tecnológica de Colombia ¿UPTC": 1,
+          "Universidad Pedagógica y Tecnológica de Colombia, UPTC": 1,
+          "Universidad Pedagogica y Tecnologica de Colombia UPTC": 1,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA, UPTC": 1,
+          "UNIVERSIDAD PEDAGÓGICA Y TECNOLÓGICA DE COLOMBIA -UPTC": 1,
+          "Universidad Pedagógica y tecnológica de Colombia (UPTC)": 1
+        }
+      },
+      {
+        "key": "universidad tecnologica de pereira",
+        "forms": {
+          "Universidad Tecnologica de Pereira": 100,
+          "UNIVERSIDAD TECNOLÓGICA DE PEREIRA": 1673,
+          "Universidad Tecnológica de Pereira": 2306,
+          "UNIVERSIDAD TECNOLOGICA DE PEREIRA": 43,
+          "Universidad tecnológica de Pereira": 17,
+          "Universidad Técnológica de Pereira": 1,
+          "Universidad Tecnologica De Pereira": 5,
+          "Universidad Tecnológica de pereira": 1,
+          "Universidad tecnologica de Pereira": 2,
+          "universidad tecnologica de pereira": 13,
+          "universidad Tecnologica de Pereira": 3,
+          "universidad Tecnológica de Pereira": 4,
+          "Universidad Tecnológica De Pereira": 8,
+          "universidad tecnológica de pereira": 2,
+          "Universidad Tecnológica de Pereira": 1,
+          "Universidad Tecnològica De Pereira": 1,
+          "UNIVERSIDAD TECNOLÓGICA DE PEREÍRA": 1,
+          "Universidad Tecnologica de pereira": 3,
+          "Universidad Tecnologíca de Pereira": 1,
+          "universidad tecnològica de pereira": 1,
+          "Universidad TEcnológica de Pereira": 1,
+          "universidad tecnológica de Pereira": 1
+        }
+      },
+      {
+        "key": "universidad del sinu elias bechara zainum",
+        "forms": {
+          "Universidad del Sinú - Elías Bechara Zainum": 210,
+          "Universidad del Sinú- Elías Bechara Zainum": 1,
+          "Universidad del Sinú- Elías Bechara Zainúm": 3,
+          "Universidad del Sinú Elías Bechara Zainum": 3,
+          "Universidad del Sinú - Elías Bechara Zainúm": 2,
+          "UNIVERSIDAD DEL SINU ELIAS BECHARA ZAINUM": 2,
+          "Universidad del Sinú Elías Bechara Zainúm": 9,
+          "Universidad Del Sinu Elias Bechara Zainum": 1,
+          "Universidad del Sinú - Elias Bechara Zainúm": 1,
+          "UNIVERSIDAD DEL SINU ELIAS BECHARA ZAINÙM": 1,
+          "UNIVERSIDAD DEL SINÚ ELIAS BECHARA ZAINÚM": 3,
+          "Universidad del Sinú -Elías Bechara Zainum": 1,
+          "universidad del Sinú -Elías Bechara Zainúm": 1,
+          "UNIVERSIDAD DEL SINÚ - ELÍAS BECHARA ZAINÚM": 1,
+          "Universidad del Sinú-Elías Bechara Zainúm": 1,
+          "UNIVERSIDAD DEL SINU-ELÍAS BECHARA ZAINUM": 1,
+          "Universidad del Sinú Elias bechara Zainúm": 1,
+          "Universidad del sinu Elias Bechara Zainúm": 1,
+          "UNIVERSIDAD DEL SINÚ -ELÍAS BECHARA ZAINÚM": 1,
+          "Universidad del Sinú ¿ Elías Bechara Zainúm": 1,
+          "Universidad del Sinu-Elias Bechara Zainum": 1,
+          "UNIVERSIDAD DEL SINÚ - ELIAS BECHARA ZAINUM": 1
+        }
+      },
+      {
+        "key": "universidad nacional de colombia sede amazonia",
+        "forms": {
+          "Universidad Nacional de Colombia Sede Amazonia": 55,
+          "Universidad Nacional De Colombia - Sede Amazonía": 181,
+          "Universidad Nacional de Colombia, Sede Amazonia": 25,
+          "Universidad Nacional de Colombia - Sede AMAZONÍA": 1,
+          "Universidad Nacional de Colombia - Sede Amazonía": 2,
+          "Universidad Nacional de Colombia - Sede Amazonia": 17,
+          "Universidad Nacional de Colombia sede Amazonia": 7,
+          "Universidad Nacional de Colombia -Sede Amazonia": 1,
+          "Universidad Nacional de Colombia (sede Amazonia)": 2,
+          "Universidad nacional de Colombia Sede Amazonia": 1,
+          "Universidad Nacional de Colombia - sede Amazonia": 2,
+          "Universidad Nacional de Colombia sede Amazonía": 2,
+          "Universidad Nacional de Colombia- Sede Amazonia": 1,
+          "Universidad Nacional de Colombia, sede Amazonia": 1,
+          "Universidad Nacional de Colombia-Sede Amazonia": 2,
+          "Universidad Nacional de Colombia sede amazonia": 2,
+          "Universidad Nacional de Colombia, sede Amazonía": 1,
+          "Universidad Nacional de Colombia Sede Amazonía": 2,
+          "Universidad Nacional de Colombia, Sede Amazonía": 1,
+          "Universidad Nacional de Colombia -- Sede Amazonía": 1,
+          "UNIVERSIDAD NACIONAL DE COLOMBIA SEDE AMAZONIA": 1
+        }
+      },
+      {
+        "key": "universidad santo tomas seccional tunja",
+        "forms": {
+          "UNIVERSIDAD SANTO TOMAS SECCIONAL TUNJA": 340,
+          "Universidad Santo Tomás- Seccional Tunja": 3,
+          "Universidad Santo Tomas, Seccional Tunja": 7,
+          "Universidad santo tomas seccional tunja": 4,
+          "universidad santo tomas seccional tunja": 1,
+          "Universidad Santo Tomas Seccional Tunja": 7,
+          "Universidad Santo Tomás Seccional Tunja": 36,
+          "Universidad Santo Tomás, seccional Tunja": 5,
+          "UNIVERSIDAD SANTO TOMÁS SECCIONAL TUNJA": 24,
+          "Universidad Santo Tomas - Seccional Tunja": 1,
+          "Universidad Santo Tomás (Seccional Tunja)": 1,
+          "Universidad Santo Tomás-seccional Tunja": 2,
+          "UNIVERSIDAD SANTO TOMÁS, SECCIONAL TUNJA": 3,
+          "Universidad Santo Tomás seccional Tunja": 3,
+          "UNIVERSIDAD SANTO TOMAS- SECCIONAL TUNJA": 1,
+          "UNIVERSIDAD SANTO TOMÁS ¿ SECCIONAL TUNJA": 2,
+          "Universidad Santo Tomas seccional Tunja": 2,
+          "Universidad Santo Tomás, Seccional Tunja": 7,
+          "UNIVERSIDAD SANTO TOMÁS - SECCIONAL TUNJA": 5,
+          "Universidad Santo Tomás - Seccional Tunja": 3,
+          "UNIVERSIDAD SANTO TOMÁS-SECCIONAL TUNJA": 1
+        }
+      },
+      {
+        "key": "universidad santo tomas tunja",
+        "forms": {
+          "Universidad Santo Tomás, Tunja": 45,
+          "Universidad Santo Tomas Tunja": 13,
+          "universidad santo tomas tunja": 2,
+          "Universidad Santo Tomás - TUNJA": 10,
+          "Universidad santo tomas tunja": 1,
+          "UNIVERSIDAD SANTO TOMÁS TUNJA": 5,
+          "UNIVERSIDAD SANTO TOMAS TUNJA": 3,
+          "Universidad santo Tómas - Tunja": 1,
+          "Universidad Santo Tomás - Tunja": 5,
+          "Universidad Santo Tomas, Tunja": 1,
+          "UNIVERSIDAD SANTO TOMAS - TUNJA": 2,
+          "Universidad santo tomas - tunja": 1,
+          "universidad santo tomas - Tunja": 1,
+          "Universidad Santo Tomas - Tunja": 2,
+          "Universidad Santo Tomás- Tunja": 4,
+          "UNIVERSIDAD SANTO TOMÁS, TUNJA": 7,
+          "UNIVERSIDAD SANTO TOMAS-TUNJA": 3,
+          "Universidad Santo Tomás Tunja": 6,
+          "Universidad Santo Tomas tunja": 1,
+          "Universidad Santo Tomas -Tunja": 5,
+          "UNIVERSIDAD SANTO TOMÁS - TUNJA": 1
+        }
+      },
+      {
+        "key": "universidad santo tomas bogota",
+        "forms": {
+          "Universidad Santo Tomas-Bogota": 1,
+          "Universidad Santo Tomás - Bogotá": 8,
+          "Universidad Santo Tomás, Bogotá": 7,
+          "Universidad Santo Tomás Bogotá": 3,
+          "UNIVERSIDAD SANTO TOMAS - BOGOTA": 8,
+          "Universidad Santo Tomás- Bogotá": 1,
+          "Universidad Santo Tomás-Bogotá": 5,
+          "Universidad Santo Tomas, Bogotá": 1,
+          "Universidad Santo Tomás - BOGOTÁ": 2,
+          "UNIVERSIDAD SANTO TOMÁS - BOGOTÁ": 1,
+          "UNIVERSIDAD SANTO TOMAS-BOGOTA": 1,
+          "UNIVERSIDAD SANTO TOMÁS, BOGOTÁ": 1,
+          "Universidad Santo Tomas (Bogotá)": 1,
+          "Universidad Santo Tomas Bogota": 1,
+          "UNIVERSIDAD SANTO TOMAS BOGOTÁ": 3,
+          "Universidad Santo Tomas Bogotà": 1,
+          "UNIVERSIDAD SANTO TOMAS - BOGOTÁ": 1,
+          "Universidad Santo Tomas-Bogotá": 1,
+          "UNIVERSIDAD SANTO TOMÁS BOGOTA": 1,
+          "UNIVERSIDAD SANTO TOMÁS BOGOTÁ": 1,
+          "UNIVERSIDAD SANTO TOMÁS- BOGOTÁ": 1
+        }
+      },
+      {
+        "key": "universidad de la guajira sede villanueva",
+        "forms": {
+          "UNIVERSIDAD DE LA GUAJIRA- SEDE VILLANUEVA": 1,
+          "Universidad de la Guajira - Sede Villanueva": 2,
+          "Universidad de La Guajira Sede Villanueva": 13,
+          "UNIVERSIDAD DE LA GUAJIRA SEDE VILLANUEVA": 66,
+          "Universidad de La Guajira, Sede Villanueva": 1,
+          "UNIVERSIDAD DE LA GUAJIRA, SEDE VILLANUEVA": 2,
+          "universidad de La Guajira, sede Villanueva": 2,
+          "universidad de la guajira sede villanueva": 1,
+          "Universidad de La Guajira, sede Villanueva": 2,
+          "universidad de la Guajira sede Villanueva": 4,
+          "UNIVERSIDAD DE LA GUAJIRA -SEDE VILLANUEVA": 1,
+          "universidad de La Guajira sede Villanueva": 1,
+          "UNIVERSIDAD DE LA GUAJIRA - SEDE VILLANUEVA": 2,
+          "Universidad de la Guajira, Sede Villanueva": 2,
+          "Universidad de La Guajira - Sede Villanueva": 1,
+          "Universidad de la Guajira Sede Villanueva": 2,
+          "Universidad de la Guajira sede Villanueva": 2,
+          "Universidad de La Guajira- sede Villanueva": 1,
+          "Universidad de la guajira sede villanueva": 2,
+          "Universidad de La Guajira sede Villanueva": 3
+        }
+      },
+      {
+        "key": "centro de convenciones plaza mayor",
+        "forms": {
+          "Centro de Convenciones Plaza Mayor": 95,
+          "Centro de convenciones Plaza Mayor": 29,
+          "Centro de Convenciones Plaza mayor": 4,
+          "Centro de convenciones plaza Mayor": 1,
+          "Centro de Convenciones-Plaza mayor": 2,
+          "Centro de Convenciones plaza Mayor": 2,
+          "Centro de Convenciones plaza mayor": 3,
+          "Centro de convenciones plaza mayor": 5,
+          "Centro de convenciones Plaza mayor": 4,
+          "CENTRO DE CONVENCIONES PLAZA MAYOR": 21,
+          "centro de convenciones plaza mayor": 2,
+          "centro de Convenciones Plaza Mayor": 1,
+          "centro de convenciones Plaza Mayor": 2,
+          "CENTRO DE CONVENCIONES - PLAZA MAYOR": 2,
+          "Centro de Convenciones - Plaza Mayor": 1,
+          "Centro de convenciones, plaza mayor": 1,
+          "Centro de Convenciones - Plaza mayor": 1,
+          "CENTRO DE CONVENCIONES, PLAZA MAYOR": 1,
+          "Centro de Convenciones ¿ Plaza Mayor": 1
+        }
+      },
+      {
+        "key": "universidad del quindio",
+        "forms": {
+          "Universidad del Quindio": 305,
+          "Universidad del Quindío": 884,
+          "UNIVERSIDAD DEL QUINDÍO": 1997,
+          "Universidad Del Quindio": 29,
+          "UNIVERSIDAD DEL QUINDIO": 178,
+          "Universidad del Quíndio": 23,
+          "Universidad del quindio": 5,
+          "UNiversidad del Quindío": 3,
+          "uNIVERSIDAD DEL QUINDIO": 1,
+          "universidad del Quindío": 13,
+          "UNIVERSIDAD DEL QUINDÍO¿": 1,
+          "Universidad del Quindío)": 2,
+          "Universidad del quindío": 1,
+          "universidad del quindio": 20,
+          "UNIVERSIDAD DEL QUINDIO¿": 1,
+          "universidad del quindío": 1,
+          "universidad del Quindio": 5,
+          "UNIVERSIDAD DEL QUÍNDIO": 1,
+          "Universidad Del Quindío": 3
+        }
+      },
+      {
+        "key": "universidad simon bolivar",
+        "forms": {
+          "Universidad Simón Bolívar": 358,
+          "UNIVERSIDAD SIMÓN BOLÍVAR": 219,
+          "Universidad Simon Bolivar": 87,
+          "UNIVERSIDAD SIMON BOLIVAR": 40,
+          "Universidad Simón Bolivar": 71,
+          "UNIVERSIDAD SIMÓN BOLIVAR": 11,
+          "universidad simon bolivar": 1,
+          "Universidad simon bolivar": 34,
+          "Universidad Simon Bolívar": 1,
+          "Universidad Simón Bolìvar": 1,
+          "Universidad Simòn Bolìvar": 3,
+          "Universidad Simón bolívar": 1,
+          "Universidad simon Bolivar": 1,
+          "Universidad Simón bolivar": 1,
+          "Universidad Simòn Bolivar": 1,
+          "Universidad Simon bolívar": 1,
+          "universidad Simón Bolívar": 1,
+          "Universidad simón Bolívar": 1,
+          "Universidad Simon bolivar": 1
+        }
+      },
+      {
+        "key": "universidad la gran colombia seccional armenia",
+        "forms": {
+          "UNIVERSIDAD LA GRAN COLOMBIA SECCIONAL ARMENIA": 363,
+          "Universidad La Gran Colombia Seccional Armenia": 42,
+          "Universidad La Gran Colombia seccional Armenia": 24,
+          "Universidad La Gran Colombia, Seccional Armenia": 5,
+          "Universidad la Gran Colombia seccional Armenia": 1,
+          "Universidad La Gran Colombia - Seccional Armenia": 3,
+          "Universidad la Gran Colombia Seccional Armenia": 5,
+          "Universidad La Gran Colombia - seccional Armenia": 1,
+          "Universidad la Gran Colombia -Seccional Armenia": 1,
+          "Universidad la Gran Colombia - seccional Armenia": 1,
+          "Universidad la Gran Colombia-seccional Armenia": 3,
+          "Universidad la Gran Colombia- seccional Armenia": 1,
+          "Universidad La Gran Colombia- seccional Armenia": 1,
+          "Universidad la gran colombia -seccional armenia": 1,
+          "Universidad la gran Colombia seccional Armenia": 1,
+          "Universidad la Gran Colombia -Seccional- Armenia": 1,
+          "Universidad la Gran Colombia - Seccional Armenia": 2,
+          "Universidad La Gran Colombia -seccional Armenia": 2,
+          "universidad la gran colombia - seccional armenia": 1
+        }
+      },
+      {
+        "key": "universidad francisco de paula santander ocana",
+        "forms": {
+          "Universidad Francisco De Paula Santander Ocaña": 638,
+          "Universidad Francisco de Paula Santander Ocaña": 232,
+          "UNIVERSIDAD FRANCISCO DE PAULA SANTANDER - OCAÑA": 108,
+          "Universidad Francisco de Paula Santander, Ocaña": 15,
+          "Universidad Francisco de Paula Santander - Ocaña": 15,
+          "UNIVERSIDAD FRANCISCO DE PAULA SANTANDER OCAÑA": 67,
+          "Universidad Francisco de Paula Santander- Ocaña": 1,
+          "universidad Francisco de Paula Santander Ocaña": 6,
+          "universidad francisco de paula santander ocaña": 15,
+          "universidad francisco de Paula Santander-Ocaña": 1,
+          "Universidad Francisco de Paula Santander OCaña": 1,
+          "Universidad francisco de paula santander ocaña": 1,
+          "Universidad Francisco de paula Santander Ocaña": 1,
+          "Universidad francisco de Paula Santander Ocaña": 1,
+          "Universidad Francisco de Paula Santander-Ocaña": 2,
+          "Universidad Francisco de Paula Santander -Ocaña": 1,
+          "Universidad Francisco de Paula Santander-ocaña": 1,
+          "Universidad Francisco de PAula Santander Ocaña": 1
+        }
+      },
+      {
+        "key": "universidad santo tomas",
+        "forms": {
+          "UNIVERSIDAD SANTO TOMAS": 428,
+          "Universidad Santo Tomás": 357,
+          "Universidad Santo Tomas": 427,
+          "universidad Santo Tomás": 1,
+          "universidad Santo Tómas": 1,
+          "universidad santo tomas": 4,
+          "UNIVERSIDAD SANTO TOMÁS": 25,
+          "Universidad santo Tomás": 1,
+          "universidad Santo Tomás?": 1,
+          "universidad Santo Tomas": 3,
+          "Universidad Santo tomas": 7,
+          "Universidad Santo TOmas": 1,
+          "Universidad Santo tomás": 5,
+          "Universidad Santo Tómas": 5,
+          "Universidad Santo Tomàs": 1,
+          "universidad Santo tomás": 1,
+          "Universidad santo Tomas": 1,
+          "Universidad santo tomás": 2
+        }
+      },
+      {
+        "key": "fundacion universitaria del area andina",
+        "forms": {
+          "Fundación Universitaria del Área Andina": 699,
+          "FUNDACION UNIVERSITARIA DEL AREA ANDINA": 196,
+          "Fundacion Universitaria del Area Andina": 4,
+          "Fundación Universitaria Del Area Andina": 1,
+          "FUNDACIÓN UNIVERSITARIA DEL ÁREA ANDINA": 10,
+          "Fundación Universitaria del Àrea Andina": 2,
+          "Fundación Universitaria del area andina": 1,
+          "fundación universitaria del area andina": 1,
+          "fundación universitaria del área andina": 1,
+          "fundacion universitaria del area andina": 1,
+          "Fundación Universitaria Del área andina": 1,
+          "Fundación Universitaria Del Área Andina": 5,
+          "Fundación universitaria del área andina": 1,
+          "Fundación Universitaria del área Andina": 2,
+          "FUNDACIÓN UNIVERSITARIA DEL AREA ANDINA": 2,
+          "Fundación Universitaria del Area Andina": 13,
+          "Fundacion Universitaria Del Area Andina": 1,
+          "Fundación Universitaria del area Andina": 1
+        }
+      },
+      {
+        "key": "universidad del sinu seccional cartagena",
+        "forms": {
+          "Universidad del Sinú - Seccional Cartagena": 4,
+          "Universidad Del Sinu - Seccional Cartagena": 211,
+          "UNIVERSIDAD DEL SINU SECCIONAL CARTAGENA": 7,
+          "Universidad del Sinú seccional Cartagena": 1,
+          "Universidad del Sinú Seccional Cartagena": 5,
+          "universidad del Sinú seccional Cartagena": 1,
+          "UNIVERSIDAD DEL SINÚ, SECCIONAL CARTAGENA": 2,
+          "Universidad del Sinú ¿ Seccional Cartagena": 2,
+          "UNIVERSIDAD DEL SINÚ SECCIONAL CARTAGENA": 1,
+          "Universidad del Sinú Seccional Cartagena)": 1,
+          "Universidad del Sinú- Seccional Cartagena": 2,
+          "Universidad del Sinu Seccional Cartagena": 9,
+          "Universidad del sinu - seccional Cartagena": 1,
+          "Universidad del Sinú-seccional Cartagena": 9,
+          "Universidad del Sinú, seccional Cartagena": 1,
+          "Universidad del Sinu seccional Cartagena": 1,
+          "Universidad del Sinú-Seccional Cartagena": 1,
+          "Universidad del Sinu - Seccional Cartagena": 1
+        }
+      }
+    ],
+    "top": [
+      {
+        "key": "universidad de antioquia",
+        "count": 5387,
+        "example_cod_rh": "0000248231",
+        "example": "Universidad de Antioquia"
+      },
+      {
+        "key": "universidad tecnologica de pereira",
+        "count": 4188,
+        "example_cod_rh": "0000063541",
+        "example": "Universidad Tecnologica de Pereira"
+      },
+      {
+        "key": "universidad de la guajira",
+        "count": 3766,
+        "example_cod_rh": "0000071471",
+        "example": "UNIVERSIDAD DE LA GUAJIRA"
+      },
+      {
+        "key": "universidad de cordoba",
+        "count": 3735,
+        "example_cod_rh": "0000582034",
+        "example": "Universidad de Córdoba"
+      },
+      {
+        "key": "universidad de caldas",
+        "count": 3560,
+        "example_cod_rh": "0000239062",
+        "example": "Universidad de Caldas"
+      },
+      {
+        "key": "universidad nacional de colombia",
+        "count": 3505,
+        "example_cod_rh": "0000248231",
+        "example": "UNIVERSIDAD NACIONAL DE COLOMBIA"
+      },
+      {
+        "key": "universidad del quindio",
+        "count": 3473,
+        "example_cod_rh": "0000242543",
+        "example": "Universidad del Quindio"
+      },
+      {
+        "key": "universidad industrial de santander",
+        "count": 3408,
+        "example_cod_rh": "0000582034",
+        "example": "Universidad Industrial de Santander"
+      },
+      {
+        "key": "universidad del cauca",
+        "count": 3336,
+        "example_cod_rh": "0000914126",
+        "example": "UNIVERSIDAD DEL CAUCA"
+      },
+      {
+        "key": "universidad de cartagena",
+        "count": 3182,
+        "example_cod_rh": "0000081353",
+        "example": "Universidad de Cartagena"
+      },
+      {
+        "key": "universidad de la amazonia",
+        "count": 2991,
+        "example_cod_rh": "0000586382",
+        "example": "Universidad de la Amazonia"
+      },
+      {
+        "key": "universidad nacionalde colombia",
+        "count": 2978,
+        "example_cod_rh": "0000248231",
+        "example": "Universidad Nacionalde Colombia"
+      },
+      {
+        "key": "universidad javeriana",
+        "count": 2904,
+        "example_cod_rh": "0000248231",
+        "example": "Universidad Javeriana"
+      },
+      {
+        "key": "universidad del atlantico",
+        "count": 2872,
+        "example_cod_rh": "0000523666",
+        "example": "UNIVERSIDAD DEL ATLÁNTICO"
+      },
+      {
+        "key": "universidad de los llanos",
+        "count": 2625,
+        "example_cod_rh": "0000586382",
+        "example": "UNIVERSIDAD DE LOS LLANOS"
+      },
+      {
+        "key": "universidad del valle",
+        "count": 2497,
+        "example_cod_rh": "0001362609",
+        "example": "Universidad del Valle"
+      },
+      {
+        "key": "universidad francisco de paula santander",
+        "count": 2468,
+        "example_cod_rh": "0000248193",
+        "example": "Universidad Francisco de Paula Santander"
+      },
+      {
+        "key": "universidad surcolombiana",
+        "count": 2417,
+        "example_cod_rh": "0001152874",
+        "example": "Universidad Surcolombiana"
+      },
+      {
+        "key": "universidad del magdalena",
+        "count": 2405,
+        "example_cod_rh": "0000778290",
+        "example": "UNIVERSIDAD DEL MAGDALENA"
+      },
+      {
+        "key": "ministerio de ciencia tecnologia e innovacion",
+        "count": 2370,
+        "example_cod_rh": "0000586382",
+        "example": "Ministerio de Ciencia, Tecnología e Innovación"
+      },
+      {
+        "key": "universidad pedagogica y tecnologica de colombia",
+        "count": 2280,
+        "example_cod_rh": "0000006488",
+        "example": "Universidad Pedagógica y Tecnológica de Colombia"
+      },
+      {
+        "key": "universidad de narino",
+        "count": 2264,
+        "example_cod_rh": "0001362609",
+        "example": "Universidad de Nariño"
+      },
+      {
+        "key": "universidad externado de colombia",
+        "count": 1943,
+        "example_cod_rh": "0000147940",
+        "example": "UNIVERSIDAD EXTERNADO DE COLOMBIA"
+      },
+      {
+        "key": "universidad del tolima",
+        "count": 1851,
+        "example_cod_rh": "0000005174",
+        "example": "UNIVERSIDAD DEL TOLIMA"
+      },
+      {
+        "key": "universidad nacional abierta y a distancia",
+        "count": 1804,
+        "example_cod_rh": "0000487996",
+        "example": "UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA"
+      },
+      {
+        "key": "universidad popular del cesar",
+        "count": 1712,
+        "example_cod_rh": "0000386928",
+        "example": "Universidad popular del César"
+      },
+      {
+        "key": "universidad de los andes",
+        "count": 1641,
+        "example_cod_rh": "0001611176",
+        "example": "Universidad de los Andes"
+      },
+      {
+        "key": "universidad de pamplona",
+        "count": 1633,
+        "example_cod_rh": "0001411562",
+        "example": "UNIVERSIDAD DE PAMPLONA"
+      },
+      {
+        "key": "universidad distrital francisco jose de caldas",
+        "count": 1529,
+        "example_cod_rh": "0000586382",
+        "example": "Universidad Distrital Francisco José de Caldas"
+      },
+      {
+        "key": "universidad del norte",
+        "count": 1280,
+        "example_cod_rh": "0001341573",
+        "example": "UNIVERSIDAD DEL NORTE"
+      }
+    ]
+  },
+  "projects": {
+    "mentions": 70718,
+    "distinct": 60570,
+    "label_mentions": 10,
+    "block_mentions": 70708,
+    "types": {
+      "Investigación y desarrollo": 54101,
+      "Sin tipo explícito": 8456,
+      "Extensión y responsabilidad social CTI": 8151
+    },
+    "variant_keys": 2656,
+    "top_variants": [
+      {
+        "key": "implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la produccion de especies nativas en el sena casanare",
+        "forms": {
+          "Implementación de un bosque comestible como alternativa de manejo ambiental sustentable en la producción de especies nativas en el SENA Casanare.": 5,
+          "implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la produccion de especies nativas en el sena casanare": 2,
+          "Implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la produccion de especies nativas en el sena casanare": 1,
+          "Implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la produccion de especies nativas en el Sena Casanare": 1,
+          "Implementación de un Bosque Comestible como Alternativa de Manejo Ambiental Sustentable en la Producción de Especies Nativas en el SENA Casanare": 1,
+          "IMPLEMENTACION DE UN BOSQUE COMESTIBLE COMO ALTERNATIVA DE MANEJO AMBIENTAL SUSTENTABLE EN LA PRODUCCION DE ESPECIES NATIVAS EN EL SENA CASANARE": 1,
+          "implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la producción de especies nativas en el SENA Casanare.": 1
+        }
+      },
+      {
+        "key": "un analisis a los problemas agrarios y a los conflictos y tensiones sociales politicas y economicas en la region caribe de colombia 1960 1980",
+        "forms": {
+          "Un análisis a los problemas agrarios y a los conflictos y tensiones sociales, políticas y económicas en la región caribe de Colombia, 1960 - 1980": 1,
+          "Un análisis a los problemas agrarios y a los conflictos y tensiones sociales, políticas y económicas en la región Caribe de Colombia (1960-1980).": 1,
+          "Un análisis a los problemas agrarios y a los conflictos y tensiones sociales, políticas y económicas en la región Caribe de Colombia, 1960-1980": 4,
+          "UN ANÁLISIS A LOS PROBLEMAS AGRARIOS Y A LOS CONFLICTOS Y TENSIONES SOCIALES, POLÍTICAS Y ECONÓMICAS EN LA REGIÓN CARIBE DE COLOMBIA, 1960-1980": 1,
+          "Un análisis a los problemas agrarios y a los conflictos y tensiones sociales, políticas y económicas en la región Caribe de Colombia, 1960-1980.": 1,
+          "Un análisis a los problemas agrarios y a los conflictos y tensiones sociales,políticas y económicas en la región Caribe de Colombia, 1960-1980": 1
+        }
+      },
+      {
+        "key": "epidemias y salud publica en el contexto urbano cartagenero durante el siglo xix",
+        "forms": {
+          "Epidemias y salud publica en el contexto urbano cartagenero durante el siglo XIX": 1,
+          "Epidemias y Salud Publica en el Contexto Urbano Cartagenero Durante el siglo XIX": 1,
+          "Epidemias y Salud Publica en el contexto Urbano cartagenero durante el siglo XIX": 1,
+          "EPIDEMIAS Y SALUD PUBLICA EN EL CONTEXTO URBANO CARTAGENERO DURANTE EL SIGLO XIX": 1,
+          "Epidemias y Salud Pública en el contexto Urbano cartagenero durante el siglo XIX": 1,
+          "Epidemìas y Salud Pùblica en el Contexto Urbano Cartagenero durante el Siglo XIX": 1
+        }
+      },
+      {
+        "key": "linea base ambiental preliminar de los bloques de exploracion de hidrocarburos caribe colombiano fase col 4 y col 5",
+        "forms": {
+          "Linea base ambiental preliminar de los bloques de exploracion de hidrocarburos Caribe colombiano: fase Col 4 y Col 5.": 2,
+          "Línea base ambiental preliminar de los bloques de exploración de hidrocarburos Caribe colombiano: Fase COL 4 y COL 5": 3,
+          "Línea base ambiental preliminar de los bloques de exploración de hidrocarburos Caribe colombiano: fase col 4 y col 5": 1,
+          "LÍNEA BASE AMBIENTAL PRELIMINAR DE LOS BLOQUES DE EXPLORACIÓN DE HIDROCARBUROS CARIBE COLOMBIANO: FASE COL 4 Y COL 5": 1,
+          "Línea base ambiental preliminar de los bloques de exploración de hidrocarburos caribe colombiano: fase COL 4 y COL 5": 2,
+          "Línea base ambiental preliminar de los bloques de exploración de hidrocarburos caribe colombiano: Fase COL 4 y COL 5": 1
+        }
+      },
+      {
+        "key": "conservacion caracterizacion y colecta de recursos geneticos amazonicos",
+        "forms": {
+          "Conservación, caracterización y colecta de recursos genéticos amazónicos¿.": 1,
+          "Conservación, Caracterización y Colecta de Recursos Genéticos Amazònicos": 1,
+          "Conservación, Caracterización y Colecta de Recursos Genéticos Amazonicos": 1,
+          "Conservación, caracterización y colecta de recursos genéticos amazónicos": 1,
+          "Conservación , caracterización y colecta de recursos genéticos amazónicos": 1
+        }
+      },
+      {
+        "key": "seminario abel cruz santos 2013 2016",
+        "forms": {
+          "Seminario Abel Cruz Santos 2013 - 2016": 2,
+          "Seminario Abel Cruz Santos 2013 - 2016.": 6,
+          "Seminario Abel Cruz Santos 2013 ¿ 2016.": 2,
+          "Seminario Abel Cruz Santos 2013 ¿ 2016": 2,
+          "Seminario Abel Cruz Santos 2013 -2016.": 1
+        }
+      },
+      {
+        "key": "bioprospeccion y estudio quimico de invertebrados marinos moluscos anelidos y equinodermos del caribe colombiano",
+        "forms": {
+          "Bioprospección y Estudio químico de invertebrados marinos (moluscos, anélidos y equinodermos) del Caribe Colombiano": 1,
+          "Bioprospección y estudio químico de invertebrados marinos (moluscos, anélidos y equinodermos) del Caribe Colombiano": 1,
+          "Bioprospección y estudio químico de invertebrados marinos (moluscos, anélidos y equinodermos) del Caribe Colombiano.": 1,
+          "BIOPROSPECCIÓN Y ESTUDIO QUÍMICO DE INVERTEBRADOS MARINOS (MOLUSCOS, ANÉLIDOS Y EQUINODERMOS) DEL CARIBE COLOMBIANO": 1,
+          "BIOPROSPECCION Y ESTUDIO QUÌMICO DE INVERTEBRADOS MARINOS ( MOLUSCOS, ANÈLIDOS Y EQUINODERMOS) DEL CARIBE COLOMBIANO": 1
+        }
+      },
+      {
+        "key": "balance de las formas de ensenanza de la filosofia en colombia entre practica y experiencia",
+        "forms": {
+          "Balance de las formas de enseñanza de la Filosofía en Colombia. Entre práctica y experiencia.": 5,
+          "Balance de las formas de enseñanza de la filosofía en Colombia. Entre practica y experiencia": 1,
+          "BALANCE DE LAS FORMAS DE ENSEÑANZA DE LA FILOSOFÍA EN COLOMBIA. ENTRE PRACTICA Y EXPERIENCIA": 1,
+          "Balance de las formas de enseñanza de la filosofía en Colombia. Entre práctica y experiencia": 2,
+          "Balance de las formas de enseñanza de la filosofía en Colombia. Entre práctica y experiencia.": 1
+        }
+      },
+      {
+        "key": "infancia y guerra una mirada cinematografica perspectivas educativas",
+        "forms": {
+          "Infancia y Guerra una mirada cinematográfica: perspectivas educativas": 1,
+          "Infancia y guerra una mirada cinematográfica: perspectivas educativas": 3,
+          "INFANCIA Y GUERRA UNA MIRADA CINEMATOGRAFICA: PERSPECTIVAS EDUCATIVAS": 4,
+          "Infancia y Guerra Una Mirada Cinematográfica: Perspectivas Educativas": 1,
+          "Infancia y Guerra. Una mirada cinematográfica: Perspectivas Educativas": 1
+        }
+      },
+      {
+        "key": "voces y pensamientos comunicacion desde la diversidad",
+        "forms": {
+          "Voces y pensamientos: comunicación desde la diversidad": 2,
+          "Voces y Pensamientos: Comunicación desde la diversidad": 1,
+          "Voces y Pensamientos: Comunicación desde la Diversidad": 1,
+          "VOCES Y PENSAMIENTOS: COMUNICACIÓN DESDE LA DIVERSIDAD": 1,
+          "VOCES Y PENSAMIENTOS: COMUNICACION DESDE LA DIVERSIDAD": 1
+        }
+      },
+      {
+        "key": "desarrollo de un empaque activo para platano a partir de almidon modificado de yuca y capsaicina por extrusion soplado",
+        "forms": {
+          "DESARROLLO DE UN EMPAQUE ACTIVO PARA PLÁTANO A PARTIR DE ALMIDÓN MODIFICADO DE YUCA Y CAPSAICINA POR EXTRUSIÓN SOPLADO": 1,
+          "Desarrollo de un empaque activo para platano a partir de almidón modificado de yuca y capsaicina por extrusión soplado": 1,
+          "Desarrollo de un empaque activo para plátano a partir de almidón modificado de yuca y capsaicina por extrusión soplado.": 1,
+          "Desarrollo de un Empaque Activo para Plátano a Partir de Almidón Modificado de Yuca y Capsaicina por Extrusión Soplado": 2,
+          "Desarrollo de un empaque activo para plátano a partir de almidón modificado de yuca y capsaicina por extrusión soplado": 1
+        }
+      },
+      {
+        "key": "diseno del corredor biologico de conservacion certegui yerrecui amurrapa",
+        "forms": {
+          "DISEÑO DEL CORREDOR BIOLÓGICO DE CONSERVACIÓN CÉRTEGUI ¿ YERRECUÍ ¿ AMURRAPÁ": 1,
+          "DISEÑO DEL CORREDOR BIOLÓGICO DE CONSERVACIÓN CÉRTEGUI YERRECUÍ AMURRAPÁ": 1,
+          "Diseño del corredor biológico de conservación Cértegui ¿ Yerrecuí ¿ Amurrapá": 1,
+          "Diseño del corredor biológico de conservación Cértegui -Yerrecuí -Amurrapá": 1,
+          "Diseño del corredor biológico de conservación Cértegui Yerrecuí Amurrapá": 1
+        }
+      },
+      {
+        "key": "establecimiento de una parcela permanente de investigacion para el monitoreo de restauracion pasiva en areas disturbadas en el corregimiento de samurindo norte del choco biogeografico",
+        "forms": {
+          "ESTABLECIMIENTO DE UNA PARCELA PERMANENTE DE INVESTIGACIÓN PARA EL MONITOREO DE RESTAURACIÓN PASIVA EN ÁREAS DISTURBADAS EN EL CORREGIMIENTO DE SAMURINDO, NORTE DEL CHOCÓ BIOGEOGRÁFICO": 2,
+          "Establecimiento de una parcela permanente de investigación para el monitoreo de restauración pasiva en áreas disturbadas en el corregimiento de Samurindo, norte del Chocó Biogeográfico": 1,
+          "Establecimiento de una parcela permanente de investigación para el monitoreo de restauración pasiva en áreas disturbadas en el Corregimiento de Samurindo, Norte del Chocó Biogeográfico.": 1,
+          "Establecimiento de una Parcela Permanente de Investigación para el monitoreo de restauración pasiva en áreas disturbadas en el corregimiento de Samurindó, norte del Chocó Biogeográfico": 1,
+          "Establecimiento de una parcela permanente de investigación para el monitoreo de restauración pasiva en áreas disturbadas en el corregimiento de samurindo, Norte del Chocó Biogeográfico.": 1
+        }
+      },
+      {
+        "key": "productividad y calidad ambiental marina del caribe norte colombiano como ejes para el desarrollo regional de los departamentos de la guajira y el magdalena analisis a partir del acople de los componentes atmosferico oceanografico y biologico",
+        "forms": {
+          "Productividad y calidad ambiental marina del Caribe norte colombiano como ejes para el desarrollo regional de los departamentos de La Guajira y el Magdalena: análisis a partir del acople de los componentes atmosférico, oceanográfico y biológico": 3,
+          "Productividad y calidad ambiental marina del Caribe norte colombiano como ejes para el desarrollo regional de los departamentos de La Guajira y El Magdalena: análisis a partir del acople de los componentes atmosférico, oceanográfico y biológico.": 1,
+          "Productividad y Calidad ambiental marina del Caribe norte colombiano como ejes para el desarrollo regional de los departamentos de La Guajira y el Magdalena: Análisis a partir del acople de los componentes atmosférico, oceanográfico y biológico": 1,
+          "Productividad y calidad ambiental marina del Caribe norte colombiano como ejes para el desarrollo regional, de los departamentos de La Guajira y el Magdalena: Análisis a partir del acople de los componentes atmosférico, oceanográfico y biológico.": 1,
+          "Productividad y calidad ambiental marina del Caribe norte colombiano como ejes para el desarrollo regional, de los departamentos de La Guajira y el Magdalena: Análisis a partir del acople de los componentes atmosférico, oceanográfico y biológico": 1
+        }
+      },
+      {
+        "key": "mejoramiento tecnologico y productivo del sistema papa en el departamento de narino",
+        "forms": {
+          "Mejoramiento tecnológico y productivo del sistema papa en el departamento de Nariño": 1,
+          "Mejoramiento tecnológico y productivo del sistema papa en el Departamento de Nariño.": 1,
+          "Mejoramiento tecnológico y productivo del sistema papa en el Departamento de Nariño": 1,
+          "MEJORAMIENTO TECNOLOGICO Y PRODUCTIVO DEL SISTEMA PAPA EN EL DEPARTAMENTO DE NARIÑO": 1,
+          "Mejoramiento tecnologico y productivo del sistema papa en el departamento de Nariño": 1
+        }
+      },
+      {
+        "key": "estudio de peliculas epitaxiales de gainassb por medio de la espectroscopia de excitacion por fotorreflectancia",
+        "forms": {
+          "Estudio de películas epitaxiales de GaInAsSb por medio de la espectroscopia de excitación por fotorreflectancia": 1,
+          "Estudio de peliculas epitaxiales de GaInAsSb por medio de la espectroscopia de excitacion por fotorreflectancia": 1,
+          "Estudio de Películas Epitaxiales de GaInAsSb por medio de la Espectroscopía de Excitación por Fotorreflectancia": 1,
+          "Estudio de Peliculas Epitaxiales de GaInAsSb por medio de la Espectroscopia de Excitación por Fotorreflectancia": 1,
+          "Estudio de Películas epitaxiales de GaInAsSb por medio de la Espectroscopia de excitación por Fotorreflectancia": 1
+        }
+      },
+      {
+        "key": "aprovechamiento y manejo integral de la pesca proyecto binacional cooperacion tecnica internacional",
+        "forms": {
+          "Aprovechamiento y manejo integral de la pesca proyecto binacional cooperación técnica internacional": 1,
+          "Aprovechamiento y Manejo Integral de la Pesca. Proyecto Binacional. Cooperación Técnica Internacional": 3,
+          "Aprovechamiento y Manejo Integral de la Pesca. Proyecto Binacional. Cooperación Técnica Internacional.": 4,
+          "Aprovechamiento y manejo integral de la pesca. Proyecto Binacional. Cooperación Técnica Internacional.": 1
+        }
+      },
+      {
+        "key": "valoracion integral del flujo historico y actual de carbono en el sistema de inundacion yahuarcaca amazonia colombiana su importancia en el cambio climatico global",
+        "forms": {
+          "Valoración integral del flujo histórico y actual de carbono en el sistema de inundación Yahuarcaca (Amazonia colombiana): su importancia en el cambio climático global.": 2,
+          "VALORACIÓN INTEGRAL DEL FLUJO HISTÓRICO Y ACTUAL DE CARBONO EN EL SISTEMA DE INUNDACIÓN YAHUARCACA (AMAZONIA COLOMBIANA): SU IMPORTANCIA EN EL CAMBIO CLIMÁTICO GLOBAL": 1,
+          "Valoración Integral del Flujo Histórico y Actual de Carbono en el Sistema de Inundación Yahuarcaca (Amazonia colombiana): su importancia en el cambio Climático global": 1,
+          "VALORACION INTEGRAL DEL FLUJO HISTORICO Y ACTUAL DE CARBONO EN EL SISTEMA DE INUNDACION YAHUARCACA (AMAZONIA COLOMBIANA): SU IMPORTANCIA EN EL CAMBIO CLIMATICO GLOBAL.": 1
+        }
+      },
+      {
+        "key": "investigacion en conservacion y aprovechamiento sostenible de la diversidad biologica socioeconomica y cultural de la amazonia colombiana 2019",
+        "forms": {
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana. 2019.": 1,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana-2019": 2,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana - 2019": 1,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana . 2019": 1
+        }
+      },
+      {
+        "key": "investigacion en conservacion y aprovechamiento sostenible de la diversidad biologica socioeconomica y cultural de la amazonia colombiana 2020",
+        "forms": {
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana. 2020.": 1,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia Colombiana -2020": 1,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana - 2020": 1,
+          "Investigación en conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana. 2020": 2
+        }
+      },
+      {
+        "key": "investigacion sobre el manejo y transformacion de frutales nativos de la amazonia colombiana",
+        "forms": {
+          "Investigacion sobre el manejo y transformacion de frutales nativos de la amazonia colombiana": 2,
+          "Investigación sobre el manejo y transformación de frutales nativos de la amazonia colombiana": 1,
+          "Investigación sobre el manejo y transformación de frutales nativos de la Amazonia Colombiana": 1,
+          "INVESTIGACION SOBRE EL MANEJO Y TRANSFORMACION DE FRUTALES NATIVOS DE LA AMAZONIA COLOMBIANA": 1
+        }
+      },
+      {
+        "key": "caracterizacion fisiologica y de uso potencial de accesiones promisorias de aji amazonico con miras a su introduccion en las cadenas agroproductivas de la region amazonica colombiana",
+        "forms": {
+          "Caracterización fisiológica y de uso potencial de accesiones promisorias de ají amazónico con miras a su introducción en las cadenas agroproductivas de la región amazónica colombiana": 2,
+          "Caracterización fisiológica y de uso potencial de accesiones promisorias de ají amazónico con miras a su introducción en las cadenas agroproductivas de la región Amazónica Colombiana": 2,
+          "CARACTERIZACION FISIOLOGICA Y DE USO POTENCIAL DE ACCESIONES PROMISORIAS DE AJI AMAZÓNICO CON MIRAS A SU INTRODUCCION EN LAS CADENAS AGROPRODUCTIVAS DE LA REGION AMAZONICA COLOMBIANA": 1,
+          "Caracterizacion fisiologica y de uso potencial de accesiones promisorias de aji amazonico con miras a su introduccion en las cadenas agroproductivas de la region amazonica colombiana": 1
+        }
+      },
+      {
+        "key": "monitoreo de la fauna vertebrada silvestre en zonas de influencia de los centros productivos de isagen en el oriente de caldas",
+        "forms": {
+          "MONITOREO DE LA FAUNA VERTEBRADA SILVESTRE EN ZONAS DE INFLUENCIA DE LOS CENTROS PRODUCTIVOS DE ISAGEN EN EL ORIENTE DE CALDAS": 4,
+          "Monitoreo de la fauna vertebrada silvestre en zonas de influencia de los centros productivos de ISAGEN en el oriente de Caldas": 2,
+          "Monitoreo de la fauna vertebrada silvestre en zonas de influencia de los centros productivos de Isagen en el oriente de Caldas": 1,
+          "Monitoreo de la fauna vertebrada silvestre en zonas de influencia de los Centros productivos de ISAGEN en el oriente de Caldas": 1
+        }
+      },
+      {
+        "key": "desarrollo de un modelo de adaptacion frente a la variabilidad climatica en comunidades indigenas wayuu caso comunidad manantial riohacha la guajira",
+        "forms": {
+          "DESARROLLO DE UN MODELO DE ADAPTACIÓN FRENTE A LA VARIABILIDAD CLIMÁTICA EN COMUNIDADES INDÍGENAS WAYUU: CASO COMUNIDAD MANANTIAL, RIOHACHA, LA GUAJIRA": 3,
+          "DESARROLLO DE UN MODELO DE ADAPTACIÓN FRENTE A LA VARIABILIDAD CLIMÁTICA EN COMUNIDADES INDÍGENAS WAYUU: CASO COMUNIDAD MANANTIAL, RIOHACHA, LA GUAJIRA.": 1,
+          "Desarrollo de un modelo de adaptación frente a la variabilidad climática en comunidades indígenas wayuu: caso comunidad Manantial, Riohacha, La Guajira": 2,
+          "Desarrollo de un modelo de adaptación frente a la variabilidad climática en comunidades indígenas wayuu: caso comunidad Manantial, Riohacha, La Guajira.": 1
+        }
+      },
+      {
+        "key": "consultoria a la mesa de planificacion regional bogota cundinamarca",
+        "forms": {
+          "Consultoría a la Mesa de Planificación Regional,Bogotá-Cundinamarca": 1,
+          "Consultoría a la mesa de planificación regional, Bogotá - Cundinamarca": 1,
+          "Consultoría a la Mesa de Planificación Regional, Bogotá Cundinamarca": 1,
+          "Consultoría a la Mesa de Planificación Regional, Bogotá - Cundinamarca": 1
+        }
+      },
+      {
+        "key": "desarrollo de un modelo de bioeconomia para la obtencion de productos derivados de la semilla de aguacate hass con aplicabilidad en el sector agricola y alimentario en el departamento del putumayo",
+        "forms": {
+          "DESARROLLO DE UN MODELO DE BIOECONOMÍA PARA LA OBTENCIÓN DE PRODUCTOS DERIVADOS DE LA SEMILLA DE AGUACATE HASS CON APLICABILIDAD EN EL SECTOR AGRÍCOLA Y ALIMENTARIO EN EL DEPARTAMENTO DEL PUTUMAYO": 5,
+          "Desarrollo de un modelo de Bioeconomía para la obtención de productos derivados de la semilla de aguacate Hass con aplicabilidad en el sector agricola y alimentario en el departamento del Putumayo": 2,
+          "Desarrollo de un modelo de bioeconomía para la obtención de productos derivados de la semilla de aguacate Hass con aplicabilidad en el sector agrícola y alimentario en el departamento del Putumayo": 1,
+          "DESARROLLO DE UN MODELO DE BIOECONOMIA PARA LA OBTENCIÓN DE PRODUCTOS DERIVADOS DE LA SEMILLA DE AGUACATE HASS CON APLICABILIDAD EN EL SECTOR AGRÍCOLA Y ALIMENTARIO EN EL DEPARTAMENTO DEL PUTUMAYO": 1
+        }
+      },
+      {
+        "key": "investigacion creacion cimcam taller creativo",
+        "forms": {
+          "Investigación-Creación cimcam taller creativo": 3,
+          "Investigación-Creación Cimcam: Taller creativo": 15,
+          "Investigación-Creación Cimcam Taller Creativo": 1,
+          "Investigación-Creación CIMCAM TALLER CREATIVO": 1
+        }
+      },
+      {
+        "key": "desarrollo de una herramienta tecnologica de simulacion en procedimientos administrativos que fortalezca el proceso formativo del area de gestion administrativa y documental del sena cegafe",
+        "forms": {
+          "DESARROLLO DE UNA HERRAMIENTA TECNOLÓGICA DE SIMULACIÓN EN PROCEDIMIENTOS ADMINISTRATIVOS QUE FORTALEZCA EL PROCESO FORMATIVO del área de Gestión Administrativa y Documental del SENA ¿ CEGAFE": 1,
+          "Desarrollo de una herramienta tecnológica de simulación en procedimientos administrativos que fortalezca el proceso formativo del área de Gestión Administrativa y Documental del SENA - CEGAFE.": 1,
+          "Desarrollo de una herramienta tecnológica de simulación en procedimientos administrativos que fortalezca el proceso formativo del área de Gestión Administrativa y Documental del SENA CEGAFE": 2,
+          "DESARROLLO DE UNA HERRAMIENTA TECNOLÓGICA DE SIMULACIÓN EN PROCEDIMIENTOS ADMINISTRATIVOS QUE FORTALEZCA EL PROCESO FORMATIVO DEL ÁREA DE GESTIÓN ADMINISTRATIVA Y DOCUMENTAL DEL SENA ¿ CEGAFE": 1
+        }
+      },
+      {
+        "key": "antropotecnica y ejercicio en la obra de peter sloterdijk implicaciones para la filosofia de la educacion y las practicas educativas contemporaneas",
+        "forms": {
+          "Antropotécnica y ejercicio en la obra de Peter Sloterdijk: implicaciones para la filosofía de la educación y las prácticas educativas contemporáneas": 7,
+          "ANTROPOTECNICA Y EJERCICIO EN LA OBRA DE PETER SLOTERDIJK: IMPLICACIONES PARA LA FILOSOFIA DE LA EDUCACION Y LAS PRACTICAS EDUCATIVAS CONTEMPORANEAS": 2,
+          "Antropotecnica y ejercicio en la obra de Peter Sloterdijk: Implicaciones para la filosofía de la educación y las prácticas educativas Contemporáneas": 1,
+          "Antropotécnica y ejercicio en la obra de Peter Sloterdijk: implicaciones para la filosofía de la educación y las prácticas educativas contemporaneas": 1
+        }
+      },
+      {
+        "key": "experiencia etica y sujeto en el ultimo foucault",
+        "forms": {
+          "Experiencia, ética y sujeto en el último Foucault": 6,
+          "EXPERIENCIA, ÉTICA Y SUJETO EN EL ULTIMO FOUCAULT": 1,
+          "Experiencia, Ética y Sujeto en el ¿Último¿ Foucault": 1,
+          "EXPERIENCIA, ETICA Y SUJETO EN EL ¿ULTIMO¿ FOUCAULT": 1
+        }
+      }
+    ],
+    "top": [
+      {
+        "key": "investigacion cientifica hacia la generacion de informacion y conocimiento de las zonas marinas y costeras de interes de la nacion",
+        "count": 35,
+        "example_cod_rh": "0000176206",
+        "example": "Investigación científica hacia la generación de información y conocimiento de las zonas marinas y costeras de interés de la nación"
+      },
+      {
+        "key": "analisis critico de las reformas al estatuto tributario",
+        "count": 28,
+        "example_cod_rh": "0001004794",
+        "example": "Análisis Crítico de las Reformas al Estatuto Tributario"
+      },
+      {
+        "key": "democratizacion de la informacion y el conocimiento como principio de la apropiacion social y el dia",
+        "count": 24,
+        "example_cod_rh": "0001585883",
+        "example": "Democratización de la información y el conocimiento como principio de la apropiación social y el diá"
+      },
+      {
+        "key": "observatorio de jurisprudencia y doctrina fiscal y tributaria",
+        "count": 23,
+        "example_cod_rh": "0001004794",
+        "example": "Observatorio de jurisprudencia y doctrina fiscal y tributaria"
+      },
+      {
+        "key": "investigacion creacion cimcam taller creativo",
+        "count": 20,
+        "example_cod_rh": "0001081055",
+        "example": "Investigación-Creación cimcam taller creativo"
+      },
+      {
+        "key": "carrera academica y formacion docente en el departamento de derecho fiscal",
+        "count": 18,
+        "example_cod_rh": "0001004794",
+        "example": "Carrera académica y formación docente en el Departamento de Derecho Fiscal."
+      },
+      {
+        "key": "procesos de investigacion direccion de tesis e investigacion en el area juridica fiscal",
+        "count": 17,
+        "example_cod_rh": "0001419151",
+        "example": "Procesos de investigación, dirección de tesis e investigación en el área jurídica fiscal."
+      },
+      {
+        "key": "dogmatica en el derecho tributario colombiano",
+        "count": 16,
+        "example_cod_rh": "0001004794",
+        "example": "Dogmática en el Derecho Tributario Colombiano"
+      },
+      {
+        "key": "investigacion en derecho tributario y fiscal",
+        "count": 15,
+        "example_cod_rh": "0001004794",
+        "example": "Investigación en derecho tributario y fiscal"
+      },
+      {
+        "key": "proyecto sombrilla para resultados relacionados con apropiacion social del conocimiento y divulgacio",
+        "count": 14,
+        "example_cod_rh": "0000003611",
+        "example": "Proyecto sombrilla para resultados relacionados con Apropiación social del conocimiento y divulgació"
+      },
+      {
+        "key": "investigacion basica y aplicada de los recursos naturales renovables y del medio ambiente en los litorales y ecosistemas marinos y oceanicos de interes nacional",
+        "count": 14,
+        "example_cod_rh": "0001132199",
+        "example": "Investigación básica y aplicada de los recursos naturales renovables y del medio ambiente en los litorales y ecosistemas marinos y oceánicos de interés nacional"
+      },
+      {
+        "key": "conservacion y aprovechamiento sostenible de la diversidad biologica socioeconomica y cultural de la amazonia colombiana",
+        "count": 13,
+        "example_cod_rh": "0000245720",
+        "example": "Conservación y aprovechamiento sostenible de la diversidad biológica, socioeconómica y cultural de la Amazonia colombiana"
+      },
+      {
+        "key": "seminario abel cruz santos 2013 2016",
+        "count": 13,
+        "example_cod_rh": "0001004794",
+        "example": "Seminario Abel Cruz Santos 2013 - 2016"
+      },
+      {
+        "key": "practicas y recursos educativos en perspectiva de filosofia e infancia",
+        "count": 13,
+        "example_cod_rh": "0001402200",
+        "example": "Prácticas y recursos educativos en perspectiva de filosofía e infancia"
+      },
+      {
+        "key": "redes troficas marinas del caribe colombiano en la era del plastico y los contaminantes toxicos",
+        "count": 13,
+        "example_cod_rh": "0000209872",
+        "example": "Redes tróficas marinas del Caribe colombiano en la era del plástico y los contaminantes tóxicos"
+      },
+      {
+        "key": "fortalecimiento de los semilleros como estrategia pedagogica de investigacion formativa",
+        "count": 13,
+        "example_cod_rh": "0001505247",
+        "example": "Fortalecimiento de los Semilleros como estrategia pedagógica de investigación formativa"
+      },
+      {
+        "key": "estudio de las transformaciones de las concepciones de naturaleza de ciencia ndc de profesores en formacion inicial a partir de un proceso de formacion que tiene como proposito la evolucion del conocimiento didactico de modelo mc y modelizacion cient",
+        "count": 13,
+        "example_cod_rh": "0001154958",
+        "example": "Estudio de las transformaciones de las Concepciones de Naturaleza de Ciencia (NdC) de profesores en formación inicial, a partir de un proceso de formación que tiene como propósito "
+      },
+      {
+        "key": "apoyo para el fortalecimiento de la capacidad de investigacion del instituto amazonico de investigaciones cientifica sinchi",
+        "count": 12,
+        "example_cod_rh": "0000248231",
+        "example": "Apoyo para el Fortalecimiento de la Capacidad de Investigación del Instituto Amazónico de Investigaciones Científica Sinchi"
+      },
+      {
+        "key": "revista derecho fiscal 2012 2015",
+        "count": 12,
+        "example_cod_rh": "0001004794",
+        "example": "Revista Derecho Fiscal 2012- 2015"
+      },
+      {
+        "key": "implementacion de un bosque comestible como alternativa de manejo ambiental sustentable en la produccion de especies nativas en el sena casanare",
+        "count": 12,
+        "example_cod_rh": "0000041724",
+        "example": "Implementación de un bosque comestible como alternativa de manejo ambiental sustentable en la producción de especies nativas en el SENA Casanare."
+      },
+      {
+        "key": "revista derecho fiscal 2016 2021",
+        "count": 11,
+        "example_cod_rh": "0001419151",
+        "example": "Revista Derecho Fiscal 2016- 2021."
+      },
+      {
+        "key": "antropotecnica y ejercicio en la obra de peter sloterdijk implicaciones para la filosofia de la educacion y las practicas educativas contemporaneas",
+        "count": 11,
+        "example_cod_rh": "0001402200",
+        "example": "Antropotécnica y ejercicio en la obra de Peter Sloterdijk: implicaciones para la filosofía de la educación y las prácticas educativas contemporáneas"
+      },
+      {
+        "key": "filosofia para con ninos como innovacion educativa en el desarrollo del pensamiento cientifico en instituciones educativas rurales del departamento de boyaca",
+        "count": 11,
+        "example_cod_rh": "0000307874",
+        "example": "Filosofía para/con niños como innovación educativa en el desarrollo del pensamiento científico en Instituciones educativas rurales del departamento de Boyacá"
+      },
+      {
+        "key": "pensamiento cientifico en la experiencia pedagogica filosofia e infancia programas aplicaciones y perspectivas teoricos metodologicas",
+        "count": 11,
+        "example_cod_rh": "0000307874",
+        "example": "Pensamiento científico en la experiencia pedagógica filosofía e infancia: programas, aplicaciones y perspectivas teóricos-metodológicas"
+      },
+      {
+        "key": "lectura y escritura en perspectiva filosofia e infancia",
+        "count": 11,
+        "example_cod_rh": "0000307874",
+        "example": "Lectura y escritura en perspectiva filosofía e infancia"
+      },
+      {
+        "key": "soporte al cuidado y al cuidador",
+        "count": 11,
+        "example_cod_rh": "0001048872",
+        "example": "SOPORTE AL CUIDADO Y AL CUIDADOR"
+      },
+      {
+        "key": "vision social de la paz apuesta por el desarrollo e inclusion productiva",
+        "count": 11,
+        "example_cod_rh": "0000300934",
+        "example": "Visión social de la paz: apuesta por el desarrollo e inclusión productiva."
+      },
+      {
+        "key": "actividades de ensenanza cientifica en el area de ciencias naturales y educacion ambiental y su incidencia en las pruebas saber 11 un estudio correlacional",
+        "count": 11,
+        "example_cod_rh": "0001154958",
+        "example": "Actividades De Enseñanza Científica En El Área De ¿Ciencias Naturales Y Educación Ambiental¿ Y Su Incidencia En Las Pruebas Saber 11. Un Estudio Correlacional"
+      },
+      {
+        "key": "fundamentos constitucionales de la tributacion",
+        "count": 10,
+        "example_cod_rh": "0001004794",
+        "example": "Fundamentos constitucionales de la tributación."
+      },
+      {
+        "key": "formas y expresiones metodologicas en el ultimo foucault perspectivas para la investigacion en educacion y pedagogia",
+        "count": 10,
+        "example_cod_rh": "0001402200",
+        "example": "Formas y expresiones metodológicas en el último Foucault: perspectivas para la investigación en educación y pedagogía"
+      }
+    ]
+  },
+  "acronyms": {
+    "candidates": 34801,
+    "parenthetical": 34800,
+    "prefix": 1,
+    "uppercase_token_mentions": 6374229,
+    "ambiguous_candidates": 3738,
+    "top": [
+      {
+        "key": "TIC",
+        "count": 238,
+        "example_cod_rh": "0001337371",
+        "example": "LBERTO ANGEL MACIAS, Tendencias Metodológicas actuales de Educación Médica relacionadas con simulación y uso de tecnologías de la Información y la comunicación"
+      },
+      {
+        "key": "OCYT",
+        "count": 234,
+        "example_cod_rh": "0000299359",
+        "example": "a -- Pesca, Fin libros Inicio capitulos libro Ámbito: Nacional Par evaluador de: Proyecto Institución: OBSERVATORIO COLOMBIANO DE CIENCIA Y TECNOLOGIA"
+      },
+      {
+        "key": "CENICAFÉ",
+        "count": 133,
+        "example_cod_rh": "0000248231",
+        "example": "r Interno Noviembrede2018 - Noviembrede 2018 Cursos de corta duración FEDERACIÓN NACIONAL DE CAFETEROS DE COLOMBIA - CENTRO NACIONAL DE INVESTIGACIONES DE CAFÉ"
+      },
+      {
+        "key": "OMS",
+        "count": 128,
+        "example_cod_rh": "0001337371",
+        "example": "rios Inicio: Enero 2016 Duración Resumen La mala calidad del aire es un problema mayor para la salud pública contemporánea. La Organización Mundial de la Salud"
+      },
+      {
+        "key": "ODS",
+        "count": 124,
+        "example_cod_rh": "0000945536",
+        "example": "uerdos de Paz, especialmente en el punto 1 de la agenda: Desarrollo Agrario Integral , articulado con el cumplimiento de los Objetivos de Desarrollo Sostenible"
+      },
+      {
+        "key": "SIG",
+        "count": 116,
+        "example_cod_rh": "0001527938",
+        "example": "o a la pesca, la biodiversidad y el uso del territorio. Se implementaron metodologías participativas, monitoreo biocultural y herramientas de análisis espacial"
+      },
+      {
+        "key": "IIAP",
+        "count": 110,
+        "example_cod_rh": "0000071528",
+        "example": "tural de las poblaciones de la cuenca del Putumayo Colpa amazónica, Putumayo, Loreto. Enero 2015 Marzo 2015 Instituto de Investigaciones de la Amazonía Peruana"
+      },
+      {
+        "key": "ITESM",
+        "count": 108,
+        "example_cod_rh": "0000856037",
+        "example": "PERA QUINTERO, EDISON ORLANDO Nacionalidad Colombiana Sexo Masculino INICIO REDES Maestría/Magister INSTITUTO TECNOLÓGICO Y DE ESTUDIOS SUPERIORES DE MONTERREY"
+      },
+      {
+        "key": "PCT",
+        "count": 99,
+        "example_cod_rh": "0001453589",
+        "example": "cerrado de perillas de estufas y cubiertas de estufas que lo comprenden, Institución: UNIVERSIDAD DE MEDELLIN, Vía de solicitud: Via Patent Cooperation Treaty"
+      },
+      {
+        "key": "RSE",
+        "count": 98,
+        "example_cod_rh": "0000783285",
+        "example": "014-08-28 00:00:00.0, 2014-10-29 00:00:00.0 en Aix-en-Provence - Aix-en-Provence Productos asociados Nombre del producto: Responsabilité social des entreprises"
+      },
+      {
+        "key": "UFRJ",
+        "count": 92,
+        "example_cod_rh": "0001306880",
+        "example": "Masculino INICIO REDES Pregrado/Universitario UNIVERSIDAD NACIONAL DE COLOMBIA SEDE BOGOTA ANTROPOLOGIA Enerode2004 - de UNIVERSIDAD FEDERAL DE RIO DE JANEIRO"
+      },
+      {
+        "key": "IA",
+        "count": 84,
+        "example_cod_rh": "0001372735",
+        "example": "s en Colombia. En conjunto con los estudios clínicos, se propone el desarrollo de un programa de manejo integral de pacientes basado en inteligencia artificial"
+      },
+      {
+        "key": "INICC",
+        "count": 80,
+        "example_cod_rh": "0000170763",
+        "example": "LLAH, GUILLERMO SARMIENTO VILLA, ALFREDO LAGARES GUZMAN, NICOLE SAMUEL PEREIRA SANANDRES, Findings of the International Nosocomial Infection Control Consortium"
+      },
+      {
+        "key": "SSRN",
+        "count": 79,
+        "example_cod_rh": "0000945536",
+        "example": "Scholar: https://scholar.google.com/citations?user=PNGOX6cAAAAJ&hl=en | ResearchGate: https://www.researchgate.net/profile/Alejandro-Echeverri-Rubio | Network"
+      },
+      {
+        "key": "IES",
+        "count": 77,
+        "example_cod_rh": "0001091948",
+        "example": "han reconocido la autonomía constitucional de la universidad para la implementación de la cátedra de paz. De este modo, cada Institución de Educación Superior"
+      },
+      {
+        "key": "DMO",
+        "count": 75,
+        "example_cod_rh": "0000719749",
+        "example": "de interés del presente proyecto es determinar el efecto del entrenamiento pliométrico en agua y en tierra, sobre la fuerza muscular y la densidad mineral ósea"
+      },
+      {
+        "key": "IE",
+        "count": 74,
+        "example_cod_rh": "0000239062",
+        "example": "de estos saberes en torno al manejo del recurso pesquero les ha permitido a estas poblaciones sostener su soberanía alimentaria (SA) y los ingresos económicos"
+      },
+      {
+        "key": "IoT",
+        "count": 71,
+        "example_cod_rh": "0001466127",
+        "example": "del espectro radioeléctrico en dispositivos de internet de las cosas Inicio: Julio 2019 Fin: Julio 2022 Duración Resumen El paradigma del Internet de las Cosas"
+      },
+      {
+        "key": "ACV",
+        "count": 67,
+        "example_cod_rh": "0001336809",
+        "example": "mortalidad y desenlace neurológico, así como las limitaciones de la CD en distintos escenarios como el trauma craneoencefálico (TEC), el ataque cerebrovascular"
+      },
+      {
+        "key": "TJPRC",
+        "count": 65,
+        "example_cod_rh": "0000218405",
+        "example": "F MECHANICAL AND PRODUCTION ENGINEERING RESEARCH AND DEVELOPMENT ISSN: 2249-6890 ed: Transstellar Journal Publications and Research Consultancy Private Limited"
+      },
+      {
+        "key": "UNAD",
+        "count": 64,
+        "example_cod_rh": "0000557072",
+        "example": "ión técnica internacional Tipo de evento: Congreso Ámbito: Nacional Realizado el:1998-01-01 00:00:00.0, en LETICIA - Universidad Nacional Abierta y a Distancia"
+      },
+      {
+        "key": "VPH",
+        "count": 64,
+        "example_cod_rh": "0000160113",
+        "example": "Publicado en revista especializada GLORIA SANCLEMENTE MESA, Aspectos moleculares, inmunologicos y patogenicos de la infeccion por el virus del papiloma humano"
+      },
+      {
+        "key": "SENA",
+        "count": 63,
+        "example_cod_rh": "0001333576",
+        "example": "OYECTOS INNOVADORES Tipo de evento: Taller Ámbito: Nacional Realizado el:2016-08-31 00:00:00.0, 2016-08-31 00:00:00.0 en MEDELLÍN - Tecnoparque - Nodo Medellín"
+      },
+      {
+        "key": "ICA",
+        "count": 62,
+        "example_cod_rh": "0000077046",
+        "example": "Artículo - Publicado en revista especializada MARIA DEL CARMEN ZUNIGA DE CARDOSO, GR BEHAR, O ROJAS CHACON, Análisis y valoración del Indice de calidad de agua"
+      },
+      {
+        "key": "PCR",
+        "count": 61,
+        "example_cod_rh": "0001493468",
+        "example": "ducción bibliográfica - Artículo - Publicado en revista especializada OSWALDO OBREGON, Y RANGEL, MARY DEL CARMEN LARES AMAIZ, JORGE CASTRO, Proteína C reactiva"
+      },
+      {
+        "key": "CCAC",
+        "count": 60,
+        "example_cod_rh": "0000244414",
+        "example": "MONICA AYDE VALLEJO VELASQUEZ, Fusarium species identification by means of digital signal processing, 2019. IEEE 4th Colombian Conference on Automatic Control"
+      },
+      {
+        "key": "UCI",
+        "count": 59,
+        "example_cod_rh": "0001336809",
+        "example": ": Julio 2014 Duración 72 Resumen El Estado Epiléptico (EE) es una emergencia médica y se asocia a una alta morbimortalidad. En la unidad de cuidados intensivos"
+      },
+      {
+        "key": "PLA",
+        "count": 57,
+        "example_cod_rh": "0000793426",
+        "example": "e fibras de pseudo tallo de plátano, mesocarpio de coco, tallos de maíz, bagazo de caña de azúcar y fique, entrecruzadas con los biopolímeros ácido poliláctico"
+      },
+      {
+        "key": "OVA",
+        "count": 56,
+        "example_cod_rh": "0000245887",
+        "example": "utorías - Trabajo de grado de maestría o especialidad clínica JHON CHARLES DONATO RONDON, PROPUESTA DE UNA ESTRATEGIA PEDAGÓGICA, OBJETO VIRTUAL DE APRENDIZAJE"
+      },
+      {
+        "key": "UPTC",
+        "count": 56,
+        "example_cod_rh": "0001172514",
+        "example": "en etnoeducación que contempla la legislación colombiana, todo esto en concordancia con el fin misional de la Universidad Pedagógica y Tecnológica de Colombia"
+      }
+    ],
+    "ambiguous_examples": [
+      {
+        "acronym": "HPLC",
+        "contexts": [
+          "and in grapes by high performance liquid chromatography",
+          "de entrenamiento en cromatografia liquida de alta resolucion",
+          "de plaguicidas por cromatografia liquida de alta eficiencia",
+          "duracion tecnoquimicas s a metodo avanzado de analisis"
+        ]
+      },
+      {
+        "acronym": "UNESP",
+        "contexts": [
+          "00 0 en presidente prudente universidad estadual paulista",
+          "00 00 0 en jaboticabal universidade estadual paulista",
+          "aspas issn 2358 4238 ed universidade estadual paulista",
+          "educacao issn 1980 850x ed universidade estadual paulista"
+        ]
+      },
+      {
+        "acronym": "PNMB",
+        "contexts": [
+          "campo de los productos no maderables del bosque",
+          "publicado jaime diaz productos no maderables del bosque"
+        ]
+      },
+      {
+        "acronym": "SIMABID",
+        "contexts": [
+          "seminario internacional en medio ambiente biodiversidad y desarrollo",
+          "v seminario internacional en ambiente biodiversidad y desarrollo"
+        ]
+      },
+      {
+        "acronym": "SSRs",
+        "contexts": [
+          "aplicando los datos de loci de alto polimorfismo",
+          "uso de descriptores morfologicos y marcadores moleculares microsatelites"
+        ]
+      },
+      {
+        "acronym": "CCPE",
+        "contexts": [
+          "el establecimiento de campos clonales a pequena escala",
+          "el montaje del campo clonal a pequena escala",
+          "para el establecimiento de campos clonales a pequena"
+        ]
+      },
+      {
+        "acronym": "CCGE",
+        "contexts": [
+          "campos clonales a pequena ccpe y gran escala",
+          "clonales a pequena escala ccpe y gran escala",
+          "de sangria en campos clonales a gran escala",
+          "hevea brasiliensis en campo clonal a gran escala"
+        ]
+      },
+      {
+        "acronym": "IVIC",
+        "contexts": [
+          "2006 septiembre 2006 instituto venezolano de investigaciones cientificas",
+          "2011 octubre 2011 instituto venezolano de investigaciones cientificas",
+          "8 maestria magister instituto venezolano de investigaciones cientificas",
+          "colombiana septiembre 1995 instituto venezolano de investigaciones cientificas"
+        ]
+      },
+      {
+        "acronym": "ZEF",
+        "contexts": [
+          "por el centro de estudios para el desarrollo",
+          "y el centro de investigaciones para el desarrollo"
+        ]
+      },
+      {
+        "acronym": "AEC",
+        "contexts": [
+          "andi gran tierra energy gte amerisur exploracion colombia",
+          "congreso internacional de la asociacion espanola de climatologia",
+          "extractos a evaluar correspondientes al aceite esencial crudo",
+          "issn 2180 1606 ed the automotive engineering centre"
+        ]
+      },
+      {
+        "acronym": "HFMA",
+        "contexts": [
+          "con inoculacion de hongos formadores de micorrizas arbusculares",
+          "microorganismos beneficos tipo hongos formadores de micorrizas arbusculares",
+          "patricia pena venegas hongos formadores de micorrizas arbusculares"
+        ]
+      },
+      {
+        "acronym": "SEQUIAMAZ",
+        "contexts": [
+          "seminario internacional de quimica aplicada en la amazonia",
+          "seminario internacional de quimica aplicada para la amazonia",
+          "v seminario de quimica aplicada para la amazonia"
+        ]
+      },
+      {
+        "acronym": "GWAS",
+        "contexts": [
+          "escogido fue un estudio amplio de genoma completo",
+          "gallego rodrigo efren vasquez estudios de asociacion genomica",
+          "jaime andres osorio guarin genome wide association study",
+          "realizara un estudio de asociacion de genoma completo"
+        ]
+      },
+      {
+        "acronym": "BGV",
+        "contexts": [
+          "2020 duracion resumen el banco de germoplasma vegetal",
+          "banco de germoplasma vegetal de la nacion colombiana",
+          "conservados en el banco de germoplasma de vegetal",
+          "de las accesiones del banco de germoplasma vegetal"
+        ]
+      },
+      {
+        "acronym": "GBS",
+        "contexts": [
+          "del producto optimizacion de la genotipificacion por secuenciacion",
+          "se utilizara la tecnica de genotipado por secuenciacion"
+        ]
+      },
+      {
+        "acronym": "CCDM",
+        "contexts": [
+          "evento the centre for crop and disease management",
+          "perth the centre for crop and disease management"
+        ]
+      },
+      {
+        "acronym": "DAM",
+        "contexts": [
+          "de los drenajes acidos de mineria de carbon",
+          "durante la remediacion de drenajes acidos de mina",
+          "durante la remediacion de drenajes acidos de minas"
+        ]
+      },
+      {
+        "acronym": "IFN",
+        "contexts": [
+          "campo las actividades correspondientes al inventario forestal nacional",
+          "de entrenamiento sobre inventario forestal nacional de colombia",
+          "de las actividades correspondientes al inventario forestal nacional",
+          "de proyecto investigacion y desarrollo inventario forestal nacional"
+        ]
+      },
+      {
+        "acronym": "REM",
+        "contexts": [
+          "actividades contempladas dentro del programa redd early movers",
+          "duracion resumen restauracion ecologica de ecosistemas de manglar"
+        ]
+      },
+      {
+        "acronym": "CASA",
+        "contexts": [
+          "de animales y ambientes silvestres de la amazonia",
+          "un sistema de analisis espermatico asistido por computador"
+        ]
+      },
+      {
+        "acronym": "AM",
+        "contexts": [
+          "el proceso de degradacion del azul de metileno",
+          "especies nativas amazonicas villa de balbina presidente figuereido",
+          "ideas medicas avanzadas en salud administracion de medicamentos",
+          "las imagenes para estimar el tamano del cristal"
+        ]
+      },
+      {
+        "acronym": "MOP",
+        "contexts": [
+          "en su contenido de nutrientes materia organica particulada",
+          "guillermo rueda deriva de la materia organica particulada"
+        ]
+      },
+      {
+        "acronym": "CTEI",
+        "contexts": [
+          "de las capacidades de ciencia tecnologia e innovacion",
+          "ejecucion de proyectos de ciencia tecnologia e innovacion",
+          "resignificacion y revitalizacion del conocimiento tradicional ecologico indigena",
+          "traves de actividades de ciencia tecnologia e investigacion"
+        ]
+      },
+      {
+        "acronym": "CC",
+        "contexts": [
+          "capacitacion en sistemas silvopastoriles ssp y cambio climatico",
+          "caqueta variedades de cana de azucar cenicana colombia",
+          "ctei y su complementacion con el conocimiento cientifico",
+          "departamento sufren diariamente los efectos del cambio climatico"
+        ]
+      },
+      {
+        "acronym": "ETVs",
+        "contexts": [
+          "2016 duracion resumen las enfermedades transmitidas por vectores",
+          "control biologico de las enfermedades transmitidas por vectores",
+          "de este grupo las enfermedades transmitidas por vectores",
+          "infecciosas especialmente zoonosis y enfermedades transmitidas por vectores"
+        ]
+      },
+      {
+        "acronym": "CAPs",
+        "contexts": [
+          "cualitativo pretende describir los conocimientos actitudes y practicas",
+          "el levantamiento base de conocimientos actitudes y practicas",
+          "titulo influencia de los conocimientos actitudes y practicas"
+        ]
+      },
+      {
+        "acronym": "Leticia-Amazonas",
+        "contexts": [
+          "asentamientos de kaziya na ra y multietnico tacana",
+          "de la vida entre el pueblo feenem naa",
+          "del fitoplancton en el sistema de lagos yahuarcaca"
+        ]
+      },
+      {
+        "acronym": "SETAC",
+        "contexts": [
+          "de la sociedad de toxicologia ambiental y quimica",
+          "de la sociedad de toxicologia y quimica ambiental",
+          "del evento society of environmental toxicology and chemistry"
+        ]
+      },
+      {
+        "acronym": "USFQ",
+        "contexts": [
+          "0 en quito universidad san francisco de quito",
+          "en quito ecuador universidad san francisco de quito",
+          "en quito la universidad san francisco de quito"
+        ]
+      },
+      {
+        "acronym": "UDLA",
+        "contexts": [
+          "00 0 en puebla universidad de las americas",
+          "de quito usfq y universidad de las americas",
+          "salud y ciencias sociales universidad de las americas",
+          "usfq y de la universidad de las americas"
+        ]
+      }
+    ],
+    "top_uppercase_tokens": [
+      {
+        "key": "UNIVERSIDAD",
+        "count": 260966
+      },
+      {
+        "key": "NACIONAL",
+        "count": 45966
+      },
+      {
+        "key": "MARIA",
+        "count": 40983
+      },
+      {
+        "key": "CARLOS",
+        "count": 38666
+      },
+      {
+        "key": "JOSE",
+        "count": 35739
+      },
+      {
+        "key": "LUIS",
+        "count": 35415
+      },
+      {
+        "key": "JUAN",
+        "count": 30462
+      },
+      {
+        "key": "ANDRES",
+        "count": 29550
+      },
+      {
+        "key": "RODRIGUEZ",
+        "count": 27908
+      },
+      {
+        "key": "BOGOTÁ",
+        "count": 27333
+      },
+      {
+        "key": "GARCIA",
+        "count": 27327
+      },
+      {
+        "key": "GOMEZ",
+        "count": 27318
+      },
+      {
+        "key": "MARTINEZ",
+        "count": 26175
+      },
+      {
+        "key": "INGENIERIA",
+        "count": 25770
+      },
+      {
+        "key": "GONZALEZ",
+        "count": 23814
+      },
+      {
+        "key": "ALBERTO",
+        "count": 22400
+      },
+      {
+        "key": "SANTANDER",
+        "count": 20994
+      },
+      {
+        "key": "LOPEZ",
+        "count": 20577
+      },
+      {
+        "key": "OF",
+        "count": 20471
+      },
+      {
+        "key": "FERNANDO",
+        "count": 19611
+      },
+      {
+        "key": "SANCHEZ",
+        "count": 19196
+      },
+      {
+        "key": "CORDOBA",
+        "count": 18181
+      },
+      {
+        "key": "REDES",
+        "count": 17528
+      },
+      {
+        "key": "DIAZ",
+        "count": 17515
+      },
+      {
+        "key": "JORGE",
+        "count": 17390
+      },
+      {
+        "key": "SENA",
+        "count": 17357
+      },
+      {
+        "key": "CESAR",
+        "count": 17060
+      },
+      {
+        "key": "FRANCISCO",
+        "count": 17044
+      },
+      {
+        "key": "HERNANDEZ",
+        "count": 17025
+      },
+      {
+        "key": "MEDELLÍN",
+        "count": 16958
+      }
+    ]
+  },
+  "taxa": {
+    "mentions": 331,
+    "top": [
+      {
+        "key": "ANNONACEAE",
+        "count": 40
+      },
+      {
+        "key": "ORCHIDACEAE",
+        "count": 31
+      },
+      {
+        "key": "RUTACEAE",
+        "count": 14
+      },
+      {
+        "key": "EUPHORBIACEAE",
+        "count": 12
+      },
+      {
+        "key": "ARACEAE",
+        "count": 9
+      },
+      {
+        "key": "ALSTROEMERIACEAE",
+        "count": 7
+      },
+      {
+        "key": "SOLANACEAE",
+        "count": 7
+      },
+      {
+        "key": "ARECACEAE",
+        "count": 7
+      },
+      {
+        "key": "BROMELIACEAE",
+        "count": 7
+      },
+      {
+        "key": "APOCYNACEAE",
+        "count": 6
+      },
+      {
+        "key": "BUTHIDAE",
+        "count": 6
+      },
+      {
+        "key": "CACTACEAE",
+        "count": 6
+      },
+      {
+        "key": "ASTERACEAE",
+        "count": 6
+      },
+      {
+        "key": "LAMIACEAE",
+        "count": 6
+      },
+      {
+        "key": "MYRTACEAE",
+        "count": 5
+      },
+      {
+        "key": "PIPERACEAE",
+        "count": 5
+      },
+      {
+        "key": "LORANTHACEAE",
+        "count": 5
+      },
+      {
+        "key": "FABACEAE",
+        "count": 5
+      },
+      {
+        "key": "BOMBACACEAE",
+        "count": 5
+      },
+      {
+        "key": "CAESALPINIACEAE",
+        "count": 5
+      },
+      {
+        "key": "LAURACEAE",
+        "count": 4
+      },
+      {
+        "key": "MELASTOMATACEAE",
+        "count": 4
+      },
+      {
+        "key": "LYCOPODIACEAE",
+        "count": 4
+      },
+      {
+        "key": "VERBENACEAE",
+        "count": 3
+      },
+      {
+        "key": "RHIZOPHORACEAE",
+        "count": 3
+      },
+      {
+        "key": "MANIZALES",
+        "count": 3
+      },
+      {
+        "key": "POACEAE",
+        "count": 3
+      },
+      {
+        "key": "RUBIACEAE",
+        "count": 3
+      },
+      {
+        "key": "ASPARAGACEAE",
+        "count": 3
+      },
+      {
+        "key": "GESNERIACEAE",
+        "count": 3
+      }
+    ]
+  },
+  "abbreviations": {
+    "mentions": 587594,
+    "top": [
+      {
+        "key": "v.",
+        "count": 137675
+      },
+      {
+        "key": "p.",
+        "count": 134612
+      },
+      {
+        "key": "fasc.",
+        "count": 99932
+      },
+      {
+        "key": "D.C.",
+        "count": 26932
+      },
+      {
+        "key": "pags.",
+        "count": 12414
+      },
+      {
+        "key": "S.A.",
+        "count": 6112
+      },
+      {
+        "key": "L.",
+        "count": 5370
+      },
+      {
+        "key": "www.",
+        "count": 5299
+      },
+      {
+        "key": "S.",
+        "count": 3291
+      },
+      {
+        "key": "google.",
+        "count": 2960
+      },
+      {
+        "key": "dx.doi.",
+        "count": 2374
+      },
+      {
+        "key": "j.",
+        "count": 2334
+      },
+      {
+        "key": "A.",
+        "count": 2147
+      },
+      {
+        "key": "sp.",
+        "count": 2101
+      },
+      {
+        "key": "No.",
+        "count": 1894
+      },
+      {
+        "key": "S.A.S.",
+        "count": 1691
+      },
+      {
+        "key": "spp.",
+        "count": 1594
+      },
+      {
+        "key": "C.",
+        "count": 1584
+      },
+      {
+        "key": "al.",
+        "count": 1528
+      },
+      {
+        "key": "doi.",
+        "count": 1503
+      },
+      {
+        "key": "Inc.",
+        "count": 1325
+      },
+      {
+        "key": "E.",
+        "count": 1239
+      },
+      {
+        "key": "I.",
+        "count": 1205
+      },
+      {
+        "key": "Ltda.",
+        "count": 1196
+      },
+      {
+        "key": "B.",
+        "count": 1196
+      },
+      {
+        "key": "Marta.",
+        "count": 1120
+      },
+      {
+        "key": "D.",
+        "count": 1075
+      },
+      {
+        "key": "P.",
+        "count": 1040
+      },
+      {
+        "key": "M.",
+        "count": 1017
+      },
+      {
+        "key": "social.",
+        "count": 1016
+      }
+    ]
+  }
+}
