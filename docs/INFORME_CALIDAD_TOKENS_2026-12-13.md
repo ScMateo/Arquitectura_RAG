@@ -19,8 +19,10 @@
 | Tokens muestra original | 28.768 (media 3.596) |
 | Tokens muestra compacta | 23.387 (media 2.923; −18,7 %) |
 | Reducción final en 3 casos comparables | **23–31 %** |
-| Pruebas | 288 pasan, 5 omitidas |
+| Pruebas | 289 pasan, 5 omitidas |
 | `ruff` / `mypy` | Sin errores |
+| Docker (UTF-8): conteo / enlace | 11 libros con **0 tokens** / enlace con **0 tokens** |
+| Docker: configuración | contexto 3000, salida 1500, 9 alias cargados |
 
 La auditoría detectó dos discrepancias reales en las afiliaciones B-A03 y B-A04:
 se habían construido sobre las 200 hojas base, mientras la colección indexada
