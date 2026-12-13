@@ -1,0 +1,22 @@
+{
+  "base_size": 200,
+  "departments_full": 26,
+  "departments_base": 26,
+  "tvd_department": 0.043,
+  "tvd_productivity_terciles": 0.0468,
+  "median_group_size_full": 34,
+  "median_group_size_base": 34,
+  "median_group_size_difference": 0,
+  "poor_profiles": 70,
+  "poor_ratio": 0.35,
+  "multi_affiliation": 11,
+  "ambiguous_partial_names": 88,
+  "checks": {
+    "tvd_department_le_0_10": true,
+    "tvd_productivity_le_0_10": true,
+    "group_median_le_1": true,
+    "poor_ratio_ge_0_20": true,
+    "multi_affiliation_ge_5": true,
+    "ambiguous_names_ge_10": true
+  }
+}

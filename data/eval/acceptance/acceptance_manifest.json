@@ -1,0 +1,3664 @@
+{
+  "version": "acceptance_b_v1",
+  "created_at": "2026-12-13T13:56:05",
+  "source": {
+    "lote": "Nueva informacion\\database\\investigadores_lote.csv",
+    "lote_sha256": "b41b3b41ab176b14cca8e214fdd9ef9211eda220e94e0d8bfe90865837bb47b8",
+    "lote_rows": 17029,
+    "metadata": "Nueva informacion\\database\\investigadores.csv",
+    "metadata_sha256": "1756707f0c3629a1c6c95e11e32fd9300b944b6615676435d42a3ce9bc8baa35",
+    "dev": "data\\processed\\real_sample_1000.csv",
+    "dev_sha256": "1016216c281f43563a3d8a9b2b8444fd9c45c3f08d3434870b57025132ca73b4",
+    "dev_rows": 1000,
+    "candidates_after_exclusion": 16029
+  },
+  "selection": {
+    "strategy": "estratificada por departamento, productividad y casos borde",
+    "base_size": 200,
+    "supplement_size": 20,
+    "combined_size": 219,
+    "supplement_policy": "pares completos de homónimos exactos; los miembros de A se marcan como control y no se usan en métricas agregadas"
+  },
+  "outputs": {
+    "base": "data\\eval\\acceptance\\real_sample_acceptance_200.csv",
+    "base_sha256": "681383a85979ea5d7bbe242506712e3db66010f2f9496d84762ab7a8008d8a4a",
+    "base_metadata": "data\\eval\\acceptance\\real_sample_acceptance_200_metadata.csv",
+    "base_metadata_sha256": "3792d1e658a763825ad3659cce8b67ee8af531de35bb76245cc93f435f81eeb7",
+    "supplement": "data\\eval\\acceptance\\acceptance_supplement.csv",
+    "supplement_sha256": "f09addbed0232690dfd619dcbcb9a4921285fcbf548eb751b4675e79a0e09258",
+    "combined": "data\\eval\\acceptance\\acceptance_all.csv",
+    "combined_sha256": "592ab46af14043c96729dcf3db7a7622728d2e9250e7897b67cfd5dbbdfb8ae8",
+    "combined_metadata": "data\\eval\\acceptance\\acceptance_all_metadata.csv",
+    "combined_metadata_sha256": "a7971156c7fa824407b5483d3b5817cfad0300abd549653d5672e2b7c6712c6a"
+  },
+  "representativeness": {
+    "base_size": 200,
+    "departments_full": 26,
+    "departments_base": 26,
+    "tvd_department": 0.043,
+    "tvd_productivity_terciles": 0.0468,
+    "median_group_size_full": 34,
+    "median_group_size_base": 34,
+    "median_group_size_difference": 0,
+    "poor_profiles": 70,
+    "poor_ratio": 0.35,
+    "multi_affiliation": 11,
+    "ambiguous_partial_names": 88,
+    "checks": {
+      "tvd_department_le_0_10": true,
+      "tvd_productivity_le_0_10": true,
+      "group_median_le_1": true,
+      "poor_ratio_ge_0_20": true,
+      "multi_affiliation_ge_5": true,
+      "ambiguous_names_ge_10": true
+    }
+  },
+  "base": [
+    {
+      "cod_rh": "0000002750",
+      "nombre": "GISSELLE BEATRIZ RIVERA CARDENAS",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "Grupo de Investigaciones Biológicas de la Orinoquia - GINBIO"
+      ],
+      "chars": 958,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000005546",
+      "nombre": "Miguel Angel Garcés Villamil",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo interfacultades Territorio, Medio Ambiente y Desarrollo"
+      ],
+      "chars": 13185,
+      "filled_sections": 9,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000010718",
+      "nombre": "John Sebastián González Avendaño",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo Académico de Epidemiología Clínica"
+      ],
+      "chars": 18867,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000011610",
+      "nombre": "Denys Constanza Manjarres Barrios",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Desarrollo Regional MD"
+      ],
+      "chars": 2200,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000014466",
+      "nombre": "Daniel Fernando Molina  Campos",
+      "departamentos": [
+        "TOLIMA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en materiales porosos con aplicaciones ambientales y tecnológicas (GIMPOAT)"
+      ],
+      "chars": 13475,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000018138",
+      "nombre": "JHON FAIBER CERQUERA SANCHEZ",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "YAMBORÓ"
+      ],
+      "chars": 11004,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000032723",
+      "nombre": "Keren María Arango Montoya",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "Grupo de Estudio del Recurso Hídrico"
+      ],
+      "chars": 2234,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000040206",
+      "nombre": "FRANCISCO JAVIER GARCIA GARCIA",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "VISIÓN DESARROLLO Y COMPETITIVIDAD"
+      ],
+      "chars": 17214,
+      "filled_sections": 9,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000048143",
+      "nombre": "Manuel Ignacio Balaguera Jiménez",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Centro de investigación en Ciencias Básicas"
+      ],
+      "chars": 47496,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000050552",
+      "nombre": "Andrea leytón Ramos",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "FIBIDE"
+      ],
+      "chars": 1594,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000075635",
+      "nombre": "WILMAR DURAN  DIAZ",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "GYO - Grupo de Investigación en Gestión y Organizaciones"
+      ],
+      "chars": 2149,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000080778",
+      "nombre": "Mario Andres Zapata Fraile",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "Investigaciones Territoriales para el Uso y Conservación de la Biodiversidad"
+      ],
+      "chars": 134,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000081157",
+      "nombre": "Maria Alejandra Ramírez Gaviria",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "ALSEC Alimentos Secos S.A.S BIC"
+      ],
+      "chars": 266,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000081272",
+      "nombre": "Consuelo De Vengoechea Rodriguez",
+      "departamentos": [
+        "AMAZONAS"
+      ],
+      "grupos": [
+        "Etnología y Lingüistica Amazónicas"
+      ],
+      "chars": 46951,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000084247",
+      "nombre": "Elisa Esther Brunal Tachack",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Producción Animal Tropical"
+      ],
+      "chars": 1731,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000090850",
+      "nombre": "Guillermo José Rodríguez Celin",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "GRUPO DE INVESTIGACIÓN EN INNOVACIÓN Y ESTRATEGIA  (FPI)"
+      ],
+      "chars": 3035,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000095379",
+      "nombre": "Michael Felipe Cifuentes Molano",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "Gestión de Sistemas Eléctricos, Electrónicos y Automáticos"
+      ],
+      "chars": 4621,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000097613",
+      "nombre": "BETTY LEONOR  PEREA LEMUS",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Grupo de Estudios Ambientales"
+      ],
+      "chars": 8495,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000113731",
+      "nombre": "ELIANA MARÍA REMOLINA TORRES",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "GRUPO DE ESTUDIOS AVANZADOS EN TECNOLOGÍAS DE INFORMACIÓN Y COMUNICACIONES DE UNISANGIL -HYDRA-"
+      ],
+      "chars": 8662,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000114468",
+      "nombre": "Y. Alexandra Díaz Gil",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "INVEMAR - Geociencias Marinas"
+      ],
+      "chars": 15060,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000120361",
+      "nombre": "victor fabian  parra montiel",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Grupo de investigacion ZooBios."
+      ],
+      "chars": 1180,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000124044",
+      "nombre": "Amparo Echeverry Gómez",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "Biología Descriptiva y Aplicada"
+      ],
+      "chars": 26998,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000125352",
+      "nombre": "Sandra Lucia Charry  Reyes",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "BIOINGENIERIA FCV"
+      ],
+      "chars": 209,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000135252",
+      "nombre": "Paola Alejandra Vasquez Cardona",
+      "departamentos": [
+        "SIN ASIGNAR"
+      ],
+      "grupos": [
+        "Grupo de Investigación AdBío"
+      ],
+      "chars": 23049,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000145063",
+      "nombre": "LUZ ROCIO BLANCO  PALOMA",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "CLINICA DEL BUENTRATO",
+        "MOLÚFODE"
+      ],
+      "chars": 6473,
+      "filled_sections": 5,
+      "flags": [
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000150620",
+      "nombre": "juliana castellanos gonzalez",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "EMPRENDEDORES"
+      ],
+      "chars": 2851,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000156345",
+      "nombre": "Alejandro Muñoz Alzate",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación Médica"
+      ],
+      "chars": 86,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000156935",
+      "nombre": "Angel Alberto Nava Chirinos",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "INVESTIGADORES DEL FUTURO",
+        "Innovemos, Gerencia & Tecnología"
+      ],
+      "chars": 276350,
+      "filled_sections": 13,
+      "flags": [
+        "identificacion_prefijada",
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000164667",
+      "nombre": "Juan Gabriel  Ocampo Palacio",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Individuo, Familia y Sociedad"
+      ],
+      "chars": 14459,
+      "filled_sections": 12,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000171212",
+      "nombre": "Carlos Alberto OROZCO HINCAPIE",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "Laboratorio de investigación en desarrollo eléctrico y electrónico - LIDER"
+      ],
+      "chars": 45420,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000174605",
+      "nombre": "Diego Mauricio  Holguín  Castellano",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación Estudios Ambientales en Agua y Suelo"
+      ],
+      "chars": 3693,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000223530",
+      "nombre": "Salomón Calvache López",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "ANANEKO",
+        "APRENDER INVESTIGANDO"
+      ],
+      "chars": 37200,
+      "filled_sections": 7,
+      "flags": [
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000239526",
+      "nombre": "Isaac De León Beltrán Pacheco",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Estado y economía"
+      ],
+      "chars": 26302,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000278190",
+      "nombre": "Ingrid Esther Alvear De la Cruz",
+      "departamentos": [
+        "CESAR"
+      ],
+      "grupos": [
+        "FISIOTERAPIA INTEGRAL"
+      ],
+      "chars": 15321,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000278238",
+      "nombre": "Ana Sofìa FIGUEROA INFANTE",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "CECATA"
+      ],
+      "chars": 95252,
+      "filled_sections": 16,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000293296",
+      "nombre": "Alejandro Román González",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Investigación clínica aplicada"
+      ],
+      "chars": 71845,
+      "filled_sections": 12,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000335991",
+      "nombre": "Aniceto saboya VARGAS",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "Grupo Investigación en Manejo de Información GIMI"
+      ],
+      "chars": 1860,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000383457",
+      "nombre": "Abel Antonio Santos Angarita",
+      "departamentos": [
+        "AMAZONAS"
+      ],
+      "grupos": [
+        "Etnología y Lingüistica Amazónicas",
+        "LIMNOLOGIA AMAZONICA"
+      ],
+      "chars": 7752,
+      "filled_sections": 8,
+      "flags": [
+        "identificacion_prefijada",
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000386030",
+      "nombre": "Jerson Ivan Reina Medrano",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Relatividad y Gravitación"
+      ],
+      "chars": 21183,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000391255",
+      "nombre": "Roberto Mejía Ruiz",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Gestión y Modelación Ambiental (GAIA)"
+      ],
+      "chars": 42666,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000407577",
+      "nombre": "Olga GONZALEZ SARMIENTO",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Dinámica y Manejo de Ecosistemas Marino-Costeros"
+      ],
+      "chars": 26200,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000449075",
+      "nombre": "Edwin Andres Monsalvo Mendoza",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo de Investigaciones Históricas en Educación e Identidad Nacional (GIHEIN)"
+      ],
+      "chars": 65061,
+      "filled_sections": 9,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000458511",
+      "nombre": "Jorge PACHÓN GARCIA",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Biorinoquia"
+      ],
+      "chars": 14624,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000475980",
+      "nombre": "Bismark CHAVERRA ROJAS",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Biodiversidad y Etnodesarrollo en el Pacífico Colombiano"
+      ],
+      "chars": 1433,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000478598",
+      "nombre": "Mastoby Miguel MARTINEZ MARTINEZ",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "MECIVET"
+      ],
+      "chars": 52956,
+      "filled_sections": 9,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000480061",
+      "nombre": "Anívar Néstor Chaves Torres",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "InNova"
+      ],
+      "chars": 45330,
+      "filled_sections": 12,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000530123",
+      "nombre": "Rodrigo Alberto Zambrano Galeano",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "DeLidia"
+      ],
+      "chars": 2746,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000538736",
+      "nombre": "Gustavo Hernando Chamorro Hernández",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "Etica, Filosofia Politica y Juridica"
+      ],
+      "chars": 52531,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000540234",
+      "nombre": "Lily Paola Martínez Abad",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "UNIMOL"
+      ],
+      "chars": 51637,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000548502",
+      "nombre": "Julián Delgado Gutiérrez",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Mesa de la Universidad del Valle de Trabajo en Gestacion, Endocrinologia y Reproduccion (MUGER)"
+      ],
+      "chars": 56397,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000557536",
+      "nombre": "Margarita Maria Chagûendo Diaz",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "GRUPO DE ESTUDIOS EN INVESTIGACIÓN E INNOVACIÓN TECNOLÓGICA AGROPECUARIA"
+      ],
+      "chars": 7980,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000588091",
+      "nombre": "Julio Roberto CASTILLO GOMEZ",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Cumbiambullé"
+      ],
+      "chars": 6981,
+      "filled_sections": 7,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000602124",
+      "nombre": "Paulo González Sepúlveda",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "SUJETO, MENTE Y COMUNIDAD (SUMECO)"
+      ],
+      "chars": 58630,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000614882",
+      "nombre": "Leidy Bibiana Molina Tinjaca",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Dinámica y Manejo de Ecosistemas Marino-Costeros"
+      ],
+      "chars": 2796,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000622419",
+      "nombre": "José Ferney Pineda Gutierrez",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Microbiología y Biotecnología Agroindustrial"
+      ],
+      "chars": 7553,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000632333",
+      "nombre": "Farith Adilson Díaz Arriaga",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Grupo de Estudios Ambientales"
+      ],
+      "chars": 41246,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000643831",
+      "nombre": "Santiago Sandoval Gutierrez",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Tecnologías Emergentes - GITEM"
+      ],
+      "chars": 24159,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000673749",
+      "nombre": "Wilfredo Enrique Gavidia Silva",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "COMuniTIC"
+      ],
+      "chars": 13911,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000781355",
+      "nombre": "Sandra Milena Lopez Perez",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "GIAV - Grupo de Investigación Ambiente y Vida"
+      ],
+      "chars": 14610,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000796050",
+      "nombre": "Luz Viviana Moreno Valenzuela",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "GITEINCO"
+      ],
+      "chars": 302,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000832243",
+      "nombre": "Sindy Rocío Mojica Gómez",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Relatividad y Gravitación"
+      ],
+      "chars": 14426,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000853828",
+      "nombre": "Alexander Pérez Rojas",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Tecnología y Desarrollo en Ingeniería (GITYD)"
+      ],
+      "chars": 440,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000859141",
+      "nombre": "Carlos Alberto Sierra Ordoñez",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Relatividad y Gravitación"
+      ],
+      "chars": 2827,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000883492",
+      "nombre": "Sergio Iván Losada Amaya",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Investigación Básica y Aplicada en Odontología"
+      ],
+      "chars": 19535,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000903000",
+      "nombre": "Eliana  Maria RUIZ BAYONA",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "CEDEAGRO"
+      ],
+      "chars": 26661,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000921602",
+      "nombre": "Catalina Quintero López",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Centro de investigaciones Carisma y Saber RTC"
+      ],
+      "chars": 64434,
+      "filled_sections": 11,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000988855",
+      "nombre": "Carolina Riascos Cuero",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Microbiología y Biotecnología Agroindustrial"
+      ],
+      "chars": 20483,
+      "filled_sections": 9,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000999539",
+      "nombre": "Ana Claudia Munera Palacio",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Arte"
+      ],
+      "chars": 26631,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001034510",
+      "nombre": "Meredith Leonor Jiménez Cárdenas",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "CRECIENDO"
+      ],
+      "chars": 372153,
+      "filled_sections": 13,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001068059",
+      "nombre": "Jorge Norvey Alvarez Rios",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Maestros y contextos"
+      ],
+      "chars": 52576,
+      "filled_sections": 13,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001137441",
+      "nombre": "Omar Javier García Martinez",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Maestros y contextos"
+      ],
+      "chars": 33768,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001146149",
+      "nombre": "Mery Elcy Cano Nuñez",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "ACCION MOTRIZ"
+      ],
+      "chars": 21763,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001169947",
+      "nombre": "Edgar Hernando Castellanos Lozano",
+      "departamentos": [
+        "TOLIMA"
+      ],
+      "grupos": [
+        "Recuperación y Conservación de Suelos"
+      ],
+      "chars": 4132,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001184253",
+      "nombre": "Diego Alfonso Landinez Guio",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "ARTE, CULTURA Y SOCIEDAD"
+      ],
+      "chars": 33405,
+      "filled_sections": 12,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001186981",
+      "nombre": "Gonzalo Enrique Pinilla Buitrago",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "Investigaciones Territoriales para el Uso y Conservación de la Biodiversidad"
+      ],
+      "chars": 7119,
+      "filled_sections": 6,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001336312",
+      "nombre": "Heidy Rossy Gil Ocampo",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "ALSEC Alimentos Secos S.A.S BIC"
+      ],
+      "chars": 2435,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001337475",
+      "nombre": "EDWARD  ALEXANDER  MONTOYA FRANCO",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Ciencia y Tecnología de Alimentos -  CYTA",
+        "Optoelectrónica"
+      ],
+      "chars": 6314,
+      "filled_sections": 4,
+      "flags": [
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001342156",
+      "nombre": "INGRID JOHANNA MIRANDA CARVAJAL",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Productos Naturales y Bioquímica de Macromoléculas"
+      ],
+      "chars": 38473,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001350760",
+      "nombre": "ALVEIRO ALONSO ROSADO GOMEZ",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Ingenierias Aplicadas para la Innovación, la Gestión y el Desarrollo (INGAP)",
+        "Grupo de Investigación en Tecnología y Desarrollo en Ingeniería (GITYD)"
+      ],
+      "chars": 64352,
+      "filled_sections": 14,
+      "flags": [
+        "identificacion_prefijada",
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001350859",
+      "nombre": "ANA ELIZABETH PORTILLA BENAVIDES",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Producción de Frutales Andinos"
+      ],
+      "chars": 22300,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001355399",
+      "nombre": "John Edward Betancur Hernandez",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "APROVECHAMIENTO DE SUBPRODUCTOS AGROINDUSTRIALES"
+      ],
+      "chars": 835,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001355489",
+      "nombre": "JENNY PAOLA RODRIGUEZ ESTUPIÑAN",
+      "departamentos": [
+        "TOLIMA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en materiales porosos con aplicaciones ambientales y tecnológicas (GIMPOAT)"
+      ],
+      "chars": 35772,
+      "filled_sections": 11,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001358434",
+      "nombre": "Renso Alfredo Aragón Calderón",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "YAMBORÓ"
+      ],
+      "chars": 48357,
+      "filled_sections": 11,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001361828",
+      "nombre": "OSCAR JAVIER DIAZ CELIS",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Gestión Ambiental Sostenible - GIGAS"
+      ],
+      "chars": 8319,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001367598",
+      "nombre": "Diego Edgardo Rojas  Escobar",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "INNOVACION ESREY"
+      ],
+      "chars": 52248,
+      "filled_sections": 11,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001368575",
+      "nombre": "Sandra Ximena Olaya Garay",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación Médica"
+      ],
+      "chars": 84548,
+      "filled_sections": 11,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001372801",
+      "nombre": "Oscar Alberto  Velásquez Uribe",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Investigación clínica aplicada"
+      ],
+      "chars": 11846,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001373269",
+      "nombre": "Maria Angélica Losada Olarte",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "GIPRONAZ- Grupo de Investigación en Productos Naturales Amazónicos",
+        "Grupo de Investigación en Botánica UNIAMAZONIA"
+      ],
+      "chars": 15411,
+      "filled_sections": 4,
+      "flags": [
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001374255",
+      "nombre": "Juan Diego Jaramillo Salazar",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Tecnología, Información y Complejidad Cuántica (QuanTIC)"
+      ],
+      "chars": 6677,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001380260",
+      "nombre": "Leidy Johana Cañaveral Castañeda",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Gestión y Modelación Ambiental (GAIA)"
+      ],
+      "chars": 4557,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001387292",
+      "nombre": "Hilda Evelia Prias Vanegas",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "CUIDADO DE LA SALUD"
+      ],
+      "chars": 15831,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001388686",
+      "nombre": "HUGO FERNANDO CASTRO SILVA",
+      "departamentos": [
+        "BOYACA",
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Tecnología y Desarrollo en Ingeniería (GITYD)",
+        "OBSERVATORIO"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "identificacion_prefijada",
+        "multi_afiliacion",
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001388937",
+      "nombre": "Leslie Yuliet Bravo Garcia",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "RED DE DOCENTES INVESTIGADORES EN EL AULA, REDINA"
+      ],
+      "chars": 39232,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001395696",
+      "nombre": "Antonio Figueroa Varón",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Gestión Ambiental Sostenible - GIGAS"
+      ],
+      "chars": 965,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001401268",
+      "nombre": "Liseth Danavis Palacio Patiño",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Grupo de investigacion ZooBios."
+      ],
+      "chars": 151,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001401769",
+      "nombre": "Yeny Judith  Garcés CAICEDO",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "APROVECHAMIENTO DE SUBPRODUCTOS AGROINDUSTRIALES"
+      ],
+      "chars": 14675,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001403674",
+      "nombre": "YENNY MILENA  VEGA  MONROY",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "SCIENTIA KARAYURÚ"
+      ],
+      "chars": 28159,
+      "filled_sections": 12,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001406311",
+      "nombre": "DEIMER STIWAR MENA MURILLO",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Electronica, Telecomunicaciones e Informatica con Oportunidad y Servicio"
+      ],
+      "chars": 3683,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001406533",
+      "nombre": "TANIA DEL CARMEN BELTRAN ESTREMOR",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "CUIDADO DE LA VIDA Y LA SALUD"
+      ],
+      "chars": 9718,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001408118",
+      "nombre": "JHON JAIRO PATARROYO BAEZ",
+      "departamentos": [
+        "AMAZONAS"
+      ],
+      "grupos": [
+        "LIMNOLOGIA AMAZONICA"
+      ],
+      "chars": 2505,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001413285",
+      "nombre": "OSCAR LIBARDO RONCANCIO PARRA",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "INNOVACION ESREY"
+      ],
+      "chars": 1049,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001416608",
+      "nombre": "Natalia Gómez  OCAMPO",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Ciencia y Tecnología de Alimentos -  CYTA"
+      ],
+      "chars": 281,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001425503",
+      "nombre": "Iris Karine Martinez Quintero",
+      "departamentos": [
+        "CESAR"
+      ],
+      "grupos": [
+        "GESTIÓN AMBIENTAL Y TERRITORIOS SOSTENIBLES  (GE&TES)"
+      ],
+      "chars": 1739,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001425678",
+      "nombre": "Belkis Xiomara Díaz  BASTO",
+      "departamentos": [
+        "CESAR"
+      ],
+      "grupos": [
+        "GESTIÓN EN INVESTIGACIÓN,  PRODUCCIÓN Y TRANSFORMACIÓN AGROINDUSTRIAL (GIPTA)"
+      ],
+      "chars": 34312,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001434133",
+      "nombre": "Luis Ferley Sierra Jaimes",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "BIOINGENIERIA FCV"
+      ],
+      "chars": 5073,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001444136",
+      "nombre": "custodio rosales bohada",
+      "departamentos": [
+        "SIN ASIGNAR"
+      ],
+      "grupos": [
+        "Ciencias Sociales y económicas: entorno y comunidad"
+      ],
+      "chars": 976,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001451826",
+      "nombre": "Diana Margarita Gil  Cañas",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "OLEOQUIMICA"
+      ],
+      "chars": 105,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001452320",
+      "nombre": "María Mercedes Ramírez de Valdenebro",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "GRUPO DE INVESTIGACION EN MICROSCOPIA Y ANALISIS DE IMÁGENES (GIMAI)"
+      ],
+      "chars": 26694,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001459912",
+      "nombre": "Erika Fernanda Aros  PASTRANA",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "CLINICA DEL BUENTRATO"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001460623",
+      "nombre": "Eduard Felipe Negrete Doria",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "CONTEXTO PSICOJURIDICO"
+      ],
+      "chars": 31985,
+      "filled_sections": 12,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001476284",
+      "nombre": "Nathalia Andrea Mendez  MORA",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Gestión Del Desarrollo"
+      ],
+      "chars": 3630,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001485446",
+      "nombre": "LIDA ALEXANDRA FORERO BERNAL",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "IDCEA - Investigación y Desarrollo en Ciencias Económicas, Administrativas, Contables y Turísticas"
+      ],
+      "chars": 66916,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001491028",
+      "nombre": "Lina Marcela Meza Andrade",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "INVESTIGADORES DEL FUTURO"
+      ],
+      "chars": 28848,
+      "filled_sections": 13,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001493056",
+      "nombre": "Carolan Ximena Campo  FRIAS",
+      "departamentos": [
+        "CESAR"
+      ],
+      "grupos": [
+        "FISIOTERAPIA INTEGRAL"
+      ],
+      "chars": 82,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001493428",
+      "nombre": "GELBER YECID ROA PINTO",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Centro de investigaciones Carisma y Saber RTC"
+      ],
+      "chars": 7947,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001498139",
+      "nombre": "Carlos Humberto  Oviedo SANABRIA",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "GIAV - Grupo de Investigación Ambiente y Vida"
+      ],
+      "chars": 6248,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001502355",
+      "nombre": "Yoliver Esmeralda Jose Salcedo Sarmiento",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Biorinoquia",
+        "Gestión Ambiental Sostenible - GIGAS"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "multi_afiliacion",
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001505936",
+      "nombre": "Myrna Inés Arévalo  Carmona",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo interfacultades Territorio, Medio Ambiente y Desarrollo"
+      ],
+      "chars": 24004,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001508424",
+      "nombre": "MARISOL MARTINEZ  SUAREZ",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Desarrollo Regional MD"
+      ],
+      "chars": 44844,
+      "filled_sections": 13,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001512756",
+      "nombre": "Daniel Camilo Duran Camacho",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "GIECOM (Gestión del Conocimiento-Electrónica-Informática y Comunicaciones)",
+        "Grupo de investigación en informática, innovación y tecnología de la Universidad de la Amazonia (GITUA)"
+      ],
+      "chars": 13703,
+      "filled_sections": 7,
+      "flags": [
+        "homonimo",
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001523584",
+      "nombre": "Andres Leonardo Araque Mojica",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "CEDEAGRO"
+      ],
+      "chars": 4947,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001529973",
+      "nombre": "ANGELA CONSUELO GRANADOS  CELY",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Electronica, Telecomunicaciones e Informatica con Oportunidad y Servicio"
+      ],
+      "chars": 16493,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001531144",
+      "nombre": "Alex Francisco Estupiñán  López",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Relatividad y Gravitación"
+      ],
+      "chars": 33764,
+      "filled_sections": 9,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001532546",
+      "nombre": "Sonia Marcela Henao Vasco",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Investigación Estudios Ambientales en Agua y Suelo"
+      ],
+      "chars": 287,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001536605",
+      "nombre": "Rolando Leon Quintero Monterroza",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "GRUPO DE INVESTIGACION TEORIA E HISTORIA DE LA ARQUITECTURA  Y LA CIUDAD"
+      ],
+      "chars": 129,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001541417",
+      "nombre": "Elizabeth Castillo Salazar",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Teatro, Cultura y Sociedad"
+      ],
+      "chars": 1310,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001558795",
+      "nombre": "Jorge Luis Gaitan  Baquero",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "GITEINCO"
+      ],
+      "chars": 3409,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001559924",
+      "nombre": "ANDREA  VALENCIA  NARVAEZ",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "GISTUR-4R Grupo de investigación en innovación social, turismo y 4ta revolución industrial"
+      ],
+      "chars": 6933,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001562432",
+      "nombre": "Jairo Florez Paez",
+      "departamentos": [
+        "CESAR"
+      ],
+      "grupos": [
+        "GESTIÓN EN INVESTIGACIÓN,  PRODUCCIÓN Y TRANSFORMACIÓN AGROINDUSTRIAL (GIPTA)"
+      ],
+      "chars": 5764,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001565427",
+      "nombre": "Gabriela Sthefanny Vargas  Guzmán",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Desarrollo Sostenible y Medio Ambiente GIDSMA"
+      ],
+      "chars": 10240,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001579348",
+      "nombre": "Duvalier Madrid Usuga",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Tecnología, Información y Complejidad Cuántica (QuanTIC)"
+      ],
+      "chars": 24865,
+      "filled_sections": 10,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001585371",
+      "nombre": "Juan Carlos Benitez Alvarez",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "GRUPO DE INVESTIGACION TEORIA E HISTORIA DE LA ARQUITECTURA  Y LA CIUDAD"
+      ],
+      "chars": 1823,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001594185",
+      "nombre": "Ivonne De Jesús  Villamizar  Corpas",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Producción Animal Tropical"
+      ],
+      "chars": 3895,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001598770",
+      "nombre": "JOSE MAURICIO PEREZ ROYERO",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Grupo de investigacion ZooBios."
+      ],
+      "chars": 49650,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001616448",
+      "nombre": "VIVIANA EMILIA VEGA  TOLEDO",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "YAMBORÓ"
+      ],
+      "chars": 308,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001624316",
+      "nombre": "Armando Camacho Alvarez",
+      "departamentos": [
+        "AMAZONAS"
+      ],
+      "grupos": [
+        "Etnología y Lingüistica Amazónicas"
+      ],
+      "chars": 19469,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001640198",
+      "nombre": "John Jáner Martelo Guzmán",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "GIBAE- (grupo de investigacion en biotecnologia, alimentos y educacion)"
+      ],
+      "chars": 1035,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001643058",
+      "nombre": "Juan Jose Rodriguez Marin",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Desarrollo Agroindustrial"
+      ],
+      "chars": 18695,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001646098",
+      "nombre": "Amaris Andrea Velandia Bohórquez",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "INVEMAR - Geociencias Marinas"
+      ],
+      "chars": 4829,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001651230",
+      "nombre": "Angélica Azucena Rivera Giraldo",
+      "departamentos": [
+        "AMAZONAS"
+      ],
+      "grupos": [
+        "Frutales Promisorios de la Amazonia"
+      ],
+      "chars": 629,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001655731",
+      "nombre": "Egna Yasmin Mantilla Barbosa",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo de Investigación Ciencias, Educación y Tecnología - CETIC"
+      ],
+      "chars": 665,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001655909",
+      "nombre": "Cesar Carlos Sandoval Sibaja",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "UNIMOL"
+      ],
+      "chars": 3523,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001658078",
+      "nombre": "Henry Manuel Herrera Sandoval",
+      "departamentos": [
+        "ATLANTICO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Ciencias Matemáticas (GMAT)"
+      ],
+      "chars": 7058,
+      "filled_sections": 6,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001671473",
+      "nombre": "GINA LIZETH CASTILLO SALGADO",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "SUJETO, MENTE Y COMUNIDAD (SUMECO)"
+      ],
+      "chars": 15340,
+      "filled_sections": 12,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001676170",
+      "nombre": "Germán Darío Ramírez Zamudio",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "GIAS: Ganadería y Agricultura Sostenible"
+      ],
+      "chars": 34096,
+      "filled_sections": 8,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001680942",
+      "nombre": "FABIAN RICARDO RODRIGUEZ BALLESTEROS",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "MUSSA CAFEC"
+      ],
+      "chars": 40247,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001684015",
+      "nombre": "Juan Camilo Ramírez Arias",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "Laboratorio de investigación en desarrollo eléctrico y electrónico - LIDER"
+      ],
+      "chars": 719,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001685552",
+      "nombre": "YULY CAROLINA  TORRES ROJAS",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Ciencias de la Salud Humboldt"
+      ],
+      "chars": 27726,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001696747",
+      "nombre": "Paula Katerine Paz Armero",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "GIPRONAZ- Grupo de Investigación en Productos Naturales Amazónicos"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001707121",
+      "nombre": "Leidy Daniela Hernández Saavedra",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "CLINICA DEL BUENTRATO"
+      ],
+      "chars": 2005,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001709269",
+      "nombre": "Claudia Marcela Santofimio Celis",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Botánica UNIAMAZONIA"
+      ],
+      "chars": 3460,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001716259",
+      "nombre": "Claudia Alejandra  Calderon  Soto",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Botánica UNIAMAZONIA"
+      ],
+      "chars": 655,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001729225",
+      "nombre": "sebastian parra garcia",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Micología Médica"
+      ],
+      "chars": 999,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001735970",
+      "nombre": "Ricaurte Muñoz Ochoa",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "OLEOQUIMICA"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001764683",
+      "nombre": "DIANA CONSTANZA RIVERA MOYA",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "CLINICA DEL BUENTRATO"
+      ],
+      "chars": 870,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001779494",
+      "nombre": "Emel John  Burbano Ijaji",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Producción de Frutales Andinos"
+      ],
+      "chars": 4104,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001872651",
+      "nombre": "Iván Daniel Pacheco Durango",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Education, Technology & Language - EduTLan"
+      ],
+      "chars": 14445,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001875045",
+      "nombre": "JULIO CESAR SAAVEDRA  PARRA",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "GIHoro"
+      ],
+      "chars": 3042,
+      "filled_sections": 4,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001997858",
+      "nombre": "Gisel Sophia Jurado Escobar",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Música del Pacifico Sur Colombiano"
+      ],
+      "chars": 13872,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002004640",
+      "nombre": "Carlos Andres Sierra Luna",
+      "departamentos": [
+        "BOLIVAR"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Botánica Tropical (GIBOT)"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002008493",
+      "nombre": "Kelvin Stev Palacios Renteria",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Democracia, Constitución e Instituciones Jurídico Procesales."
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002056698",
+      "nombre": "Juan Camilo Rodríguez Betancourt",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Tecnología, Información y Complejidad Cuántica (QuanTIC)"
+      ],
+      "chars": 629,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002061611",
+      "nombre": "JUAN ANDRES GUARIN ROJAS",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Relatividad y Gravitación"
+      ],
+      "chars": 1077,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002287973",
+      "nombre": "Diana Marcela Guzmán Romero",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Biorinoquia"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002351822",
+      "nombre": "Maria Cristina  Ibáñez  Ariza",
+      "departamentos": [
+        "TOLIMA"
+      ],
+      "grupos": [
+        "AMADAM Alianzas de Maestrías y Doctorados de América"
+      ],
+      "chars": 816,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002424289",
+      "nombre": "Cristhyan Felipe Gonzalez Diaz",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Políticas Públicas en Salud"
+      ],
+      "chars": 4649,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001404514",
+      "nombre": "SILVIA LUCIA MOLINA  HIGUERA",
+      "departamentos": [
+        "BOYACA",
+        "CAQUETA"
+      ],
+      "grupos": [
+        "APRENDER INVESTIGANDO",
+        "Grupo de Investigación Filosofía, Sociedad, Educación - GIFSE"
+      ],
+      "chars": 68139,
+      "filled_sections": 11,
+      "flags": [
+        "identificacion_prefijada",
+        "multi_afiliacion"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000014907",
+      "nombre": "Paola Melissa Bula Montiel",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Resiliencia Ambiental y Sostenibilidad"
+      ],
+      "chars": 1111,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000037610",
+      "nombre": "Diego Fernando Avila Ibañez",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Modelos Económicos y Métodos Cuantitativos (IMEMC)"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "identificacion_prefijada",
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000137388",
+      "nombre": "CARLOS EDUARDO CALLE BENITEZ",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Energía - GRINEN"
+      ],
+      "chars": 444,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000094274",
+      "nombre": "jeidy johanna  gomez  montiel",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "GRUPO DE INVESTIGACIÓN EN CIENCIAS EMPRESARIALES Y AGROINDUSTRIA - YUMA"
+      ],
+      "chars": 705,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000007132",
+      "nombre": "Jose Yesid  Contreras Mora",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "DRIE. Doing Research To Improve Education"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000055476",
+      "nombre": "Breyner Fidel Prieto Guerra",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "Marketing y Territorio (MARTE)"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001528499",
+      "nombre": "Lina Maria Rayo Mendez",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Sostenibilidad y competitividad"
+      ],
+      "chars": 4235,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000022120",
+      "nombre": "Julián Andrés Mora Varela",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Bioprospección de metabolitos especializados de origen vegetal (BIOMEV)"
+      ],
+      "chars": 244,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001785043",
+      "nombre": "Hector Javier Palmett Asis Palmett Asis",
+      "departamentos": [
+        "SUCRE"
+      ],
+      "grupos": [
+        "Sistemas de Telecomunicaciones de Próxima Generación"
+      ],
+      "chars": 291,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000110088",
+      "nombre": "Catherine Monard Blandon",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Gerencia y Emprendimiento"
+      ],
+      "chars": 541,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002177331",
+      "nombre": "Luis Andrés Rodríguez Coral.",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Ciencias naturales, tecnología y su didáctica"
+      ],
+      "chars": 1215,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001737825",
+      "nombre": "FREDDY ALEXANDER CASTRO  BOWEN",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "GICTEA:Grupo de Investigación en Ciencia, Tecnología y Educación Ambiental"
+      ],
+      "chars": 715,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002221785",
+      "nombre": "Gloria Patricia  Orjuela Pulido",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Ciencia de la Información y la Documentación, Bibliotecología y Archivística"
+      ],
+      "chars": 1750,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001521982",
+      "nombre": "Ruben Mauricio  Cuellar Ramirez",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Entomología Universidad de la Amazonia (GIEUA)"
+      ],
+      "chars": 2033,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001637485",
+      "nombre": "Jesus Esleider Pérez Castro",
+      "departamentos": [
+        "NORTE DE SANTANDER"
+      ],
+      "grupos": [
+        "GICITECA - Grupo de Investigación en Ciencia y Tecnología Agroindustrial"
+      ],
+      "chars": 3198,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0002023240",
+      "nombre": "Brayan Herney Medina Cardozo",
+      "departamentos": [
+        "HUILA"
+      ],
+      "grupos": [
+        "INPROTI"
+      ],
+      "chars": 3082,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001365745",
+      "nombre": "FRANCY ELENA VERGARA BOLAÑOS",
+      "departamentos": [
+        "CAUCA"
+      ],
+      "grupos": [
+        "IDEESE"
+      ],
+      "chars": 3567,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000122024",
+      "nombre": "Johans Farid Rojas Enriquez",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "OTORRINO Y AUDIOLOGIA"
+      ],
+      "chars": 4682,
+      "filled_sections": 5,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001505263",
+      "nombre": "MABEL SUREYA  PEREZ PELUFO",
+      "departamentos": [
+        "SIN ASIGNAR"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Innovación, Administración e Ingeniería"
+      ],
+      "chars": 5238,
+      "filled_sections": 4,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001593406",
+      "nombre": "Eliseo José Morillo Olarte",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "PANGEA"
+      ],
+      "chars": 6960,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000155261",
+      "nombre": "Yaqueline Bravo Murcia",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "Infancia y realidades"
+      ],
+      "chars": 7078,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000065892",
+      "nombre": "Sebastian  Orozco  Arteaga",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de investigación en Otorrinolaringología, GIORL"
+      ],
+      "chars": 6635,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000413895",
+      "nombre": "Hector Rey Romero",
+      "departamentos": [
+        "RISARALDA"
+      ],
+      "grupos": [
+        "ArtNovus"
+      ],
+      "chars": 8789,
+      "filled_sections": 7,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000056010",
+      "nombre": "Milena del Socorro Venera  Lora",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Gestión Empresarial y Competitividad"
+      ],
+      "chars": 8375,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000288195",
+      "nombre": "Adriana Ximena Acosta Alvarez",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "GISA"
+      ],
+      "chars": 9045,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001646553",
+      "nombre": "Juan José  Vanegas Giraldo",
+      "departamentos": [
+        "QUINDÍO"
+      ],
+      "grupos": [
+        "Grupo de Física Teórica y Computacional"
+      ],
+      "chars": 9550,
+      "filled_sections": 8,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000036592",
+      "nombre": "María Clara De La Hoz  Romo",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Bioprospección (GIBP)"
+      ],
+      "chars": 10369,
+      "filled_sections": 10,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000441929",
+      "nombre": "Daniel Ricardo Gonzalez Polo",
+      "departamentos": [
+        "MAGDALENA"
+      ],
+      "grupos": [
+        "Sistemas de Información Marina"
+      ],
+      "chars": 11243,
+      "filled_sections": 6,
+      "flags": [],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001473169",
+      "nombre": "Sandra Lorena Aranzazu Giraldo",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Grupo de Química Teórica y Bioinformática - QTB"
+      ],
+      "chars": 12769,
+      "filled_sections": 4,
+      "flags": [
+        "identificacion_prefijada"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000191855",
+      "nombre": "Wilmer Andres Martinez Ojeda",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "GIESUM"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000010717",
+      "nombre": "Daniel Alejandro Ruiz Alzate",
+      "departamentos": [
+        "VALLE DEL CAUCA"
+      ],
+      "grupos": [
+        "Grupo de Investigación en Mercadeo y Publicidad - GIMPU"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0001831752",
+      "nombre": "Mayra Alexandra Sanchez Lozano",
+      "departamentos": [
+        "CHOCO"
+      ],
+      "grupos": [
+        "Grupo de Limnología"
+      ],
+      "chars": 257,
+      "filled_sections": 1,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    },
+    {
+      "cod_rh": "0000159426",
+      "nombre": "DIEGO ABELARDO ORTIZ MONCADA",
+      "departamentos": [
+        "LA GUAJIRA"
+      ],
+      "grupos": [
+        "EDUCARÉ"
+      ],
+      "chars": 354,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre"
+      ],
+      "en_base": true,
+      "en_suplemento": false
+    }
+  ],
+  "supplement": [
+    {
+      "cod_rh": "0000000817",
+      "nombre": "claudia patricia leguizamon londoño",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Teatro, Cultura y Sociedad"
+      ],
+      "chars": 348,
+      "filled_sections": 2,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000017494",
+      "nombre": "ARNOLD ADRIAN CARVAJAL   MARTINEZ",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Cultura y Región"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000047812",
+      "nombre": "Mikhail Krasnov",
+      "departamentos": [
+        "CASANARE"
+      ],
+      "grupos": [
+        "Grupo de investigación en Ingeniería Aplicada y Sostenibilidad"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000060408",
+      "nombre": "Juan Fernando Cucuyame  Morales",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Diseńo Mecánico"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000115849",
+      "nombre": "Juan Fernando Cucuyame Morales",
+      "departamentos": [
+        "ANTIOQUIA"
+      ],
+      "grupos": [
+        "Grupo de Diseńo Mecánico"
+      ],
+      "chars": 226,
+      "filled_sections": 1,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000124928",
+      "nombre": "Mikhail Krasnov",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "La Sociedad Económica en Colombia -SOECOL-"
+      ],
+      "chars": 29171,
+      "filled_sections": 7,
+      "flags": [
+        "homonimo",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000312916",
+      "nombre": "José Hipólito Palomo Zurique",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Education, Technology & Language - EduTLan"
+      ],
+      "chars": 425,
+      "filled_sections": 2,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0000738840",
+      "nombre": "Francisco Javier Díaz Toledo",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Estado y economía"
+      ],
+      "chars": 9032,
+      "filled_sections": 4,
+      "flags": [
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001051024",
+      "nombre": "Francisco Javier Diaz Toledo",
+      "departamentos": [
+        "CUNDINAMARCA"
+      ],
+      "grupos": [
+        "Estado y economía"
+      ],
+      "chars": 10851,
+      "filled_sections": 5,
+      "flags": [
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001356109",
+      "nombre": "claudia patricia leguizamon londoño",
+      "departamentos": [
+        "CALDAS"
+      ],
+      "grupos": [
+        "Teatro, Cultura y Sociedad"
+      ],
+      "chars": 3578,
+      "filled_sections": 3,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001384605",
+      "nombre": "ARNOLD ADRIAN CARVAJAL MARTINEZ",
+      "departamentos": [
+        "NARINO"
+      ],
+      "grupos": [
+        "Cultura y Región"
+      ],
+      "chars": 68,
+      "filled_sections": 1,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001436346",
+      "nombre": "José Hipólito Palomo  Zurique",
+      "departamentos": [
+        "CORDOBA"
+      ],
+      "grupos": [
+        "Education, Technology & Language - EduTLan"
+      ],
+      "chars": 7771,
+      "filled_sections": 7,
+      "flags": [
+        "homonimo",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001441052",
+      "nombre": "GERMAN AUGUSTO QUINTERO DUARTE",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Centro de Investigación de Mercadeo y Publicidad - CIMEP"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001442758",
+      "nombre": "Daniel Camilo Duran Camacho",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "GIECOM (Gestión del Conocimiento-Electrónica-Informática y Comunicaciones)"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "homonimo",
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001452679",
+      "nombre": "German Augusto Quintero Duarte",
+      "departamentos": [
+        "SANTANDER"
+      ],
+      "grupos": [
+        "Centro de Investigación de Mercadeo y Publicidad - CIMEP"
+      ],
+      "chars": 24974,
+      "filled_sections": 8,
+      "flags": [
+        "homonimo",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001501684",
+      "nombre": "JOSÉ  VERICAT",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "LENGUAJES EN EDUCACIÓN (LEEN)"
+      ],
+      "chars": 563,
+      "filled_sections": 2,
+      "flags": [
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001501715",
+      "nombre": "Jose  Vericat",
+      "departamentos": [
+        "BOYACA"
+      ],
+      "grupos": [
+        "LENGUAJES EN EDUCACIÓN (LEEN)"
+      ],
+      "chars": 1863,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001512756",
+      "nombre": "Daniel Camilo Duran Camacho",
+      "departamentos": [
+        "CAQUETA"
+      ],
+      "grupos": [
+        "GIECOM (Gestión del Conocimiento-Electrónica-Informática y Comunicaciones)",
+        "Grupo de investigación en informática, innovación y tecnología de la Universidad de la Amazonia (GITUA)"
+      ],
+      "chars": 13703,
+      "filled_sections": 7,
+      "flags": [
+        "homonimo",
+        "multi_afiliacion",
+        "suplemento_homonimo"
+      ],
+      "en_base": true,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001589089",
+      "nombre": "Consuelo Maria Muñoz Sandoval",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Centro de investigación Rogelio Salmona - PATER"
+      ],
+      "chars": 1704,
+      "filled_sections": 3,
+      "flags": [
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    },
+    {
+      "cod_rh": "0001590111",
+      "nombre": "CONSUELO MARÍA MUÑOZ  SANDOVAL",
+      "departamentos": [
+        "META"
+      ],
+      "grupos": [
+        "Centro de investigación Rogelio Salmona - PATER"
+      ],
+      "chars": 0,
+      "filled_sections": 0,
+      "flags": [
+        "perfil_pobre",
+        "suplemento_homonimo"
+      ],
+      "en_base": false,
+      "en_suplemento": true
+    }
+  ]
+}

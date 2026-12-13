@@ -443,9 +443,24 @@ están en el repositorio:
 - `scripts/validate_functional.py`: batería funcional de 45 casos contra la API.
 - `scripts/check_links.py`: valida HTTP y `cod_rh` de los enlaces CvLAC.
 - `scripts/load_test.py`: prueba de carga con usuarios concurrentes.
+- `scripts/sample_acceptance.py`: genera el conjunto de aceptación B.
+- `scripts/build_acceptance_cases.py`: borrador de los 60 casos y plantillas.
+- `scripts/evaluate_acceptance.py`: recuperación sobre una colección real.
 
-La extensión del harness para leer casos reales (`--cases`, `--judge-only`) y
-el conjunto de aceptación B siguen especificados en el §9.2 y el §9.4 del plan.
+### Conjunto de aceptación B
+
+El conjunto B está construido en `data/eval/acceptance/`: 200 investigadores
+base (sin solape con la muestra de 1.000) + 20 de suplemento de homónimos, 219
+únicos. La colección `cvlac_acceptance` tiene 3.296 puntos y su índice de
+evidencia 3.296 fragmentos. El estado, los hashes y la representatividad están
+en `docs/INFORME_ACEPTACION_B.md`.
+
+Los 60 casos están en `data/eval/cases_acceptance.draft.jsonl`; son un
+**borrador** y necesitan anotación humana antes de usarse como aceptación. La
+guía está en `docs/GUIA_ANOTACION_ACEPTACION.md`.
+
+La extensión del harness para leer los casos reales (`--cases`, `--judge-only`)
+y el cierre de los qrels siguen especificados en el §9.2 y el §9.4 del plan.
 
 ```bash
 # Corrida completa (requiere cuota de la API del LLM)
