@@ -2,6 +2,7 @@
 
 from app.domain.value_objects.section import Section
 from app.infrastructure.reranking.weighted_reranker import WeightedReranker
+
 from tests.helpers import make_chunk
 
 

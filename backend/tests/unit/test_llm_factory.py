@@ -1,7 +1,6 @@
 """Unit tests for the LLM provider factory (no network calls)."""
 
 import pytest
-
 from app.core.config import Settings
 from app.infrastructure.llm import GeminiAdapter, GroqAdapter, build_llm_provider
 

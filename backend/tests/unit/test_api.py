@@ -4,10 +4,9 @@ from collections.abc import Iterator
 from types import SimpleNamespace
 
 import pytest
+from app.api import dependencies
 from app.application.dto.chat import ChatResponse, ChatStreamEvent, SourceDTO
 from fastapi.testclient import TestClient
-
-from app.api import dependencies
 
 
 class _FakeUseCase:
@@ -79,6 +78,23 @@ def test_chat_requires_message_field(client: TestClient) -> None:
     assert response.status_code == 422
 
 
+def test_chat_rejects_an_empty_message(client: TestClient) -> None:
+    response = client.post("/api/chat", json={"message": "   "})
+    assert response.status_code == 422
+
+
+def test_chat_rejects_a_message_over_the_limit(client: TestClient) -> None:
+    response = client.post("/api/chat", json={"message": "x" * 2001})
+    assert response.status_code == 422
+
+
+def test_chat_rejects_a_session_id_with_unsafe_characters(client: TestClient) -> None:
+    response = client.post(
+        "/api/chat", json={"message": "hola", "session_id": "abc<script>"}
+    )
+    assert response.status_code == 422
+
+
 def test_metadata_provider_is_none_when_csv_is_missing(
     monkeypatch: pytest.MonkeyPatch, tmp_path
 ) -> None:
@@ -126,6 +142,28 @@ def test_chat_maps_quota_error_to_429() -> None:
     assert response.status_code == 429
     assert response.headers["retry-after"] == "12"
     assert "cuota" in response.json()["detail"]
+
+
+def test_chat_reports_the_daily_quota_explicitly() -> None:
+    from app.api.dependencies import get_chat_use_case
+    from app.core.exceptions import LLMQuotaError
+    from app.main import app
+
+    class _DailyQuotaUseCase:
+        def execute(self, request) -> ChatResponse:
+            raise LLMQuotaError(
+                "tokens per day exceeded", retry_after=3600, daily_limit=True
+            )
+
+    app.dependency_overrides[get_chat_use_case] = lambda: _DailyQuotaUseCase()
+    try:
+        with TestClient(app) as test_client:
+            response = test_client.post("/api/chat", json={"message": "hola"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 429
+    assert "límite diario" in response.json()["detail"]
 
 
 def test_chat_maps_unavailable_error_to_503() -> None:

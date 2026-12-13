@@ -27,6 +27,9 @@ def build_llm_provider(settings: Settings) -> ILLMProvider:
     if settings.llm_provider == "groq":
         if settings.groq_api_key is None:
             raise ValueError("GROQ_API_KEY es obligatoria cuando LLM_PROVIDER=groq.")
+        fallback_keys: list[str] = []
+        if settings.groq_api_key2 is not None:
+            fallback_keys.append(settings.groq_api_key2.get_secret_value())
         return GroqAdapter(
             api_key=settings.groq_api_key.get_secret_value(),
             model=settings.groq_model,
@@ -34,6 +37,8 @@ def build_llm_provider(settings: Settings) -> ILLMProvider:
             analysis_temperature=settings.llm_temperature_analysis,
             generation_temperature=settings.llm_temperature_generation,
             max_output_tokens=settings.max_output_tokens,
+            fallback_api_keys=fallback_keys,
+            key_strategy=settings.groq_key_strategy,
         )
 
     if settings.google_api_key is None:

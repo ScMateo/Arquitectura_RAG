@@ -140,20 +140,28 @@ Se selecciona **Qdrant**. Los argumentos que sustentan esta decisión son los si
 
 El modelo de lenguaje es responsable de la generación de las respuestas a partir del contexto recuperado. Se consideran dos familias de alternativas: las APIs propietarias y los modelos abiertos de ejecución local.
 
+> **Actualización (2026-11):** la validación y el producto final usan **Groq** con
+> `openai/gpt-oss-120b`, por su cuota gratuita y disponibilidad; Gemini queda
+> como adaptador alternativo. La tabla conserva el análisis original y añade la
+> fila del proveedor activo.
+
 | Modelo | Tipo | Costo | Reproducibilidad | Decisión |
 |---|---|---|---|---|
-| **`gemini-3.8-flash` (versión fija)** | API propietaria | Gratuito | Alta | Seleccionado |
+| **`openai/gpt-oss-120b` vía Groq (versión fija)** | API gestionada | Gratuito con límite | Alta | Seleccionado (proveedor activo) |
+| `gemini-3.8-flash` (versión fija) | API propietaria | Gratuito, límite bajo | Alta | Alternativo |
 | `gemini-flash-latest` | API propietaria | Gratuito | Baja (alias móvil) | Descartado |
 | `gpt-4o-mini` | API propietaria | De pago | Alta | Descartado |
 | `claude-3-5-haiku` | API propietaria | De pago | Alta | Descartado |
 | Llama / Mistral (Ollama) | Abierto local | Gratuito | Alta | Alternativa |
 
-Se selecciona **`gemini-3.8-flash`** en una versión fija. Los argumentos que sustentan la decisión son los siguientes:
+El análisis inicial seleccionó **`gemini-3.8-flash`** en una versión fija. Los argumentos que sustentaron esa decisión son los siguientes:
 
 - Es la única alternativa de acceso gratuito dentro de las APIs propietarias, lo que la hace compatible con el criterio C9.
 - El uso de una versión fija, en contraposición al alias `latest`, garantiza la estabilidad del modelo a lo largo del tiempo y, por tanto, la reproducibilidad del experimento (criterio C10).
 - Las alternativas `gpt-4o-mini` y `claude-3-5-haiku` se descartan por implicar un costo recurrente.
 - Los modelos abiertos locales (Llama, Mistral) se documentan como alternativa, dado que refuerzan el criterio de software libre y reducen la dependencia de un proveedor externo; sin embargo, su viabilidad está limitada por el procesamiento en CPU (criterio C8), que restringe el uso a modelos de tamaño reducido.
+
+La decisión vigente para el producto final es **Groq con `openai/gpt-oss-120b`**: mantiene la versión fija, no tiene costo y ofrece una cuota diaria suficiente para la validación. Gemini permanece implementado como adaptador alternativo.
 
 ### 2.8 Framework de Orquestación RAG
 
@@ -225,7 +233,7 @@ En la siguiente tabla se presentan los resultados obtenidos luego del proceso de
 | Segmentación | Por unidad lógica | C1, C4 |
 | Modelo de embeddings | `intfloat/multilingual-e5-base` | C1, C8, C9 |
 | Base de datos vectorial | Qdrant | C1, C2, C3 |
-| Modelo de lenguaje | `gemini-3.8-flash` (versión fija) | C9, C10 |
+| Modelo de lenguaje | `openai/gpt-oss-120b` vía Groq (versión fija; Gemini alternativo) | C9, C10 |
 | Orquestación RAG | Implementación propia (adaptadores directos) | C11 |
 | Normalización | Basada en evidencia (acrónimos) | C1 |
 | Contexto conversacional | En memoria por sesión | C6, C11 |

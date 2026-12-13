@@ -48,3 +48,15 @@ def test_clear_removes_session() -> None:
     store.add_message("s1", _message("a"))
     store.clear("s1")
     assert store.get("s1").messages == []
+
+
+def test_session_cap_evicts_the_least_recently_used() -> None:
+    store = InMemoryConversationStore(max_sessions=2)
+    store.add_message("a", _message("para-a"))
+    store.add_message("b", _message("para-b"))
+    store.get("a")  # "a" pasa a ser la más reciente
+    store.add_message("c", _message("para-c"))
+
+    assert "a" in store._conversations
+    assert "c" in store._conversations
+    assert "b" not in store._conversations

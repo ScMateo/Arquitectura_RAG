@@ -8,6 +8,12 @@ un buscador tradicional.
 - Guía para clonar e instalar desde cero: `docs/GUIA_CLONACION.md`.
 - Configuración del sistema: `backend/app/core/config.py` y `.env.example`.
 - Plan de validación y métricas: `docs/PLAN_VALIDACION.md`.
+- Conjunto base de consultas de prueba: `docs/CONJUNTO_CONSULTAS_PRUEBA.md`.
+- Informe de pruebas del 2026-11-26: `docs/INFORME_PRUEBAS_2026-11-26.md`.
+- Informe de correcciones y re-prueba: `docs/INFORME_CORRECCIONES_2026-11-26.md`.
+- Informe de ampliación a 1.000 registros: `docs/INFORME_AMPLIACION_1000.md`.
+- Informe de ajustes y umbrales (2026-11-27): `docs/INFORME_AJUSTES_2026-11-27.md`.
+- Protocolo de prueba con usuarios: `docs/PROTOCOLO_PRUEBA_USUARIOS.md`.
 - Plan de migración al corpus real CvLAC: `docs/PLAN_MIGRACION_CORPUS_REAL.md`.
 
 ## Requisitos
@@ -17,8 +23,14 @@ un buscador tradicional.
 | Git | — | Clonar y versionar |
 | Python | 3.12 | Backend, ingesta y evaluación |
 | Docker + Docker Compose | Docker 29.x | Qdrant y/o stack completo |
-| Clave de API de Google (Gemini) o de Groq | — | Clasificación y generación (LLM) |
-| Node.js | 18.19+ (desarrollo) | Frontend con Vite |
+| Clave de API de Groq (proveedor activo) o de Google (adaptador alternativo) | — | Clasificación y generación (LLM) |
+| Node.js | 22 LTS (18.19+; evitar 23+) | Frontend con Vite |
+
+> **Node 22 LTS.** Usa la versión fijada en `frontend/.nvmrc` (`nvm use` dentro
+> de `frontend/`). En Node 23+ el `localStorage` global de Node interfiere con
+> `jsdom` y hace fallar las pruebas de Vitest. `frontend/.npmrc` activa
+> `engine-strict`, así que `npm install` se detiene con un mensaje claro si la
+> versión no cumple el rango de `package.json`.
 
 Recursos: ~2 GB de RAM libre (el modelo de embeddings `multilingual-e5-base`
 corre en CPU) y ~1.1 GB de descarga inicial del modelo. En máquinas sin GPU se
@@ -83,12 +95,17 @@ docker compose up -d --build
 | Qdrant | http://localhost:6333/dashboard |
 
 El primer arranque descarga el modelo de embeddings (~1.1 GB) en el volumen
-`hf_cache`; las ejecuciones siguientes lo reutilizan. Para detener el stack:
-`docker compose down` (usa `-v` solo si quieres borrar también índice y caché).
+`hf_cache`; las ejecuciones siguientes lo reutilizan. El backend no se marca
+como saludable hasta que el modelo está cargado (`EMBEDDING_WARMUP`), así que
+el frontend no recibe tráfico antes de que el servicio pueda responder. Para
+detener el stack: `docker compose down` (usa `-v` solo si quieres borrar
+también índice y caché).
 
-> El compose usa `QDRANT_COLLECTION=cvlac_real_sample` (muestra real de 100
-> hojas de vida). Cambia a `cvlac_researchers` cuando el corpus completo esté
-> indexado; `cvlac_eval` se conserva para comparar contra el corpus sintético.
+> El compose y el `.env.example` usan por defecto `cvlac_real_1000` (1.000
+> hojas, 16.700 fragmentos) con la etiqueta “Muestra CvLAC · 1000
+> investigadores”. Para el corpus completo usa `cvlac_researchers`. `cvlac_eval`
+> se conserva para el corpus sintético y `cvlac_real_sample` para la muestra de
+> 100 hojas.
 
 **El volumen de Qdrant arranca vacío.** Antes de la primera consulta hay que
 indexar el corpus una sola vez (desde la raíz, con el entorno de Python del paso
@@ -114,9 +131,68 @@ QDRANT_COLLECTION=cvlac_real_sample \
 CVLAC_METADATA_CSV=data/processed/real_sample_100_metadata.csv \
 PYTHONPATH=backend python scripts/index.py data/processed/real_sample_100.csv
 
-# Corpus real completo (cuando se indexe en GPU): usa la colección cvlac_researchers
-PYTHONPATH=backend python scripts/index.py "Nueva informacion/database/investigadores_lote.csv"
+# Muestra ampliada de 500 (misma estratificación; ~8.500 fragmentos)
+PYTHONPATH=backend python scripts/sample_corpus.py \
+  --lote "Nueva informacion/database/investigadores_lote.csv" \
+  --metadata "Nueva informacion/database/investigadores.csv" \
+  --output data/processed/real_sample_500.csv \
+  --metadata-output data/processed/real_sample_500_metadata.csv \
+  --size 500
+
+QDRANT_COLLECTION=cvlac_real_500 \
+CVLAC_METADATA_CSV=data/processed/real_sample_500_metadata.csv \
+PYTHONPATH=backend python scripts/index.py data/processed/real_sample_500.csv \
+  --checkpoint data/processed/cvlac_real_500.checkpoint.json
+
+# Muestra de 1000: conserva las 500 anteriores y añade 500 estratificados.
+PYTHONPATH=backend python scripts/extend_sample.py \
+  --lote "Nueva informacion/database/investigadores_lote.csv" \
+  --metadata "Nueva informacion/database/investigadores.csv" \
+  --base data/processed/real_sample_500.csv \
+  --output data/processed/real_sample_1000.csv \
+  --metadata-output data/processed/real_sample_1000_metadata.csv \
+  --new-output data/processed/real_sample_1000_new.csv \
+  --size 1000
+
+# Reutiliza los vectores de la base y solo embebe los 500 nuevos.
+python scripts/copy_collection.py \
+  --source cvlac_real_500 --target cvlac_real_1000
+
+QDRANT_COLLECTION=cvlac_real_1000 \
+CVLAC_METADATA_CSV=data/processed/real_sample_1000_metadata.csv \
+PYTHONPATH=backend python scripts/index.py data/processed/real_sample_1000_new.csv \
+  --checkpoint data/processed/cvlac_real_1000_new.checkpoint.json
+
+# Corpus real completo: la misma indexación por lotes con reanudación.
+# Si se interrumpe, el mismo comando continúa desde la última fila completada.
+PYTHONPATH=backend python scripts/index.py \
+  "Nueva informacion/database/investigadores_lote.csv" \
+  --checkpoint data/processed/cvlac_full.checkpoint.json
+
+# Índice de evidencia léxica (listados temáticos sin LLM). Repetir tras indexar
+# un lote nuevo; es idempotente y tarda segundos por cada 17.000 fragmentos.
+python scripts/build_evidence_index.py --collection cvlac_real_1000
 ```
+
+La indexación es incremental: lee el CSV fila a fila, embebe y hace *upsert*
+por lotes (`--batch 256` por defecto) y guarda el progreso en el checkpoint.
+La memoria no crece con el corpus. Para empezar de cero, añade `--restart`.
+Al terminar, el log informa la tasa real (`fragmentos/s`).
+
+El rendimiento de los embeddings se ajusta con `EMBEDDING_BATCH_SIZE` y
+`EMBEDDING_NUM_THREADS`. Medido en este equipo (8 núcleos): lote 8 con 8 hilos
+da ~2,8 fragmentos/s; los valores por defecto de la librería (lote 32, 4 hilos)
+dan ~1,8. La ingesta completa de una muestra representativa quedó en
+**2,38 frag/s** (679 fragmentos en 286 s), por encima del mínimo de 1,5.
+
+> **Escala:** el modelo de embeddings corre en CPU. La muestra de 1.000
+> (`cvlac_real_1000`, 16.700 fragmentos) se construyó copiando los 8.577
+> vectores base y embebiendo solo 500 hojas nuevas (~2 h 14 min con la
+> configuración anterior). Con el ajuste actual y ~3,4 millones de fragmentos,
+> el corpus completo tardaría ~1,6 días en este equipo. Para las 17.030 hojas
+> usa GPU (o un servidor de embeddings); el checkpoint permite repartir el
+> trabajo en varias sesiones o máquinas. Las consultas por departamento/grupo
+> no dependen del tamaño del índice: se resuelven desde el CSV de metadatos.
 
 `CVLAC_METADATA_CSV` es opcional. Cuando se define, la ingesta une
 `departamento` y `grupo_investigacion` por el `cod_rh` del `url_cvlac`, los
@@ -167,6 +243,67 @@ curl -X POST http://localhost:8000/api/chat \
 
 Cuerpo de las peticiones de chat: `{"message": "...", "session_id": "opcional"}`.
 
+### Consultas por afiliación (sin LLM)
+
+Los departamentos y grupos se detectan cotejando la consulta contra el CSV de
+metadatos; no se gasta generación en esa detección:
+
+- “¿Qué investigadores pertenecen al grupo Biología vegetal?” → el directorio
+  de metadatos devuelve todos los integrantes (hasta 30 en la respuesta) con su
+  enlace a CvLAC, en milisegundos y **sin llamar al modelo**.
+- “¿Qué proyectos tienen los investigadores del grupo Biología vegetal?” →
+  búsqueda vectorial **filtrada por `grupos`** y por la sección `proyectos`.
+- “¿Qué investigadores de Antioquia han trabajado en biodiversidad?” → filtro
+  por `departamentos` combinado con la búsqueda semántica.
+
+Los filtros usan los índices de payload de Qdrant, así que su coste no crece
+con el número de fragmentos.
+
+### Listados temáticos exhaustivos (sin LLM)
+
+“¿Qué investigadores trabajan en cambio climático?” no puede resolverse con el
+top-k vectorial: al crecer el corpus, autores relevantes quedan fuera de los
+500 candidatos. El sistema mantiene un **índice de evidencia léxica** (SQLite
+FTS5) con todos los fragmentos ya indexados. La consulta busca la frase exacta
+(“cambio climático”, sin depender de acentos) en todo el corpus, agrupa por
+autor y ordena por fuerza de la evidencia:
+
+1. artículos, proyectos, libros y capítulos (evidencia directa);
+2. otros productos y actividades de investigación;
+3. formación, experiencia y eventos (solo si no hay nada mejor).
+
+El resultado es un listado determinista, con enlace a cada hoja de vida, en
+milisegundos y **0 tokens**. El tope es de 60 autores en consultas generales
+(30 con extracto para afiliación + tema); si hay más, la respuesta indica
+cuántos quedaron fuera. Las frases que no aparecen en ninguna hoja, ni en sus
+sinónimos configurados, se rechazan con la respuesta canónica sin llamar al
+modelo.
+
+Se construye una vez por colección, sin re-embeber:
+
+```bash
+# Desde la raíz, con Qdrant en marcha
+python scripts/build_evidence_index.py --collection cvlac_real_1000
+```
+
+El archivo queda en `data/processed/evidence_<colección>.sqlite` y el backend
+lo detecta solo (o usa `EVIDENCE_INDEX_PATH`). El `Indexer` lo actualiza en la
+misma ingesta cuando el índice existe, así que añadir hojas nuevas no exige
+reconstruirlo. Referencia de escala: 16.700 fragmentos → 4,5 s y 42 MB;
+334.000 fragmentos → 6 min, 760 MB y consultas de 50–450 ms.
+
+### Nombres parciales o ambiguos (sin LLM)
+
+Si la consulta no contiene un nombre completo indexado, se comparan sus
+palabras con los nombres canónicos del CSV de metadatos:
+
+- una única coincidencia (“Carlos Alvarez”) se usa como filtro de autor;
+- varias coincidencias (“Ana Maria”) devuelven una lista de candidatos con su
+  enlace CvLAC para que el usuario elija, sin gastar generación;
+- sin coincidencias, se mantiene la búsqueda temática normal.
+
+El índice de nombres se construye una vez y no depende de Qdrant.
+
 ### Frontend
 
 Aplicación React 19 + TypeScript + Vite. Consume `/api/chat/stream` (SSE) y cae
@@ -203,21 +340,46 @@ npm run coverage
 El sistema es agnóstico al proveedor: `ILLMProvider` tiene dos adaptadores y la
 selección se hace por configuración, sin tocar dominio ni aplicación.
 
+**Proveedor activo de la validación y del producto: Groq.** El `.env` del
+proyecto fija `LLM_PROVIDER=groq` y `openai/gpt-oss-120b`; la corrida oficial
+no usa Gemini.
+
 ```bash
-# Gemini (por defecto)
+# Groq (proveedor activo)
+LLM_PROVIDER=groq
+GROQ_API_KEY=...
+# Opcional: segunda clave para relevo cuando se agota el cupo diario
+# GROQ_API_KEY2=...
+GROQ_MODEL=openai/gpt-oss-120b
+
+# Gemini (adaptador alternativo; no se usa en la corrida oficial)
 LLM_PROVIDER=gemini
 GOOGLE_API_KEY=...
 GEMINI_MODEL=gemini-3.8-flash
-
-# Groq (nivel gratuito con límite alto; útil para pruebas de usuario)
-LLM_PROVIDER=groq
-GROQ_API_KEY=...
-GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Solo se exige la API key del proveedor activo. El adaptador de Groq usa salida
-JSON validada con Pydantic y reintentos con retroceso exponencial que respetan
-el header `Retry-After`.
+Solo se exige la API key del proveedor activo. Si `LLM_PROVIDER` no se define,
+el valor por defecto del código es `gemini`; el stack de validación siempre lo
+sobrescribe con `groq`. El adaptador de Groq usa salida JSON validada con
+Pydantic y reintentos con retroceso exponencial que respetan el header
+`Retry-After`.
+
+**Relevo entre claves.** Con `GROQ_API_KEY2` definida, cuando la clave principal
+agota su cupo **diario** el adaptador la bloquea (según la pista del proveedor,
+entre 1 y 60 minutos), reintenta la misma petición con la alternativa y sigue
+usándola. Al liberarse el bloqueo vuelve a la principal. Un 429 por minuto no
+cambia de clave: se reintenta con espera fija. Si todas las claves están
+agotadas, la API responde 429 con `Retry-After` y las rutas deterministas
+(listados, conteos, enlaces, negativas) siguen disponibles sin cuota.
+
+`GROQ_KEY_STRATEGY` decide cómo se usan varias claves:
+
+- `balance` (por defecto y configuración validada): reparte las peticiones
+  entre las claves disponibles. Suma los límites por minuto, así que reduce la
+  latencia con usuarios concurrentes (P95 25,7 s → 11,6 s con 5 usuarios) sin
+  cambiar el total de consultas por día, que es la suma de ambos cupos.
+- `failover`: la principal hasta agotarla; la alternativa solo entra cuando
+  hace falta. Alarga el cupo diario en el tiempo.
 
 ### Optimización de tokens
 
@@ -233,12 +395,20 @@ parte del trabajo sin llamar al LLM:
   contexto final (`top_k_final`).
 - **Cortocircuito sin contexto**: si no se recupera nada, se devuelve una
   respuesta canónica sin gastar generación.
+- **Rutas deterministas (0 tokens)**: conteos, comparaciones, enlaces CvLAC,
+  integrantes de grupos/departamentos, desambiguación de nombres y listados
+  temáticos (índice de evidencia) se responden con datos, sin LLM.
+- **Negativas verificadas**: si la frase temática (y sus sinónimos) no aparece
+  en ninguna hoja, se rechaza con la respuesta canónica en milisegundos. Antes
+  se generaba una respuesta de ~4.200 tokens para rechazarla.
 - **Contabilidad de tokens**: `ChatResponse.usage` (y el evento `done` del
   streaming) reporta `prompt_tokens` y `completion_tokens` de cada respuesta.
 
 El LLM solo interviene para generar la respuesta final a partir del contexto
-recuperado. La medición del ahorro de tokens y de la paridad de calidad está en
-`docs/RESULTADOS_OPTIMIZACION.md`.
+recuperado. En la batería funcional de 45 casos (muestra de 1.000), 34 se
+resuelven con 0 tokens y el total consumido es ≈ 25.300. La medición del ahorro
+de tokens y de la paridad de calidad está en `docs/RESULTADOS_OPTIMIZACION.md`
+y en `docs/INFORME_AJUSTES_2026-11-27.md`.
 
 ## Calidad y pruebas
 
@@ -260,8 +430,22 @@ automáticamente si no está disponible. Los umbrales de calidad son los de
 
 ## Evaluación
 
-El harness mide recuperación, generación y desempeño sobre un corpus sintético
-de 50 investigadores y 40 casos (ver `docs/PLAN_VALIDACION.md`).
+El `docs/PLAN_VALIDACION.md` v2.0 define la validación del producto final:
+métricas de recuperación, generación, rendimiento, recursos, comportamiento
+funcional y experiencia de usuario, con umbrales mínimos y compuertas de
+aceptación. La evidencia de aceptación se toma sobre un conjunto independiente
+de la muestra de 1.000 usada para desarrollo.
+
+El harness `backend/evaluation/` mide recuperación, generación y desempeño sobre
+el corpus sintético de 50 investigadores y 40 casos. Para el corpus real ya
+están en el repositorio:
+
+- `scripts/validate_functional.py`: batería funcional de 45 casos contra la API.
+- `scripts/check_links.py`: valida HTTP y `cod_rh` de los enlaces CvLAC.
+- `scripts/load_test.py`: prueba de carga con usuarios concurrentes.
+
+La extensión del harness para leer casos reales (`--cases`, `--judge-only`) y
+el conjunto de aceptación B siguen especificados en el §9.2 y el §9.4 del plan.
 
 ```bash
 # Corrida completa (requiere cuota de la API del LLM)
@@ -294,11 +478,12 @@ Opciones: `--corpus`, `--output`, `--collection`, `--judge`, `--per-kind`,
 `--delay`, `--skip-index`. Los resultados se escriben en
 `data/processed/evaluation_results.csv`.
 
-> **Cuota de la API.** El nivel gratuito de `gemini-3.8-flash` permite ≈ 20
-> solicitudes por día y cada caso consume 2 (sin juez) o 3 (con juez). Para la
-> corrida completa de 40 casos se requiere una clave con facturación habilitada.
-> Como alternativa gratuita, Groq ofrece ~1000 solicitudes/día y 8000
-> tokens/minuto para `openai/gpt-oss-120b`; con `--delay` se evita el error 429.
+> **Cuota de la API.** El proveedor activo es Groq: el nivel gratuito de
+> `openai/gpt-oss-120b` ofrece ≈ 1.000 solicitudes/día y 8.000 tokens/minuto;
+> con `--delay` se evita el error 429 y el límite diario (TPD) se reporta sin
+> reintentar. El nivel gratuito de `gemini-3.8-flash` (≈ 20 solicitudes/día) solo
+> aplica si se cambia de adaptador; cada caso consume 2 llamadas (sin juez) o 3
+> (con juez).
 
 ## Datos
 

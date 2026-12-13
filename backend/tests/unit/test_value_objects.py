@@ -1,7 +1,6 @@
 """Unit tests for the domain value objects."""
 
 import pytest
-
 from app.domain.value_objects.cvlac_url import CvLACUrl
 from app.domain.value_objects.message_role import MessageRole
 from app.domain.value_objects.query_analysis import QueryAnalysis

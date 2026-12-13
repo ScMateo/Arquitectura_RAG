@@ -7,6 +7,7 @@ resolved through reciprocal rank fusion (RRF) computed server-side. Without a
 sparse encoder it falls back to dense-only search.
 """
 
+import logging
 import uuid
 from collections.abc import Sequence
 from typing import Any
@@ -17,6 +18,8 @@ from ...domain.entities.chunk import Chunk
 from ...domain.interfaces.sparse_encoder import ISparseEncoder
 from ...domain.value_objects.cvlac_url import CvLACUrl
 from ...domain.value_objects.section import Section
+
+logger = logging.getLogger(__name__)
 
 _DENSE = "dense"
 _SPARSE = "sparse"
@@ -77,8 +80,9 @@ class QdrantAdapter:
         authors: Sequence[str] | None = None,
         section: Section | None = None,
         top_k: int = 20,
+        affiliations: Sequence[str] | None = None,
     ) -> list[Chunk]:
-        query_filter = self._build_filter(authors, section)
+        query_filter = self._build_filter(authors, section, affiliations)
         if self._sparse_encoder is None:
             response = self._client.query_points(
                 collection_name=self._collection,
@@ -98,11 +102,32 @@ class QdrantAdapter:
     def list_authors(self) -> list[str]:
         """Devuelve los nombres de autor distintos indexados.
 
-        Usa scroll (sin índice de payload requerido) y queda cacheado por la
-        capa de composición, por lo que se paga una sola vez por proceso.
+        Usa la API de facetas sobre el índice de payload ``author``: el coste
+        lo resuelve Qdrant y no requiere recorrer millones de puntos. Si el
+        servidor no soporta facetas, cae a scroll como último recurso.
         """
         if not self._client.collection_exists(self._collection):
             return []
+        try:
+            response = self._client.facet(
+                collection_name=self._collection,
+                key="author",
+                limit=10000,
+                exact=True,
+            )
+        except Exception:  # noqa: BLE001 - compatibilidad con servidores antiguos
+            logger.warning("Facet no disponible; usando scroll para list_authors")
+            return self._scroll_authors()
+        if len(response.hits) >= 10000:
+            logger.warning(
+                "list_authors alcanzó el tope de facetas (10000); usa el CSV de "
+                "metadatos para el corpus completo"
+            )
+        return sorted(
+            {str(hit.value) for hit in response.hits if hit.value}
+        )
+
+    def _scroll_authors(self) -> list[str]:
         authors: set[str] = set()
         offset: Any = None
         while True:
@@ -216,8 +241,9 @@ class QdrantAdapter:
         self,
         authors: Sequence[str] | None,
         section: Section | None,
+        affiliations: Sequence[str] | None = None,
     ) -> models.Filter | None:
-        conditions: list[models.FieldCondition] = []
+        conditions: list[Any] = []
         if authors:
             names = list(authors)
             match = (
@@ -229,6 +255,22 @@ class QdrantAdapter:
         if section:
             conditions.append(
                 models.FieldCondition(key="section", match=models.MatchValue(value=section.value))
+            )
+        if affiliations:
+            # Un investigador puede tener varias afiliaciones: basta con que
+            # coincida el departamento o el grupo (OR entre ambos campos).
+            names = list(affiliations)
+            conditions.append(
+                models.Filter(
+                    should=[
+                        models.FieldCondition(
+                            key="departamentos", match=models.MatchAny(any=names)
+                        ),
+                        models.FieldCondition(
+                            key="grupos", match=models.MatchAny(any=names)
+                        ),
+                    ]
+                )
             )
         if not conditions:
             return None

@@ -81,8 +81,8 @@ investigadores y solo cambia el formato (lista vs. tabla).
   razonamiento y la respuesta queda vacía). Para minimizar tokens en producción
   conviene evaluar un modelo **sin razonamiento** (p. ej. `qwen/qwen3.8-27b`) o
   desactivar el razonamiento si el proveedor lo permite.
-- La corrida oficial de la tesis sigue fijada a `gemini-3.8-flash`; estas cifras
-  son preliminares y de validación funcional.
+- La corrida oficial de la tesis usa el proveedor activo Groq (`openai/gpt-oss-120b`);
+  estas cifras son preliminares y de validación funcional.
 - El corpus sintético asigna el tema "salud pública" por presencia del término
   en el texto, incluido el **nombre de revista** ("Revista de Salud Pública"),
   lo que infla los autores relevantes de las consultas relacionales y penaliza

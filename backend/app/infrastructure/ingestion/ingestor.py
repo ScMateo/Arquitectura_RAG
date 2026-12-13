@@ -5,7 +5,7 @@ Reads a CSV conforming to the data contract and produces the chunks to index.
 
 import csv
 import re
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 
 from ...domain.entities.chunk import Chunk
 
@@ -42,13 +42,17 @@ class CsvIngestor:
 
     def ingest(self, csv_path: str) -> Sequence[Chunk]:
         chunks: list[Chunk] = []
+        for _, row_chunks in self.ingest_rows(csv_path):
+            chunks.extend(row_chunks)
+        return chunks
 
+    def ingest_rows(self, csv_path: str) -> Iterator[tuple[str, Sequence[Chunk]]]:
+        """Procesa el CSV fila a fila y libera cada fila tras entregarla."""
         with open(csv_path, encoding="utf-8") as file:
             reader = csv.DictReader(file, delimiter="|")
             for row in reader:
-                chunks.extend(self._process_row(row))
-
-        return chunks
+                url = CvLACUrl((row.get("url_cvlac") or "").strip())
+                yield url.researcher_id, self._process_row(row)
 
     def _process_row(self, row: dict[str, str]) -> list[Chunk]:
         url = CvLACUrl((row.get("url_cvlac") or "").strip())

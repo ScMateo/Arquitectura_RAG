@@ -2,9 +2,14 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from ...domain.value_objects.token_usage import TokenUsage
+
+# Una consulta CvLAC normal no llega a 2.000 caracteres. El límite evita que una
+# sola petición sature el prompt, el proveedor o la memoria del servidor.
+_MAX_MESSAGE_LENGTH = 2000
+_MAX_SESSION_ID_LENGTH = 64
 
 
 class SourceDTO(BaseModel):
@@ -32,8 +37,20 @@ class SourceDTO(BaseModel):
 class ChatRequest(BaseModel):
     """Petición de chat."""
 
-    message: str
-    session_id: str | None = None
+    message: str = Field(min_length=1, max_length=_MAX_MESSAGE_LENGTH)
+    session_id: str | None = Field(
+        default=None,
+        max_length=_MAX_SESSION_ID_LENGTH,
+        pattern=r"^[A-Za-z0-9_.:-]+$",
+    )
+
+    @field_validator("message")
+    @classmethod
+    def _reject_blank_message(cls, value: str) -> str:
+        """Rechaza mensajes vacíos o compuestos solo por espacios."""
+        if not value.strip():
+            raise ValueError("El mensaje no puede estar vacío.")
+        return value.strip()
 
 
 class ChatResponse(BaseModel):

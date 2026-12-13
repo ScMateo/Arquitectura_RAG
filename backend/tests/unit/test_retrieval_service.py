@@ -2,9 +2,10 @@
 
 from app.application.services.retrieval_service import RetrievalService
 from app.domain.value_objects.query_analysis import QueryAnalysis
-from app.domain.value_objects.section import Section
 from app.domain.value_objects.query_type import QueryType
+from app.domain.value_objects.section import Section
 from app.infrastructure.reranking.weighted_reranker import WeightedReranker
+
 from tests.helpers import (
     FakeEmbeddingProvider,
     FakeQueryAnalyzer,
@@ -67,6 +68,42 @@ def test_retrieve_applies_author_filter_for_specific_query() -> None:
 
     assert store.last_search is not None
     assert store.last_search["authors"] == ("Juan Perez",)
+
+
+def test_retrieve_accepts_a_precomputed_analysis() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(query_type=QueryType.GENERAL)
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+    resolved = QueryAnalysis(
+        query_type=QueryType.SPECIFIC,
+        researcher_names=("Carlos Andres Alvarez Ocampo",),
+    )
+
+    service.retrieve("carlos alvarez", resolved)
+
+    assert store.last_search is not None
+    assert store.last_search["authors"] == ("Carlos Andres Alvarez Ocampo",)
+    assert analyzer.seen == []
+
+
+def test_retrieve_passes_detected_affiliations_to_the_store() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.GENERAL,
+            affiliations=("ANTIOQUIA", "Biología vegetal"),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("proyectos en antioquia del grupo biologia vegetal")
+
+    assert store.last_search is not None
+    assert store.last_search["affiliations"] == ("ANTIOQUIA", "Biología vegetal")
 
 
 def test_retrieve_prioritizes_requested_section_for_specific_query() -> None:
@@ -158,6 +195,24 @@ def test_retrieve_does_not_filter_section_for_general_query() -> None:
     assert store.last_search["section"] is None
 
 
+def test_retrieve_filters_section_for_affiliation_query() -> None:
+    normalizer = _SpyNormalizer()
+    analyzer = FakeQueryAnalyzer(
+        analysis=QueryAnalysis(
+            query_type=QueryType.GENERAL,
+            sections=(Section.PROYECTOS,),
+            affiliations=("Biología vegetal",),
+        )
+    )
+    store = FakeVectorStore(results=[make_chunk()])
+    service = _build_service(normalizer, analyzer, store)
+
+    service.retrieve("proyectos del grupo biologia vegetal")
+
+    assert store.last_search is not None
+    assert store.last_search["section"] is Section.PROYECTOS
+
+
 def test_has_distinctive_terms_detects_topic_words() -> None:
     normalizer = _SpyNormalizer()
     service = _build_service(normalizer, FakeQueryAnalyzer(), FakeVectorStore())
@@ -214,6 +269,7 @@ def test_retrieve_searches_per_topic_for_multi_topic_query() -> None:
             authors: tuple[str, ...] | None = None,
             section: Section | None = None,
             top_k: int = 20,
+            affiliations: tuple[str, ...] | None = None,
         ) -> list[object]:
             self.queries.append(query_text)
             if query_text == "tema a":

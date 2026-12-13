@@ -13,6 +13,11 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from ...core.exceptions import LLMQuotaError, LLMUnavailableError
+from ...domain.value_objects.llm_response import (
+    LLMResponse,
+    LLMStream,
+    stream_from_factory,
+)
 from ...domain.value_objects.query_analysis import QueryAnalysis
 from ...domain.value_objects.query_type import QueryType
 from ...domain.value_objects.token_usage import TokenUsage
@@ -45,7 +50,6 @@ class GeminiAdapter:
         self._analysis_temperature = analysis_temperature
         self._generation_temperature = generation_temperature
         self._max_output_tokens = max_output_tokens
-        self._last_usage = TokenUsage()
 
     def analyze_query(self, query: str) -> QueryAnalysis:
         prompt = (
@@ -79,8 +83,11 @@ class GeminiAdapter:
             researcher_names=tuple(result.researcher_names),
         )
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, prompt: str) -> LLMResponse:
+        usage = TokenUsage()
+
         def request_generation() -> str:
+            nonlocal usage
             response = self._client.models.generate_content(
                 model=self._model,
                 contents=prompt,
@@ -89,37 +96,45 @@ class GeminiAdapter:
                     max_output_tokens=self._max_output_tokens,
                 ),
             )
-            self._record_usage(getattr(response, "usage_metadata", None))
+            recorded = self._usage_from(getattr(response, "usage_metadata", None))
+            if recorded is not None:
+                usage = recorded
             if response.text is None:
                 raise RuntimeError("El modelo no devolvió respuesta.")
             return response.text
 
-        return self._retry(request_generation)
+        return LLMResponse(text=self._retry(request_generation), usage=usage)
 
-    def stream(self, prompt: str) -> Iterator[str]:
-        for chunk in self._client.models.generate_content_stream(
-            model=self._model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=self._generation_temperature,
-                max_output_tokens=self._max_output_tokens,
-            ),
-        ):
-            self._record_usage(getattr(chunk, "usage_metadata", None))
-            if chunk.text:
-                yield chunk.text
+    def stream(self, prompt: str) -> LLMStream:
+        def deltas(handle: LLMStream) -> Iterator[str]:
+            usage = TokenUsage()
+            for chunk in self._client.models.generate_content_stream(
+                model=self._model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=self._generation_temperature,
+                    max_output_tokens=self._max_output_tokens,
+                ),
+            ):
+                recorded = self._usage_from(getattr(chunk, "usage_metadata", None))
+                if recorded is not None:
+                    usage = recorded
+                if chunk.text:
+                    yield chunk.text
+            handle.usage = usage
 
-    def usage(self) -> TokenUsage:
-        """Consumo de tokens de la última llamada de generación."""
-        return self._last_usage
+        return stream_from_factory(deltas)
 
-    def _record_usage(self, usage_metadata: Any) -> None:
-        """Actualiza el contador de tokens a partir de `usage_metadata` de Gemini."""
+    @staticmethod
+    def _usage_from(usage_metadata: Any) -> TokenUsage | None:
+        """Convierte `usage_metadata` de Gemini en un ``TokenUsage``."""
         if usage_metadata is None:
-            return
-        self._last_usage = TokenUsage(
+            return None
+        return TokenUsage(
             prompt_tokens=int(getattr(usage_metadata, "prompt_token_count", 0) or 0),
-            completion_tokens=int(getattr(usage_metadata, "candidates_token_count", 0) or 0),
+            completion_tokens=int(
+                getattr(usage_metadata, "candidates_token_count", 0) or 0
+            ),
         )
 
     def _retry(

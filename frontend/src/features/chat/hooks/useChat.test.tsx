@@ -58,6 +58,21 @@ describe("useChat", () => {
     expect(onPersist).toHaveBeenCalled();
   });
 
+  it("replaces the streamed text with the aligned answer from done", async () => {
+    streamChatMock.mockImplementation(async (_request, onEvent) => {
+      onEvent({ type: "token", content: "El segundo dato 【2】." });
+      onEvent({ type: "sources", sources: [source] });
+      onEvent({ type: "done", content: "El segundo dato [1].", usage: null });
+    });
+
+    const { result } = renderChat();
+    await act(async () => {
+      await result.current.send("Pregunta");
+    });
+
+    expect(result.current.messages[1].content).toBe("El segundo dato [1].");
+  });
+
   it("uses the draft and clears it after sending", async () => {
     streamChatMock.mockResolvedValue(undefined);
     const { result } = renderChat();
@@ -106,8 +121,12 @@ describe("useChat", () => {
   });
 
   it("explains the provider quota error when the status is 429", async () => {
-    streamChatMock.mockRejectedValue(new ChatApiError("demasiadas solicitudes", 429));
-    sendChatMock.mockRejectedValue(new ChatApiError("demasiadas solicitudes", 429));
+    streamChatMock.mockRejectedValue(
+      new ChatApiError("El servicio respondió con estado 429.", 429),
+    );
+    sendChatMock.mockRejectedValue(
+      new ChatApiError("El servicio respondió con estado 429.", 429),
+    );
 
     const { result, onNotice } = renderChat();
     await act(async () => {
@@ -119,6 +138,21 @@ describe("useChat", () => {
       "Se alcanzó el límite de consultas del proveedor. Espera un momento e inténtalo de nuevo.",
       "error",
     );
+  });
+
+  it("surfaces the daily quota detail from the backend", async () => {
+    const detail =
+      "Se agotó el límite diario del proveedor del modelo. Podrás volver a consultar cuando la cuota se renueve.";
+    streamChatMock.mockRejectedValue(new ChatApiError(detail, 429));
+    sendChatMock.mockRejectedValue(new ChatApiError(detail, 429));
+
+    const { result, onNotice } = renderChat();
+    await act(async () => {
+      await result.current.send("Pregunta");
+    });
+
+    expect(result.current.messages[1].status).toBe("error");
+    expect(onNotice).toHaveBeenCalledWith(detail, "error");
   });
 
   it("does not report sources when the stream reports insufficiency", async () => {

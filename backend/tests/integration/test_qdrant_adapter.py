@@ -7,12 +7,12 @@ Uses deterministic fake vectors, so the embedding model is not required.
 import uuid
 
 import pytest
-from qdrant_client import QdrantClient
-
 from app.core.config import get_settings
 from app.domain.value_objects.section import Section
 from app.infrastructure.embeddings import Bm25SparseEncoder
 from app.infrastructure.vectorstore.qdrant_adapter import QdrantAdapter
+from qdrant_client import QdrantClient
+
 from tests.helpers import make_chunk
 
 pytestmark = pytest.mark.integration

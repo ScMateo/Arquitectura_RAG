@@ -30,10 +30,15 @@ data/processed/chroma.sqlite3
 data/processed/db_index/
 db_index/
 *.sqlite3
+# Índice de evidencia FTS5 (artefacto generado, ~42 MB con 1.000 hojas)
+data/processed/*.sqlite
+data/processed/*.sqlite-wal
+data/processed/*.sqlite-shm
 
 # Artefactos generados por el harness de evaluación (corpus y resultados)
 data/processed/*.csv
 data/processed/*.log
+data/processed/*.checkpoint.json
 
 # Frontend
 frontend/node_modules/

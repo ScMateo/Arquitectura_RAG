@@ -1,0 +1,186 @@
+[
+  {
+    "id": "K03",
+    "query": "¿Cuántos libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "answer": "Olga Lucia Bejarano Bejarano tiene 11 libros registrados [1] según su hoja de vida.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "sufficient": true,
+    "elapsed": 0.167
+  },
+  {
+    "id": "P09",
+    "query": "¿Qué libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "answer": "- **Los proyectos pedagógicos y la lengua escrita en la educación bilingüe y bicultural para sordos** – Colombia, 2007 [1]  \n- **Integración Escolar de Sordos, usuarios de la lengua de señas colombiana LSC** – Colombia, 2004 [3]  \n- **Orientaciones pedagógicas para la atención y la promoción de la inclusión de niñas y niños menores de seis años con discapacidad auditiva** – Colombia, 2007 [3]  \n- **Intergación Escolar De Sordos Usuarios De La Lengua De Señas Colombiana En Colegios Distritales** – Colombia, 2006 [1]  \n- **Educación Bilingüe Para Sordos – Etapa Escolar – Orientaciones Pedagógicas** – Colombia, 2005 [2]  \n- **¿Hacia dónde va la evaluación? Aportes conceptuales para pensar y transformar las prácticas de evaluación** – Colombia, 2017 [2]  \n- **Educar para el Diálogo crítico y la inclusión: Estrategias pedagógicas para la práctica docente** – Colombia, 2018 [2]  \n- **El desafío de ir juntos... una experiencia de acompañamiento pedagógico para el reconocimiento del saber del maestro, Tomo 1** – Colombia, 2018 [3]  \n- **Tejiendo saberes que emancipan y transforman la escuela** – Colombia, 2020 [1]  \n- **Tejiendo saberes que transforman y emancipan la escuela. Una experiencia de sistematización con maestras y maestros** – Colombia, 2020 [1]  \n- **Propuestas de lineamientos de formación de maestros en el contexto de los procesos educativos a poblaciones con limitaciones o con capacidades excepcionales** – Colombia, 1997 [2]  \n- **Otro libro publicado (título no especificado)** – Colombia, año no indicado [2]  ",
+    "usage": {
+      "prompt_tokens": 1678,
+      "completion_tokens": 439
+    },
+    "sources": 3,
+    "sufficient": true,
+    "elapsed": 1.711
+  },
+  {
+    "id": "C03",
+    "query": "¿Quién ha realizado más proyectos, Elena Stashenko o Raúl Castro Rodríguez?",
+    "answer": "Según las hojas de vida completas: Raúl Castro Rodríguez tiene 52 proyectos registrados [1]; Elena Stashenko tiene 68 proyectos registrados [2]. Por tanto, Elena Stashenko tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 0.032
+  },
+  {
+    "id": "C04",
+    "query": "¿Quién ha realizado más proyectos, Orlando Londoño Betancourt o Liliana Marcela Moreno Turriago?",
+    "answer": "Según las hojas de vida completas: Liliana Marcela Moreno Turriago tiene 29 proyectos registrados [1]; Orlando LONDOÑO BETANCOURT tiene 45 proyectos registrados [2]. Por tanto, Orlando LONDOÑO BETANCOURT tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 0.018
+  },
+  {
+    "id": "C05",
+    "query": "¿Quién ha publicado más libros, Olga Lucia Bejarano Bejarano o Jorge Mendoza García?",
+    "answer": "Según las hojas de vida completas: Olga Lucia Bejarano Bejarano tiene 11 libros registrados [1]; Jorge Mendoza García tiene 9 libros registrados [2]. Por tanto, Olga Lucia Bejarano Bejarano tiene más [1].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 0.077
+  },
+  {
+    "id": "C06",
+    "query": "¿Quién ha publicado más libros, Carlos Iván García Suárez o Sandra Milena Delgado García?",
+    "answer": "Según las hojas de vida completas: Sandra Milena Delgado García tiene 7 libros registrados [1]; Carlos Iván García Suárez tiene 15 libros registrados [2]. Por tanto, Carlos Iván García Suárez tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 0.082
+  },
+  {
+    "id": "F01",
+    "query": "Dame el enlace de la hoja de vida de Elena Stashenko.",
+    "answer": "La hoja de vida de Elena Stashenko está en: https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000009962",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "sufficient": true,
+    "elapsed": 0.014
+  },
+  {
+    "id": "F02",
+    "query": "Dame el enlace de la hoja de vida de Olena Klimenko Klimenko.",
+    "answer": "La hoja de vida de Olena Klimenko Klimenko está en: https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000757896",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "sufficient": true,
+    "elapsed": 0.035
+  },
+  {
+    "id": "P05",
+    "query": "¿Qué formación complementaria tiene Tannia Alvarez Meneses?",
+    "answer": "**Investigador:** Tannia Alvarez Meneses  \n**Sección:** formación_complementaria  \n\n- “CAPITAL SOCIAL Y DESARROLLO EN LA UNIVERSIDAD : Estrategias de responsabilidad social Universitaria Abrilde2008 - Juliode 2008 Cursos de corta duración Universidad Pedagógica y Tecnológica de Colombia - sede seccional Duitama ENCUENTRO ACADÉMICO: ENSEÑANZA UNIVERSITARIA: PROSPECTIVA Y ENFOQUES Juliode2014 - Juliode 2014 Cursos de corta duración Ministerio De Educación Nacional - Mineducación CURSO DE TUTORÍA EN AMBIENTES VIRTUALES DE APRENDIZAJE Mayode2007 - Agostode 2007” [1]  \n\n- “Cursos de corta duración Instituto Geografico Agustin Codazzi Teoría geográfica Agostode2014 - Octubrede 2014 Cursos de corta duración UNIVERSIDAD AUTONOMA DE BUCARAMANGA CAPACITACIÓN EN NORMA DE LA COMPETENCIA LABORAL EN LA MESA SECTORIAL TURISMO Noviembrede2009 - Noviembrede 2009 Cursos de corta duración Instituto Geografico Agustin Codazzi Curso de fundamentos en sistemas de información geográfica Juliode2015 - Agostode 2015 Cursos de corta duración COLEGIO MAYOR NUESTRA SEÑORA DEL ROSARIO Diplomado Escuela de Consultores Juniode2010 - Septiembrede 2010 Cursos de corta duración Instituto Geografico Agustin Codazzi Escuelas de pensamiento geográfico Septiembrede2014 - Septiembrede 2014 Cursos de corta duración Instituto Geografico Agustin Codazzi Fundamentos epistemológicos de geográfia economica Octubrede2014 - Octubrede 2014 Cursos de corta duración Instituto Geografico Agustin Codazzi Fundamentos de geográfica humana: turismo y cultura Agostode2014 - Septiembrede 2014 Cursos de corta duración UNIVERSIDAD AUTONOMA DE BUCARAMANGA DIPLOMADO EN INVESTIGACIÓN EN CIENCIAS ECONÓMICAS Febrerode2007 - Marzode 2007 Cursos de corta duración Organizacion De Estados Americanos (Oea) ¿COMO ENSEÑAR ÉTICA.” [2]",
+    "usage": {
+      "prompt_tokens": 887,
+      "completion_tokens": 501
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 1.544
+  },
+  {
+    "id": "A03",
+    "query": "¿Quiénes integran el grupo GAIA?",
+    "answer": "La afiliación «GAIA» reúne 7 investigadores: Daniel Marín Vélez, Erica Ramírez López, Ludy Yanith Pineda Alarcón, LUIS FERNANDO VÁSQUEZ BEDOYA, Marìa Carolina García CHAVES, Paola Andrea Burgos Arroyo, Sandra Liliana Aristizábal Duque.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 7,
+    "sufficient": true,
+    "elapsed": 0.039
+  },
+  {
+    "id": "R06",
+    "query": "¿Qué integrantes del grupo Ciencias de la Salud Humboldt han trabajado en educación?",
+    "answer": "En Ciencias de la Salud Humboldt, los investigadores con evidencia de educación son:\n- Martha Beatriz Mora Castro (proyectos): Fuimos un proyecto de intervención social en salud, comprometido con el fortalecimiento de programas de Salud Sexual y Reproductiva (SSR) en instituciones educativas, brindando herramientas basadas en el desarrollo de ha [1]\n- Maria Camila Naranjo Rincon (proyectos): Tipo de proyecto: Investigación y desarrollo SASER Inicio: Septiembre 2016 Fin: Diciembre 2016 Duración Resumen La temática en salud sexual y reproductiva se enfoca en el bienestar tanto físico como mental y social de lo [2]\n- Lina Maria Echeverry Pineda (asesorias): En: Colombia, ,2016, 3 meses p.0 Areas: Ciencias Médicas y de la Salud -- Ciencias de la Salud -- Enfermería, Producción técnica - Consultoría Científico Tecnológica e Informe Técnico - Servicios de Proyectos de I+D+I LI [3]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 3,
+    "sufficient": true,
+    "elapsed": 0.172
+  },
+  {
+    "id": "G01",
+    "query": "¿Qué investigadores trabajan en biodiversidad?",
+    "answer": "- **María Carolina García CHAVES** – Sección *proyectos*: su proyecto “Diversidad bacteriana en sistemas amazónicos…” aborda la diversidad microbiana y menciona la megadiversidad biológica de Colombia [1].\n\n- **Fabio García Cossio** – Sección *experiencia_profesional*: desempeña cargos como Coordinador Línea Biodiversidad Nativa y Director del Herbario Chocó, entre otras actividades vinculadas a la biodiversidad [2].\n\n- **Marcela Núñez Avellaneda** – Sección *capitulos_libro*: varios capítulos tratan la “Conservación de la biodiversidad” y la “Biodiversidad acuática amazónica” [4].\n\n- **Bibiana Gómez Valencia** – Sección *capitulos_libro*: sus capítulos se centran en la “Conservación de la biodiversidad” y en indicadores para ciudades biodiversas [5].\n\n- **José Fernando González Maya** – Sección *trabajos_dirigidos*: dirige trabajos en áreas de “Conservación de la biodiversidad” y ecología [6].\n\n- **Victoria Eugenia González Ceballos** – Sección *evento_cientifico*: organizó el “Día de la Biodiversidad” y el congreso nacional de ciencias biológicas, ambos enfocados en la biodiversidad [7].\n\n- **Amalfy Anacona Chicangana** – Sección *proyectos*: su proyecto “Fortalecimiento del Centro de Estudios e Investigaciones en Bosques, Biodiversidad y Servicios Ecosistémicos…” está orientado a la biodiversidad de bosques [3].",
+    "usage": {
+      "prompt_tokens": 3953,
+      "completion_tokens": 476
+    },
+    "sources": 7,
+    "sufficient": true,
+    "elapsed": 1.93
+  },
+  {
+    "id": "G04",
+    "query": "¿Qué investigadores trabajan en aprendizaje automático?",
+    "answer": "- **Marco Javier Suarez Barón** – Sección *proyectos*: proyecto titulado *“APLICACIÓN DE APRENDIZAJE DE MÁQUINA EN AGRICULTURA DE PRECISIÓN PARA EL APOYO A LA DETECCIÓN DE LA ENFERMEDAD DE LA GOTA EN CULTIVO DE PAPA”* [1].\n\n- **Paola Andrea Otero Cano** – Sección *artículos*: artículo titulado *“TIC para la educación: sistema adaptativo basado en mecanismos de aprendizaje automático para la apropiación de tecnologías en estudiantes de educación media”* [2].",
+    "usage": {
+      "prompt_tokens": 3577,
+      "completion_tokens": 227
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 4.336
+  },
+  {
+    "id": "S01",
+    "query": "Resume la trayectoria de Elena Stashenko.",
+    "answer": "Elena Stashenko es investigadora colombiana con categoría de Investigador Emérito (IE) de vigencia vitalicia, reconocida como par evaluador por Minciencias[1]. En la sección de artículos de su hoja de vida se registran publicaciones en revistas especializadas, entre las que destacan:\n\n- “Chemical composition of the Lippia origanoides essential oils and their antigenotoxicity against bleomycin‑induced DNA damage” (2010)[2].  \n- “Actividad antimicobacteriana de terpenos” (2010)[2].  \n- “Transplacental nutrient transfer during gestation in the Andean lizard Mabuya sp. (Squamata, Scincidae)” (2009)[2].  \n- “Composición y capacidad antioxidante in‑vitro de aceites esenciales ricos en Timol, Carvacrol, trans‑Anetol o Estragol” (2011)[2].\n\nSegún los datos verificados, su producción total incluye 314 artículos, 68 proyectos y 9 libros.",
+    "usage": {
+      "prompt_tokens": 971,
+      "completion_tokens": 253
+    },
+    "sources": 2,
+    "sufficient": true,
+    "elapsed": 4.258
+  },
+  {
+    "id": "M01",
+    "query": "¿Cuántos artículos tiene Elena Stashenko? / ¿Y Olena Klimenko?",
+    "answer_first": "Elena Stashenko tiene 314 artículos registrados [1] según su hoja de vida.",
+    "answer_second": "Olena Klimenko Klimenko tiene 126 artículos registrados [1] según su hoja de vida.",
+    "usage_first": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "usage_second": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed_first": 0.03,
+    "elapsed_second": 0.032
+  }
+]

@@ -126,6 +126,23 @@ describe("sendChat", () => {
     });
   });
 
+  it("uses the backend detail for error responses", async () => {
+    mockFetch(
+      new Response(
+        JSON.stringify({
+          detail: "Se agotó el límite diario del proveedor del modelo.",
+        }),
+        { status: 429, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    await expect(sendChat({ message: "pregunta" })).rejects.toMatchObject({
+      name: "ChatApiError",
+      status: 429,
+      message: "Se agotó el límite diario del proveedor del modelo.",
+    });
+  });
+
   it("wraps network failures", async () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError("network"));
     vi.stubGlobal("fetch", fetchMock);

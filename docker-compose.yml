@@ -24,12 +24,15 @@ services:
       - .env
     environment:
       QDRANT_URL: http://qdrant:6333
-      # Muestra real de 100 hojas de vida. Cambiar a cvlac_researchers cuando
-      # el corpus completo esté indexado.
-      QDRANT_COLLECTION: cvlac_real_sample
+      # Muestra validada de 1.000 hojas. Para el corpus completo:
+      # QDRANT_COLLECTION=cvlac_researchers y el CSV de metadatos correspondiente.
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-cvlac_real_1000}
       # Metadatos opcionales; si el CSV no existe, la API arranca sin ellos.
-      CVLAC_METADATA_CSV: /app/data/processed/real_sample_100_metadata.csv
+      CVLAC_METADATA_CSV: ${CVLAC_METADATA_CSV:-/app/data/processed/real_sample_1000_metadata.csv}
       HF_HOME: /models
+      # Descarga/carga el modelo antes de aceptar tráfico: el primer arranque
+      # puede tardar varios minutos y no debe agotar el timeout de la consulta.
+      EMBEDDING_WARMUP: "true"
     ports:
       - "8000:8000"
     volumes:
@@ -49,13 +52,15 @@ services:
         ]
       interval: 20s
       timeout: 5s
-      retries: 30
-      start_period: 300s
+      retries: 90
+      start_period: 60s
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_CORPUS_LABEL: ${VITE_CORPUS_LABEL:-Corpus CvLAC}
     container_name: cvlac_frontend
     ports:
       - "${FRONTEND_PORT:-8081}:80"

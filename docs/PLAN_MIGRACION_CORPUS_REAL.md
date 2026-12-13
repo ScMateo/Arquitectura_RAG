@@ -27,7 +27,7 @@ Los valores de esta sección se obtuvieron midiendo el corpus real con el pipeli
 | Verificación | Resultado |
 |---|---|
 | Columnas del lote | 23, en el orden del contrato (`identificacion`, `url_cvlac`, ... `par_evaluador`) |
-| Separador / cita / codificación | `\|`, `QUOTE_ALL`, UTF-8 (el lote sin BOM; el CSV de metadatos sí lo trae) |
+| Separador / cita / codificación | Pipe como separador, `QUOTE_ALL`, UTF-8 (el lote sin BOM; el CSV de metadatos sí lo trae) |
 | Filas del lote | 17.030 (`investigadores_lote.csv`, 356 MB) |
 | Filas del CSV de metadatos | 17.844 (`investigadores.csv`: `departamento`, `grupo_investigacion`, `nombre_persona`, `enlace_cvlac`) |
 | `grupos_investigacion.csv` | 402 líneas |
@@ -75,7 +75,7 @@ El `url_cvlac` de ambos archivos contiene el parámetro `cod_rh`, que es el iden
 | Huérfanos (sin correspondencia) | 0 en ambos sentidos |
 | Investigadores con >1 departamento | 225 |
 | Investigadores con >1 grupo | 746 |
-| Nombres repetidos (homónimos) | 748 nombres → 1.565 filas |
+| Nombres en más de una fila (multi-afiliación) | 751 nombres → 1.571 filas; 6 homónimos exactos y 10 operativos (nombre normalizado) con distinto `cod_rh` |
 | Departamentos distintos | 26 (CUNDINAMARCA 1.326, BOYACA 1.173, ANTIOQUIA 978, ...) |
 
 **Conclusiones:**
@@ -148,11 +148,11 @@ Cada fase es un incremento verificable. El orden respeta dependencias: los metad
 
 **Objetivo:** validar el pipeline completo sobre texto real antes de invertir en el corpus completo.
 
-- Construir una muestra **estratificada** (por departamento y por productividad, no las primeras N filas): 400 investigadores (~8.300 fragmentos, ≈ 1,7 h de embedding en CPU).
-- Indexarla en una colección aparte `cvlac_real_sample` (no toca `cvlac_eval`).
+- Construir una muestra **estratificada** (por departamento y por productividad, no las primeras N filas): 500 investigadores (~8.600 fragmentos, ≈ 72 min de embedding en CPU). La muestra de 500 ya está construida e indexada.
+- Indexarla en una colección aparte `cvlac_real_500` (no toca `cvlac_eval`).
 - Verificar: nombres, URLs, distribución de secciones, y 10–15 preguntas reales de punta a punta.
 
-**Herramientas:** script de muestreo en Python (`csv` + `re`), `scripts/index.py`, `QDRANT_COLLECTION=cvlac_real_sample`.
+**Herramientas:** `scripts/sample_corpus.py`, `scripts/index.py`, `QDRANT_COLLECTION=cvlac_real_500`.
 
 **Pruebas:** las 20 consultas de prueba sobre la muestra + revisión manual de fuentes (HU-03, HU-10).
 
@@ -160,7 +160,7 @@ Cada fase es un incremento verificable. El orden respeta dependencias: los metad
 
 **Mapeo:** HU-04, HU-05, HU-10.
 
-**Salida:** CSV de la muestra + colección `cvlac_real_sample` + informe de hallazgos (no `INFORME_RESULTADOS.md`).
+**Salida:** CSV de la muestra + colección `cvlac_real_500` + informe de hallazgos (no `INFORME_RESULTADOS.md`).
 
 ### Fase 1 — Metadatos e índice de nombres (backend, base)
 
@@ -261,12 +261,12 @@ Cada fase es un incremento verificable. El orden respeta dependencias: los metad
 
 **Objetivo:** demostrar que el sistema con el corpus real alcanza los umbrales de `docs/PLAN_VALIDACION.md`.
 
-- Construir un **conjunto de evaluación real** (40 casos, estratificado por tipo: puntuales, generales, relacionales, comparativas, negativas) con *ground truth* derivado del corpus real.
+- Construir un **conjunto de evaluación real** (60 casos: 40 de núcleo y 20 extendidos, estratificados por tipo: puntuales, generales, relacionales, comparativas, negativas, conteo, afiliación, desambiguación, multi-turno, resumen, acrónimo y fuente) con *ground truth* derivado del corpus real. El conjunto base de consultas está en `docs/CONJUNTO_CONSULTAS_PRUEBA.md`.
 - Anotación humana de ≥ 30 % de los casos con dos anotadores y κ ≥ 0,7.
 - Ejecutar el harness (`scripts/evaluate.py`) sobre la muestra real y, al final, sobre el corpus completo.
-- Reportar umbrales: `Recall@10 ≥ 0,85`, `nDCG@10 ≥ 0,80`, `MRR@10 ≥ 0,75`, `Precision@5 ≥ 0,70`, `Faithfulness ≥ 0,85`, `Answer Relevancy ≥ 0,80`, `Answer Correctness ≥ 0,70`, rechazo negativo ≥ 0,90, alucinación ≤ 5 %.
+- Reportar umbrales de `docs/PLAN_VALIDACION.md` §11.1: `Recall@10 ≥ 0,85`, `nDCG@10 ≥ 0,80`, `MRR@10 ≥ 0,75`, `Precision@5 ≥ 0,70`, `Faithfulness ≥ 0,90`, `Answer Relevancy ≥ 0,80`, `Answer Correctness ≥ 0,75`, rechazo negativo ≥ 0,90, citas correctas ≥ 0,95 y alineación de fuentes 100 %.
 
-**Herramientas:** `scripts/evaluate.py`, `evaluation/judge.py` (juez LLM), Groq (`openai/gpt-oss-120b`) para las corridas de desarrollo y `gemini-3.8-flash` (pinned) para la corrida oficial.
+**Herramientas:** `scripts/evaluate.py`, `evaluation/judge.py` (juez LLM) y Groq (`openai/gpt-oss-120b`), proveedor activo de la validación. Gemini queda como adaptador alternativo, pero no se usa en la corrida oficial.
 
 **Mapeo:** todas las HU evaluables; cierre de HE.001–HE.004.
 
@@ -337,30 +337,30 @@ El juez LLM y el modelo generador son el mismo, por lo que la anotación humana 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
 | Indexación completa en CPU (≈ 75–82 h) | Bloquea el avance | GPU (Colab T4) o ONNX int8; snapshot reutilizable |
-| Homónimos (748 nombres repetidos) | Consulta por nombre ambigua | Identidad por `cod_rh`; unión de resultados o desambiguación |
+| Nombres ambiguos (751 nombres en varias filas; 10 homónimos operativos) | Consulta por nombre ambigua | Identidad por `cod_rh`; unión de resultados o desambiguación |
 | Multi-afiliación (225 dept., 746 grupos) | Metadato inconsistente | Listas multi-valor + `MatchAny` |
 | Crecimiento del prompt (F4) | Costo de tokens y latencia | Presupuesto de tokens, filtro por sección, dedup |
 | Conteos incorrectos (correctness 0,463) | Respuestas comparativas erróneas | Conteo determinista sin LLM |
 | Respuesta insuficiente parafraseada (F7) | Fuentes falsas en el frontend | Campo `sufficient` estructurado |
 | Métricas infladas (mismo modelo juez) | Corte engañoso | Anotación humana κ ≥ 0,7 |
-| Cuota gratuita del LLM | Corridas incompletas | Groq para desarrollo; Gemini para la corrida oficial |
+| Cuota gratuita del LLM | Corridas incompletas | Groq como proveedor activo; repartir la corrida por lotes y días, y documentar si se agota la cuota diaria |
 
 ---
 
 ## 11. Criterios de Aceptación (Checklist)
 
-- [ ] Muestra estratificada indexada en `cvlac_real_sample` y validada (Fase 0).
+- [ ] Muestra estratificada de 500 indexada en `cvlac_real_500` y validada (Fase 0).
 - [ ] `cod_rh` como identidad; join de metadatos al 100 % (Fase 1).
 - [ ] Filtro por sección, presupuesto de tokens y conteo determinista operativos (Fase 2).
 - [ ] Índice completo publicado como snapshot y cargado en el stack (Fase 3).
 - [ ] Frontend con metadatos de fuente, señal `sufficient`, citas clicables y 429/ErrorBoundary (Fase 4).
-- [ ] Corrida oficial con `gemini-3.8-flash` sobre el corpus real alcanza los umbrales (Fase 5).
+- [ ] Corrida oficial con Groq (`openai/gpt-oss-120b`) sobre el corpus real alcanza los umbrales (Fase 5).
 - [ ] `ruff`, `mypy`, `pytest` (≥ 80 % en `domain`/`application`) y `lint`/`build`/`test` del frontend en verde.
 - [ ] Documentación actualizada (`README.md`, `ARQUITECTURA_MODULAR.md`, `REGLAS_DATOS_CSV.md` §5 si se añaden metadatos) y sin exponer `.env`.
 
 ---
 
-## 12. Estado de Implementación (muestra de 100)
+## 12. Estado de Implementación (muestras de 100 y 500)
 
 Registro del avance real sobre la muestra estratificada de 100 hojas de vida.
 
@@ -430,6 +430,217 @@ sección solo se menciona si realmente se aplicó en la búsqueda. Verificado en
 vivo con P4: ahora responde "No se encontraron registros de PABLO ANDRES
 MENDOZA SANCHEZ en la sección proyectos de su hoja de vida indexada." en lugar
 de atribuir la ausencia a todo el corpus.
+
+### 12.2 Verificación integral del stack Docker con la muestra real
+
+Se indexaron las 100 hojas de la muestra en `cvlac_real_sample` (2.108
+fragmentos; ~21 min en CPU con el modelo en caché). El stack completo
+(`qdrant` + `backend` + `frontend`) se construyó y
+levantó con `docker compose up -d --build`; `/health` responde a través de
+nginx y el frontend en `http://localhost:8081` no registra errores de consola.
+El modelo de embeddings se copió al volumen `hf_cache` para que el arranque no
+dependa de una descarga de ~1,1 GB.
+
+Batería de 9 consultas + streaming, con una sesión aislada por caso:
+
+| Caso | Resultado |
+|---|---|
+| Conteo de artículos de Elena Stashenko | 314, cifra determinista correcta |
+| Conteo de proyectos de Olena Klimenko | 19, correcto |
+| Comparación Stashenko vs. Klimenko | 314 frente a 126, correcto |
+| Tema general (biodiversidad) | 3 investigadoras, 6 fuentes citadas |
+| Consulta por nombre completo | respuesta con identificación y 1 fuente |
+| Negativa específica (astrofísica) | rechazo sin generar |
+| Fuera de dominio (capital de Francia) | rechazo en 0,1 s, 0 tokens |
+| Grupo de investigación | listado de integrantes en 0,1 s, 0 tokens (directorio de metadatos) |
+
+Hallazgos corregidos durante esta verificación:
+
+- **Citas desalineadas.** Al conservar solo los fragmentos citados, los
+  marcadores `[n]` se desplazaban y el frontend abría otra hoja de vida. Ahora
+  `align_citations` renumera la respuesta y los `sources` mantienen la
+  correspondencia `[n] → sources[n - 1]`, tanto en `/api/chat` como en el
+  evento `done` del streaming (los tokens intermedios pueden traer la
+  numeración original; el evento final la corrige).
+- **Citas de ancho completo en la interfaz.** El streaming envía los tokens
+  antes de normalizar; `normalizeCitations` en el frontend convierte
+  `【n】`/`【n†L1-L4】` a `[n]` al renderizar y al copiar.
+- **Comparaciones sin total verificado.** “compara…” y “cantidad de…” activan
+  ahora los conteos deterministas, igual que “cuántos”.
+- **Cifras oficiales garantizadas.** Si el modelo ignora `DATOS VERIFICADOS` y
+  responde un total parcial (se observó “31 artículos” frente a 314), el
+  backend sustituye la respuesta por una frase con el total calculado sobre la
+  hoja completa. El bloque de hechos se coloca al final del prompt, junto a la
+  pregunta, para reducir esos casos.
+- **Arranque de Docker.** `EMBEDDING_WARMUP=true` carga el modelo antes de
+  aceptar tráfico y el healthcheck solo pasa cuando el servicio puede
+  responder; así la primera consulta no muere por timeout mientras se descarga
+  el modelo.
+- **Nombres con espacios dobles.** El `SourceDTO` normaliza los espacios para
+  mostrar el nombre limpio, sin reindexar.
+
+### 12.3 Búsqueda por afiliación y escalado (sin LLM)
+
+La detección de departamentos y grupos es determinista: se coteja la consulta
+contra `list_affiliations()` del CSV de metadatos (sin acentos y con límites de
+palabra) y el resultado viaja en `QueryAnalysis.affiliations`. Hay dos caminos:
+
+- **Listados de pertenencia** (“¿quiénes integran el grupo X?”): se resuelven
+  con `AffiliationDirectory` consultando el índice inverso afiliación →
+  investigadores que se construye al cargar el CSV. No se llama al LLM ni se
+  toca el índice vectorial: 0,1 s y 0 tokens, con enlaces CvLAC en las fuentes.
+- **Consultas temáticas con afiliación** (“proyectos del grupo X”, “en
+  Antioquia sobre biodiversidad”): se aplica un filtro nativo de Qdrant sobre
+  `departamentos`/`grupos` (OR entre ambos, AND con el resto) y, si la consulta
+  pide una sección inequívoca, también se filtra por sección. Los índices de
+  payload hacen que el coste no dependa del número de fragmentos.
+
+Escalado del corpus completo:
+
+- **Ingesta en streaming:** `CsvIngestor.ingest_rows` entrega una fila a la vez
+  e `Indexer.index` embebe y hace upsert cuando junta `batch_size` fragmentos.
+  La memoria queda acotada; ya no se materializa el corpus entero.
+- **Checkpoint reanudable:** `scripts/index.py --checkpoint ...` guarda las
+  filas completadas tras cada lote. Una ejecución interrumpida continúa desde
+  ahí; `--restart` ignora el progreso. Probado con la muestra: segunda corrida
+  en 0,09 s y 0 fragmentos nuevos.
+- **Nombres sin scroll:** `list_authors` usa la API de facetas de Qdrant
+  (500 autores en 0,02 s); con el CSV de metadatos ni siquiera se consulta.
+- **Límite físico:** en CPU (~2 fragmentos/s medida con 500 hojas) el corpus
+  completo sigue siendo inviable (~3 semanas); para las 17.030 hojas hace falta
+  GPU o repartir la indexación con checkpoints. El código ya soporta ambos
+  escenarios.
+
+**Nombres parciales.** `NameDirectory` compara las palabras de la consulta con
+los nombres canónicos del CSV. Una coincidencia única se usa como filtro de
+autor; varias devuelven una lista de candidatos con enlace CvLAC, sin LLM. Así,
+“Carlos Alvarez” resuelve a Carlos Andres Alvarez Ocampo y responde con sus
+publicaciones en ~1 s, mientras que “Ana Maria” pediría elegir entre nombres
+ambiguos.
+
+**Cuota diaria de Groq.** Un 429 por minuto se reintenta con `Retry-After`; el
+límite diario (`tokens per day`/TPD) no se reintenta y la API responde 429 con
+un mensaje explícito (“límite diario”), que el frontend muestra tal cual. Los
+listados por grupo/departamento y la desambiguación de nombres siguen
+funcionando sin LLM.
+
+Requisitos de entorno verificados: Node 22 LTS (`engines` + `.nvmrc` +
+`engine-strict`), Python 3.12 con `torch` CPU, Docker 29.9.3 y Compose v5.7.1.
+En este equipo el CLI de Docker no estaba en el `PATH` de shells nuevos; los
+comandos funcionan añadiendo `C:\Program Files\Docker\Docker\resources\bin`.
+
+### 12.4 Muestra ampliada de 500 investigadores
+
+Se generó una muestra estratificada de 500 hojas (26 departamentos, 252
+grupos, 22 multi-afiliación, 192 perfiles pobres con ≤ 3 campos de contenido no
+vacíos) y se indexó en `cvlac_real_500`: **8.577 fragmentos en 4.330 s** (~72 min,
+~2 fragmentos/s) con checkpoint y streaming.
+
+Comprobaciones sobre el índice:
+
+- Facetas de Qdrant: 500 autores y 26 departamentos resueltos en 0,01–0,02 s.
+- Conteos: 314 artículos de Elena Stashenko y 126 de Olena Klimenko, con una
+  sola fuente CvLAC por respuesta.
+- Listados deterministas: 28 integrantes de Antioquia y 8 del grupo CUIDAR en
+  0,0 s y 0 tokens.
+- Desambiguación: “Ana Maria” devuelve 3 candidatos con enlace, sin LLM.
+- Nombre parcial único: “Tannia Alvarez” resuelve a Tannia Alvarez Meneses y
+  responde con sus datos.
+- Afiliación + sección: el grupo CUIDAR devuelve sus 6 proyectos citados. Para
+  lograrlo, el prompt recibe un bloque `ALCANCE` con la afiliación filtrada; sin
+  él, el modelo descartaba los fragmentos por no mencionar el nombre del grupo.
+- Calidad temática: se ajustó la instrucción para exigir el dato del fragmento,
+  no solo el nombre y la sección; la respuesta sobre biodiversidad pasó de una
+  lista escueta a explicar la evidencia de cada investigador.
+
+El out-of-domain (“capital de Francia”) sigue respondiendo correctamente, pero
+en 500 aparecen fragmentos con “capital” y “Francia” en otros contextos, así
+que no siempre se cortocircuita: puede gastar una generación antes de rechazar.
+
+### 12.5 Muestra ampliada de 1000 investigadores
+
+Para trabajar con mayor volumen sin perder la l?nea base, se conservaron las
+500 hojas anteriores y se a?adieron 500 nuevas con la misma estratificaci?n.
+La muestra resultante tiene:
+
+| Propiedad | Valor |
+|---|---|
+| Investigadores | 1.000 |
+| `cod_rh` únicos | 1.000 |
+| Filas de metadatos | 1.055 |
+| Departamentos | 26 |
+| Grupos de investigación | 315 |
+| Multi-afiliación | 49 |
+| Perfiles pobres (≤ 3 campos de contenido) | 369 (36,9 %) |
+| Homónimos operativos | 0 en esta muestra |
+| Caracteres de contenido | ≈ 19,1 M |
+| Media / mediana por hoja | 19.121 / 6.447 caracteres |
+| Mínimo / máximo | 119 / 799.621 caracteres |
+| Colección | `cvlac_real_1000` |
+
+La colección se construyó reutilizando los 8.577 vectores de `cvlac_real_500`
+y embebiendo solo las 500 hojas nuevas. Así se evita repetir la indexación de
+la base y se mantiene la compatibilidad con las consultas y pruebas ya
+validadas.
+
+Resultado de la indexación:
+
+| Propiedad | Valor |
+|---|---|
+| Fragmentos base copiados | 8.577 |
+| Fragmentos nuevos indexados | 8.123 |
+| Total en `cvlac_real_1000` | **16.700** |
+| Tiempo de los 500 nuevos | ≈ 2 h 14 min (8.041 s) |
+| Velocidad observada | ≈ 1 fragmento/s |
+| Consistencia | 16.700 = 8.577 base + 8.123 nuevos |
+| Checkpoint | `data/processed/cvlac_real_1000_new.checkpoint.json` |
+
+El stack Docker quedó apuntando a `cvlac_real_1000` y a los metadatos de la
+muestra de 1.000. Las consultas base siguen funcionando porque las 500 hojas
+originales se conservaron; cambian los conteos de afiliación que dependen del
+tamaño de la muestra, por ejemplo Antioquia pasa de 28 a 57 investigadores y
+CUIDAR/GAIA de 8/7 a 14/14.
+
+## 12.6 Índice de evidencia léxica (listados temáticos sin LLM)
+
+El top-k vectorial no puede garantizar exhaustividad en "¿qué investigadores
+trabajan en X?": con 500 candidatos y 16.700 fragmentos, autores relevantes
+quedaban fuera y la cobertura dependía del tamaño del corpus. Se añadió un
+índice léxico SQLite FTS5 construido desde los payloads de Qdrant, sin
+re-embeber.
+
+| Propiedad | Valor |
+|---|---|
+| Tecnología | SQLite FTS5 (`unicode61 remove_diacritics 2`) |
+| Fuente | payloads de Qdrant (`content`, `author`, `section`, metadatos) |
+| Construcción (16.700 fragmentos) | 4,5 s |
+| Tamaño (16.700 fragmentos) | 41,8 MB |
+| Consulta típica | 5–10 ms |
+| Actualización | `Indexer` añade los fragmentos de cada lote |
+| Script | `scripts/build_evidence_index.py` |
+| Configuración | `EVIDENCE_INDEX_PATH` (opcional) |
+
+Regla de ordenación: primero las secciones con producción verificable
+(artículos, proyectos, libros, capítulos), luego otros productos y, solo si no
+hay nada, formación/experiencia/eventos. Dentro de cada nivel, más
+coincidencias primero. Los topes (60 general, 30 afiliación + tema) son de
+producto y la respuesta informa cuántos autores quedaron fuera.
+
+Prueba de escala (réplica ×20 del corpus de 1.000, 334.000 fragmentos,
+20.000 autores):
+
+| Métrica | Valor |
+|---|---|
+| Construcción | 359 s |
+| Tamaño | 760 MB |
+| Consulta `salud pública` (1.220 autores) | 445 ms |
+| Consulta `biodiversidad` (1.060 autores) | 360 ms |
+| Consulta `cáncer de mama` (80 autores) | 51 ms |
+| Consulta `inteligencia artificial` (760 autores) | 176 ms |
+
+El coste de consulta depende de las coincidencias, no del total de fragmentos.
+En el corpus completo (17.030 hojas, ~340.000 fragmentos) el índice se
+construye en ~6 minutos y responde en menos de medio segundo.
 
 ## 13. Referencias
 

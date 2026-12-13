@@ -9,6 +9,7 @@ import {
   initials,
   isInsufficientAnswer,
   isInsufficientMessage,
+  normalizeCitations,
   pluralize,
   truncate,
   uniqueSources,
@@ -73,6 +74,18 @@ describe("isInsufficientAnswer", () => {
       ),
     ).toBe(true);
     expect(isInsufficientAnswer("Otra respuesta")).toBe(false);
+  });
+});
+
+describe("normalizeCitations", () => {
+  it("rewrites full-width and line-range citation markers", () => {
+    expect(
+      normalizeCitations("Dato uno 【1】 y dato dos 【2†L1-L4】."),
+    ).toBe("Dato uno [1] y dato dos [2].");
+  });
+
+  it("leaves ascii markers untouched", () => {
+    expect(normalizeCitations("Dato [3].")).toBe("Dato [3].");
   });
 });
 

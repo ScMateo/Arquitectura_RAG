@@ -3,7 +3,6 @@
 from types import SimpleNamespace
 
 import pytest
-
 from app.core.exceptions import LLMQuotaError, LLMUnavailableError
 from app.domain.value_objects.query_type import QueryType
 from app.infrastructure.llm.groq_adapter import GroqAdapter
@@ -81,7 +80,7 @@ def test_generate_returns_content() -> None:
     completions = _Completions([_response("respuesta")])
     adapter = _adapter(completions)
 
-    assert adapter.generate("prompt") == "respuesta"
+    assert adapter.generate("prompt").text == "respuesta"
     assert completions.calls[0]["model"] == "openai/gpt-oss-120b"
     assert completions.calls[0]["max_tokens"] == 2200
     assert completions.calls[0]["reasoning_effort"] == "low"
@@ -120,7 +119,8 @@ def test_stream_concatenates_deltas_and_skips_empty() -> None:
     completions = _Completions([iter([_chunk("Hola"), _chunk(None), _chunk(" mundo")])])
     adapter = _adapter(completions)
 
-    assert "".join(adapter.stream("prompt")) == "Hola mundo"
+    stream = adapter.stream("prompt")
+    assert "".join(stream) == "Hola mundo"
     assert completions.calls[0]["stream"] is True
 
 
@@ -130,9 +130,10 @@ def test_generate_records_token_usage() -> None:
     response = SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
     adapter = _adapter(_Completions([response]))
 
-    assert adapter.generate("prompt") == "ok"
-    assert adapter.usage().prompt_tokens == 10
-    assert adapter.usage().completion_tokens == 5
+    response = adapter.generate("prompt")
+    assert response.text == "ok"
+    assert response.usage.prompt_tokens == 10
+    assert response.usage.completion_tokens == 5
 
 
 def test_stream_records_token_usage_from_final_chunk() -> None:
@@ -140,15 +141,18 @@ def test_stream_records_token_usage_from_final_chunk() -> None:
     final_chunk = SimpleNamespace(choices=[], usage=usage)
     adapter = _adapter(_Completions([iter([_chunk("Hola"), final_chunk])]))
 
-    assert "".join(adapter.stream("prompt")) == "Hola"
-    assert adapter.usage().prompt_tokens == 7
-    assert adapter.usage().completion_tokens == 3
+    stream = adapter.stream("prompt")
+    assert "".join(stream) == "Hola"
+    assert stream.usage.prompt_tokens == 7
+    assert stream.usage.completion_tokens == 3
 
 
-def test_usage_defaults_to_zero_before_first_call() -> None:
-    adapter = _adapter(_Completions([]))
+def test_stream_usage_defaults_to_zero_without_metadata() -> None:
+    completions = _Completions([iter([_chunk("Hola")])])
+    stream = _adapter(completions).stream("prompt")
 
-    assert adapter.usage().total_tokens == 0
+    assert "".join(stream) == "Hola"
+    assert stream.usage.total_tokens == 0
 
 
 def test_is_retryable_for_transient_errors() -> None:
@@ -199,6 +203,21 @@ def test_retry_honors_retry_after_header() -> None:
     assert waits == [7.0]
 
 
+def test_retry_waits_a_minute_window_for_quota_without_retry_after() -> None:
+    adapter = GroqAdapter(api_key="test", client=_Client(_Completions([])))
+    calls = {"n": 0}
+    waits: list[float] = []
+
+    def operation() -> str:
+        calls["n"] += 1
+        if calls["n"] < 2:
+            raise _ProviderError(429)
+        return "ok"
+
+    assert adapter._retry(operation, base_wait=2.0, sleep=waits.append) == "ok"
+    assert waits == [12.0]
+
+
 def test_retry_after_ignores_invalid_header() -> None:
     error = RuntimeError("429")
     error.response = SimpleNamespace(headers={"retry-after": "soon"})  # type: ignore[attr-defined]
@@ -234,6 +253,23 @@ def test_retry_translates_exhausted_rate_limit_into_quota_error() -> None:
 
     with pytest.raises(LLMQuotaError):
         adapter._retry(operation, base_wait=0.0, max_attempts=1)
+
+
+def test_retry_does_not_retry_the_daily_quota() -> None:
+    adapter = GroqAdapter(api_key="test", client=_Client(_Completions([])))
+    calls = {"n": 0}
+
+    def operation() -> str:
+        calls["n"] += 1
+        error = RuntimeError("429 rate limit reached on tokens per day (TPD)")
+        error.status_code = 429  # type: ignore[attr-defined]
+        raise error
+
+    with pytest.raises(LLMQuotaError) as info:
+        adapter._retry(operation, base_wait=0.0)
+
+    assert calls["n"] == 1
+    assert info.value.daily_limit is True
 
 
 def test_retry_translates_server_error_into_unavailable_error() -> None:

@@ -35,3 +35,26 @@ class IMetadataProvider(Protocol):
             Metadatos de todos los investigadores, en orden estable.
         """
         ...
+
+    def list_affiliations(self) -> list[str]:
+        """Lista los departamentos y grupos de investigación conocidos.
+
+        Alimenta la detección determinista de afiliaciones en la consulta. Se
+        calcula al cargar el CSV, no consultando el índice vectorial.
+
+        Returns:
+            Nombres distintos de departamentos y grupos, en orden estable.
+        """
+        ...
+
+    def list_by_affiliation(self, affiliation: str) -> list[ResearcherMetadata]:
+        """Lista los investigadores adscritos a un departamento o grupo.
+
+        Args:
+            affiliation: Nombre tal como aparece en ``list_affiliations``.
+
+        Returns:
+            Metadatos de los investigadores de esa afiliación, ordenados por
+            nombre. Vacío si la afiliación no existe.
+        """
+        ...

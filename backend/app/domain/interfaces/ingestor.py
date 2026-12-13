@@ -4,7 +4,7 @@ Implemented by CsvIngestor. Reads, cleans, normalizes and chunks the data
 to produce the fragments to index.
 """
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from typing import Protocol
 
 from ..entities.chunk import Chunk
@@ -21,5 +21,17 @@ class IIngestor(Protocol):
 
         Returns:
             Fragmentos listos para indexar.
+        """
+        ...
+
+    def ingest_rows(self, csv_path: str) -> Iterator[tuple[str, Sequence[Chunk]]]:
+        """Procesa el CSV fila a fila, sin cargar todo el corpus en memoria.
+
+        Args:
+            csv_path: Ruta del archivo CSV.
+
+        Yields:
+            ``(cod_rh, fragmentos)`` por cada fila. El identificador permite
+            reanudar una indexación interrumpida sin repetir filas completas.
         """
         ...

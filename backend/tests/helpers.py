@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 
 from app.domain.entities.chunk import Chunk
 from app.domain.value_objects.cvlac_url import CvLACUrl
+from app.domain.value_objects.llm_response import LLMResponse, LLMStream
 from app.domain.value_objects.query_analysis import QueryAnalysis
 from app.domain.value_objects.query_type import QueryType
 from app.domain.value_objects.section import Section
@@ -76,6 +77,7 @@ class FakeVectorStore:
         authors: Sequence[str] | None = None,
         section: Section | None = None,
         top_k: int = 20,
+        affiliations: Sequence[str] | None = None,
     ) -> list[Chunk]:
         self.last_search = {
             "query_text": query_text,
@@ -83,6 +85,7 @@ class FakeVectorStore:
             "authors": authors,
             "section": section,
             "top_k": top_k,
+            "affiliations": affiliations,
         }
         return self.results[:top_k]
 
@@ -130,13 +133,14 @@ class FakeLLMProvider:
     def analyze_query(self, query: str) -> QueryAnalysis:
         return self.analysis
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, prompt: str) -> LLMResponse:
         self.prompts.append(prompt)
-        return self.answer
+        return LLMResponse(text=self.answer)
 
-    def stream(self, prompt: str) -> Iterator[str]:
+    def stream(self, prompt: str) -> LLMStream:
         self.prompts.append(prompt)
-        yield self.answer
+        return LLMStream.from_iterable(iter([self.answer]))
 
     def usage(self) -> TokenUsage:
+        """Compatibilidad con dobles antiguos; el flujo real usa LLMResponse."""
         return TokenUsage()

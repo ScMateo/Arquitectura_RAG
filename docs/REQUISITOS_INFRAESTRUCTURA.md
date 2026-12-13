@@ -65,7 +65,7 @@ El procesamiento comprende la generación de embeddings, la búsqueda vectorial 
 |---|---|---|
 | Generación de embeddings (ingesta y consulta) | CPU local | Criterios C3 y C4 |
 | Búsqueda vectorial | Servicio Qdrant (local) | Decisión de herramienta |
-| Generación de respuestas | API de Gemini (internet) | Decisión de herramienta |
+| Generación de respuestas | API de LLM en la nube: Groq (activo); Gemini como alternativo | Decisión de herramienta y cuota gratuita |
 
 Para la generación de embeddings se consideraron tres alternativas: el procesamiento en CPU local, el procesamiento en GPU y el uso de una API de embeddings en la nube.
 
@@ -132,7 +132,7 @@ La persistencia del índice vectorial se gestiona mediante volúmenes definidos 
 |---|---|---|
 | Modelo de despliegue | Docker + Docker Compose | C4, C5, C7 |
 | Arquitectura de servicios | Monolito modular + servicio vectorial | C6, C7 |
-| Modelo de procesamiento | CPU local + Qdrant + API Gemini | C3, C4 |
+| Modelo de procesamiento | CPU local + Qdrant + API de LLM (Groq; Gemini alternativo) | C3, C4 |
 | Datos crudos y procesados | Sistema de archivos (CSV) | C2, C4, C6 |
 | Almacenamiento vectorial | Qdrant en contenedor Docker | C5 |
 | Contexto conversacional | En memoria por sesión | C1, C4 |

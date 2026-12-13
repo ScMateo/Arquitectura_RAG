@@ -1,7 +1,6 @@
 """Unit tests for GeminiAdapter retry classification (no network calls)."""
 
 import pytest
-
 from app.infrastructure.llm.gemini_adapter import GeminiAdapter
 
 

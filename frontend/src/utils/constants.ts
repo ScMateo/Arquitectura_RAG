@@ -1,7 +1,10 @@
 export const INSUFFICIENT_ANSWER =
   "No hay información suficiente en las hojas de vida para responder.";
 
-export const CORPUS_LABEL = "Muestra real CvLAC · 100 investigadores";
+// Etiqueta mostrada en la cabecera. Se puede cambiar sin recompilar el código
+// definiendo VITE_CORPUS_LABEL al construir el frontend (ver .env.example).
+export const CORPUS_LABEL =
+  import.meta.env.VITE_CORPUS_LABEL?.trim() || "Corpus CvLAC";
 
 export const MAX_RECENT_CONVERSATIONS = 20;
 

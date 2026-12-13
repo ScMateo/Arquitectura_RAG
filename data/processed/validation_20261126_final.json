@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "P01",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Elena Stashenko?",
+    "expected": [
+      "Doctorado",
+      "Química"
+    ],
+    "found": [
+      "Doctorado",
+      "Química"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Investigador: Elena Stashenko  \nSección: formación_academica  \nDatos:  \n- Doctorado en Química (Universitet Druzbi Narodov) – 1985 a 1989, con investigación de derivados de la piperidina por diferentes técnicas de Espectrometría de Masas.  \n- Pregrado/Universitario en Química (Universitet Druzbi Narodov) – 1975 a 1981, título de Químico‑Magister.  \n\n[1]",
+    "usage": {
+      "prompt_tokens": 519,
+      "completion_tokens": 137
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 1.228
+  },
+  {
+    "id": "P02",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Olena Klimenko Klimenko?",
+    "expected": [
+      "Psicopedagogía",
+      "Psicología"
+    ],
+    "found": [
+      "Psicopedagogía",
+      "Psicología"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "**Formación académica de Olena Klimenko Klimenko**\n\n- **Doctorado**  \n  - *Pontificia Universidad Católica de Argentina* – Doctorado en Psicopedagogía (Junio 2013 – Octubre 2021). Tema: “Estudio sobre el fomento de la capacidad creativa en una muestra de instituciones educativas de la cuidad de Medellín, Colombia”.[1]  \n  - *Atlantic International University* – Doctorado en Psicología Educativa (Enero 2008 – Mayo 2015). Tema: “Fomento de las habilidades para el aprendizaje autorregulado en los estudiantes de la Básica Primaria”.[1]\n\n- **Maestría / Magíster**  \n  - *Universidad de Antioquia* – Maestría en Ciencias Sociales con énfasis en Psicología (Enero 2000 – 2004). Tema: “Aborto en condiciones del socialismo favorables para la maternidad”.[2]  \n  - *Universidad Estatal de Moscú M.V. Lomonosov* – Maestría en Psicología (Febrero 1989 – 1992). Tema: “Principios de la psicología étnica”.[2]\n\n- **Pregrado / Universitario**  \n  - *Universidad Estatal de Moscú M.V. Lomonosov* – Psicología (Enero 1984 – Diciembre 1988). Tema: “Dibujo de familia como herramienta diagnóstica en la terapia infantil”.[2]\n\n- **Perfeccionamiento / Diplomados y Cursos**  \n  - *Fundación Universitaria Católica del Norte* – Diplomado en Ambientes Virtuales de Aprendizaje (Abril 2014 – Junio 2014).[2]  \n  - *Pontificia Universidad Católica Argentina* – “La investigación cualitativa: interrogación, diseño, estrategia y técnicas metodológicas” (Febrero 2014).[2]  \n  - *Pontificia Universidad Católica Argentina* – “Análisis de datos con SPSS” (Febrero 2014).[2]  \n  - *Pontificia Universidad Católica Argentina* – “Técnicas de investigación psicológica” (Febrero 2014).[2]  \n  - *Pontificia Universidad Católica Argentina* – “Taller de escritura de Tesis Doctoral” (Febrero 2014).[2]  \n  - *Pontificia Universidad Católica Argentina* – “Técnicas y prácticas de investigación en psicología” (Agosto 2013).[2]  \n  - *Pontificia Universidad Católica Argentina* – “Crisis, una aproximación interdisciplinar” (Julio 2013).[4]  \n  - *Universidad Cooperativa de Colombia* – Curso de Evaluación por Competencias (Enero 2007).[3]  \n  - *Universidad Cooperativa de Colombia* – Curso de Pedagogía y Didáctica (Enero 2006).[3]  \n  - *Fundación Universitaria Católica del Norte* – Diplomado en Pedagogía para la Virtualidad (Enero 2006).[3]  \n  - *Universidad de Antioquia* – Curso de Extensión en Psicoanálisis Infantil (Enero 2000).[3]  \n  - *Universidad Cooperativa de Colombia* – Diplomado en Docencia Universitaria (Enero 1999).[3]  \n  - *Fundación Latinoamericana para el Desarrollo del Liderazgo* – “Escribir para publicar” (Marzo 2010).[4]  \n  - *Universidad Pontificia Bolivariana* – Seminario‑taller “Investigación y análisis del discurso” (Marzo 2010).[4]  \n  - *Universidad Cooperativa de Colombia* – “Administración de investigación” (Septiembre 2009).[4]  \n  - *Universidad de Antioquia* – Seminario‑taller “Concepciones de aprendizaje de profesores y alumnos” (Enero 2009).[4]  \n  - *Universidad Cooperativa de Colombia* – Seminario‑taller “Textos para publicar” (Enero 2009).[4]  \n  - *Universidad Cooperativa de Colombia* – Redacción de textos para publicar (2008‑presente).[4]  \n  - *Universidad Cooperativa de Colombia* – Seminario‑taller “Metodología de investigación” (2008‑presente).[4]",
+    "usage": {
+      "prompt_tokens": 1460,
+      "completion_tokens": 991
+    },
+    "sources": 4,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 2.731
+  },
+  {
+    "id": "P03",
+    "kind": "puntual",
+    "query": "¿Qué proyectos de investigación ha realizado Jose Fernando Gonzalez Maya?",
+    "expected": [
+      "Corredor Biológico Osa",
+      "jaguar"
+    ],
+    "found": [
+      "Corredor Biológico Osa",
+      "jaguar"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Jose Fernando González Maya ha desarrollado los siguientes proyectos de investigación:\n\n- Caracterización de mamíferos del territorio CAR, amenazas para el control y seguimiento y protocolo del manejo de especies ingresadas en el CAVF como herramienta de planificación, gestión y manejo de las presiones a la fauna silvestre del territorio CAR [1]  \n- Caracterización, diagnóstico y protocolo de prevención, mitigación e intervención a eventos de depredación de animales domésticos por fauna silvestre para el territorio CAR [1]  \n- Distribución y Estado de Conservación de mamíferos de Costa Rica [1]  \n- Densidad, uso de hábitat y presas del jaguar (Panthera onca) y el conflicto con humanos en la región de Talamanca, Costa Rica [1]  \n- Plan de Conservación de Félidos del Caribe Colombiano [1]  \n- Análisis de la estructura demográfica, genética y ambiental de las poblaciones de Caimán crocodilus fuscus en la eco‑región estratégica ¿Complejo Cenagoso de Zapatosa y humedales menores¿ y la finca el paraíso, departamento de Cesar [1]  \n- Conservación de vida silvestre en Talamanca: un enfoque de educación ambiental y apropiación comunal [1]  \n- Proceso de investigación, caracterización, diagnóstico y manejo de conflicto entre humanos y felinos, en la aplicación de medidas de manejo encaminadas a reducir y evitar las pérdidas de animales de granja por felinos [2]  \n- Caracterización y diagnóstico del conflicto en zonas vulnerables a la depredación a animales domésticos por parte de jaguares y pumas en el corregimiento de Siberia, Ciénaga‑Colombia [2]  \n- Ecología, manejo y conservación de pequeños carnívoros en el trópico [3]  \n- Diversidad funcional, taxonómica y filogenética de mamíferos a múltiples escalas: implicaciones de conservación [3]  \n- Diseño, validación y herramientas para el diseño y planificación de corredores biológicos [3]  \n- Diseño de un Plan de Manejo para los felinos del Magdalena: estrategia de conservación a nivel regional para la protección de especies amenazadas y mitigación del conflicto [3]  \n- Monitoreo, evaluación y planificación de conservación de felinos y presas presentes en zonas de explotación de hidrocarburos en el Departamento de Casanare, Colombia: paisajes funcionales de conservación [3]  \n- Monitoreo, evaluación y planificación de conservación de felinos y presas como especies focales, presentes en zonas de explotación de hidrocarburos en el departamento de Casanare, Colombia: paisajes funcionales de conservación [4]  \n- Evaluación de la distribución, amenazas principales y estado de conservación del jaguar (Panthera onca) en la jurisdicción de CODECHOCO [4]  \n- Análisis de conectividad ecológica usando mamíferos como herramientas de gestión entre los Farallones de Medina / Gachalá y el PNN Chingaza [4]  \n- Evaluación de distribución, extensión poblacional, hábitat y ecología de la Chauna (Chauna chavarria) en el Bloque VMM2, Departamento de Cesar, Colombia [5]  \n- Evaluación de distribución, extensión poblacional, hábitat y ecología de la Marteja (Aotus griseimembra) en el Campo Arjona, Cesar, Colombia [5]  \n- Formulación del Plan de Compensación por pérdida de la biodiversidad proyecto Minero La Esmeralda, Tolima [5]  \n- Evaluación de la distribución, hábitats prioritarios y corredores de conectividad para el tigrillo lanudo, Leopardus tigrinus, en la Subzona Hidrográfica del río Bogotá [5]  \n- Conservation corridors assessment in Costa Rica: reconnecting life [5]  \n- Distribución histórica, actual y futura de mamíferos y sus relaciones e importancia sociocultural en el departamento de Cundinamarca: herramientas de planificación de conservación [6]  \n- Colección Húmeda de Vertebrados [6]  \n- Diseñar e implementar un sistema de monitoreo participativo para medir el impacto de las implementaciones del proyecto en los sectores priorizados en el marco del Proyecto Áreas Protegidas y Paz [6]  \n- Priorización y construcción de estrategias de conservación y desarrollo productivo sostenible en la Reserva Forestal de Coraza y Montes de María y su zona de amortiguamiento [6]  \n- Información biológica basada en objetos de Conservación para el establecimiento del Corredor Biológico Osa [7]  \n- Densidad relativa de la nutria neotropical, Lontra longicaudis (Mustelidae) y la composición de su dieta en el Río Sarapiquí, Heredia [7]  \n- The phylogeography of the Oncilla Leopardus tigrinus oncilla (Schreber, 1775): a rapid non‑invasive survey as proof of concept [7]  \n- Jaguar density, prey abundance and conservation in Tortuguero Conservation Area, Costa Rica [7]  \n- Diagnóstico y propuesta de mitigación a la problemática de conflictos ocasionados por jaguar (Panthera onca) y puma (Puma concolor) en la jurisdicción de la Corporación Autónoma Regional del Guavio (CORPOGUAVIO), departamento de Cundinamarca [8]  \n- Caracterización de las presiones actuales sobre las poblaciones de mamíferos grandes y medianos en el territorio CAR [8]  \n- Plan de conservación del puma (Puma concolor) en los departamentos de Arauca, Vichada y Casanare [8]  ",
+    "usage": {
+      "prompt_tokens": 3087,
+      "completion_tokens": 1263
+    },
+    "sources": 8,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 30.693
+  },
+  {
+    "id": "P04",
+    "kind": "puntual",
+    "query": "¿Cuál es la experiencia profesional de Raúl Castro Rodríguez?",
+    "expected": [
+      "Universidad de Los Andes",
+      "1987"
+    ],
+    "found": [
+      "Universidad de Los Andes",
+      "1987"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "**Investigador:** Raúl Castro Rodríguez  \n**Sección:** experiencia_profesional  \n\n- **ECON Y DER** – Pregrado – Memoria de grado (julio 2008) y varias actividades de investigación y desarrollo, entre ellas: consultoría a la Mesa de Planificación Regional (Bogotá‑Cundinamarca, mayo‑agosto 2002); elaboración de un manual metodológico para proyectos de energía eléctrica en zonas no interconectadas (mayo‑octubre 2002); debate académico a la Misión Alesina (enero 2001‑2002); evaluación de la eficiencia de tasas retributivas y procesos de titularización de bonos de deuda pública (febrero 1999‑diciembre 2006); dirección de trabajos de grado (enero 1999‑diciembre 2006)[1].  \n\n- **Universidad Externado de Colombia** – Consultor‑Director (agosto 2019‑enero 2020)[1].  \n\n- **Secretaría de Hacienda de Cundinamarca** – Consultor en metodologías para evaluación económica y social de proyectos (enero 1998‑enero 2001); consultor‑director (enero 2000) y consultor en estimación de precios sociales para economía boliviana (enero 1997‑2000)[1].  \n\n- **Universidad de Los Andes** – Docente‑investigador (enero 1987‑2000) y docente (febrero 2007‑actual); impartió cursos de pregrado como Evaluación social de proyectos, Economía Matemática, Economía del Bienestar, Evaluación privada y social de proyectos, Evaluación de Políticas Públicas, Microeconomía, asignación de recursos[1].  \n\n- **Investigación y desarrollo** – Varios proyectos como cálculo de la tasa social de descuentos para Colombia (1992), cálculo de precios de cuenta para la economía colombiana (1990), cálculo de la tasa de cambio efectiva para exportaciones (199‑), metodologías de evaluación de proyectos cinematográficos (1991), evaluación de políticas comerciales de la CEE sobre banano y caña de azúcar (1995), evaluación económico‑social‑ambiental del poliducto de Oriente (1995), cálculo de costos económicos de la cadena del carbón (UPME‑Ministerio de Minas y Energía), estudio de fuentes de ventajas comparativas en exportaciones de manufacturas (DNP‑BID, 1992)[1].  \n\n- **Gobernación de Cundinamarca** – Secretario de Hacienda (octubre 1986‑diciembre 2000) y Jefe de División Administrativa y Financiera (octubre 1986‑mayo 1987)[2].  \n\n- **Universidad Nacional de Colombia Sede Bogotá** – Docente (enero 1994) en los cursos Fundamento de Economía Matemática y Equilibrio General[2].  \n\n- **Secretaría de Educación** – Jefe de División Administrativa y Financiera (octubre 1986‑mayo 1987)[2].  \n\n- **Universidad Central** – Docente (julio‑noviembre 1982) en el curso Proyectos I[2].  \n\n- **Universidad Católica de Colombia** – Jefe de Sección Estadística y Presupuesto (junio‑octubre 1986)[2].  \n\n- **Oficina de Planeación** – Jefe de Sección Estadística y Presupuesto (junio‑octubre 1986)[2].  \n\n- **Universidad de Los Andes (actual)** – Dedicación 40 horas semanales; docente de postgrado (Microeconomía para Asuntos Públicos, Pre‑seminario de Tesis, Economía para Asuntos Públicos) y de pregrado (Microeconomía II, Teoría del Consumidor y Firma, Microeconomía III, Seminario de Intervención del Estado)[3].  ",
+    "usage": {
+      "prompt_tokens": 2252,
+      "completion_tokens": 928
+    },
+    "sources": 3,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 11.883
+  },
+  {
+    "id": "P05",
+    "kind": "puntual",
+    "query": "¿Qué formación complementaria tiene Tannia Alvarez Meneses?",
+    "expected": [
+      "Instituto Geográfico Agustín Codazzi",
+      "sistemas de información geográfica"
+    ],
+    "found": [
+      "Instituto Geográfico Agustín Codazzi",
+      "sistemas de información geográfica"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "**Investigador:** Tannı́a Álvarez Meneses  \n**Sección:** formación complementaria  \n\n- Curso “CAPITAL SOCIAL Y DESARROLLO EN LA UNIVERSIDAD: Estrategias de responsabilidad social Universitaria” – Abril‑julio 2008, Universidad Pedagógica y Tecnológica de Colombia – sede seccional Duitama[1]  \n- Curso “ENCUENTRO ACADÉMICO: ENSEÑANZA UNIVERSITARIA: PROSPECTIVA Y ENFOQUES” – julio 2014, Ministerio de Educación Nacional – Mineducación[1]  \n- Curso “CURSO DE TUTORÍA EN AMBIENTES VIRTUALES DE APRENDIZAJE” – mayo‑agosto 2007[1]  \n- Curso “Teoría geográfica” – agosto‑octubre 2014, Instituto Geográfico Agustín Codazzi[2]  \n- Curso “CAPACITACIÓN EN NORMA DE LA COMPETENCIA LABORAL EN LA MESA SECTORIAL TURISMO” – noviembre 2009, Universidad Autónoma de Bucaramanga[2]  \n- Curso “Fundamentos en sistemas de información geográfica” – julio‑agosto 2015, Instituto Geográfico Agustín Codazzi[2]  \n- Diplomado “Escuela de Consultores” – junio‑septiembre 2010, Colegio Mayor Nuestra Señora del Rosario[2]  \n- Curso “Escuelas de pensamiento geográfico” – septiembre 2014, Instituto Geográfico Agustín Codazzi[2]  \n- Curso “Fundamentos epistemológicos de geografía económica” – octubre 2014, Instituto Geográfico Agustín Codazzi[2]  \n- Curso “Fundamentos de geográfica humana: turismo y cultura” – agosto‑septiembre 2014, Instituto Geográfico Agustín Codazzi[2]  \n- Diplomado “EN INVESTIGACIÓN EN CIENCIAS ECONÓMICAS” – febrero‑marzo 2007, Universidad Autónoma de Bucaramanga[2]  \n- Curso “¿CÓMO ENSEÑAR ÉTICA?” – Organización de Estados Americanos (OEA)[2]",
+    "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 492
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 21.596
+  },
+  {
+    "id": "P06",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Marcela Núñez Avellaneda?",
+    "expected": [
+      "Estudios Amazónicos",
+      "Biología"
+    ],
+    "found": [
+      "Estudios Amazónicos",
+      "Biología"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Investigador: Marcela Núñez Avellaneda  \nSección: formacion_academica  \n\n- Maestría/Magister, Universidad Nacional De Colombia - Sede Amazonía, Estudios Amazónicos, 2001‑2005. Tema: Fitoplancton de ambientes acuáticos de la cuenca del río Putumayo (Amazonia colombo‑peruana).  \n- Pregrado/Universitario, Universidad Distrital Francisco José de Caldas, Licenciatura en Biología, 1988‑1995. Tema: Estudio del estado trófico de las lagunas Verde y Seca del Parque Nacional Natural Chingaza mediante la composición, productividad y biomasa de la comunidad fitoplanctónica.  \n- Perfeccionamiento, Universidad Nacional De Colombia - Sede Amazonía, Curso Macroinvertebrados acuáticos, junio 2009.  \n- Perfeccionamiento, Universidad del Valle, Análisis Multivariado, noviembre 2008.  \n\n[1]",
+    "usage": {
+      "prompt_tokens": 639,
+      "completion_tokens": 235
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 2.966
+  },
+  {
+    "id": "P07",
+    "kind": "puntual",
+    "query": "¿Qué proyectos ha desarrollado Carlos Alberto Palacio Acosta?",
+    "expected": [
+      "TAB I",
+      "suicidio"
+    ],
+    "found": [
+      "TAB I",
+      "suicidio"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "- **Caracterización clínica y análisis de simulación de familias antioqueñas con trastorno afectivo bipolar I** – Sección: proyectos [1]  \n- **Análisis de asociación de variantes en genes del sistema serotoninérgico con conducta suicida en pacientes con trastorno depresivo mayor** – Sección: proyectos [1]  \n- **Análisis cuantitativo y cualitativo de asociación con base en familias de esquizofrenia con los genes relacionados con el neurodesarrollo CAPON y MAG** – Sección: proyectos [1]  \n- **Prueba de desequilibrio de transmisión en tríos familiares de pacientes esquizofrénicos con predominio de síntomas negativos** – Sección: proyectos [2]  \n- **CTI Medicamentos y función neuropsicológica de los pacientes eutímicos con trastorno bipolar I** – Sección: proyectos [2]  \n- **Vigilancia epidemiológica del suicidio y la conducta suicida en Antioquia** – Sección: proyectos [2]  \n- **Estudio clínico molecular de familias con trastorno afectivo bipolar** – Sección: proyectos [2]  \n- **Búsqueda de loci genéticos involucrados en la predisposición al trastorno bipolar I en la población de Antioquia, Colombia: colección de la muestra de estudio** – Sección: proyectos [2]  \n- **Comparación genética de dos poblaciones altamente afectadas con TAB I** – Sección: proyectos [2]  \n- **Búsqueda de loci genéticos involucrados en la predisposición al TAB I en la población de Antioquia, Colombia** – Sección: proyectos [2]  \n- **Análisis genéticos** – Sección: proyectos [2]  \n- **Trastorno afectivo bipolar I en Antioquia: caracterización neuropsicológica de un grupo de pacientes con trastorno afectivo bipolar I** – Sección: proyectos [2]  \n- **Búsqueda de un endofenotipo** – Sección: proyectos [3]  \n- **Validación de la escala de evaluación de introspección: SAI‑E (Schedule of Assessment of Insight – Expanded)** – Sección: proyectos [3]  \n- **Validación del instrumento Reasons for Living Inventory (RFL) para población clínica colombiana** – Sección: proyectos [3]  \n- **Caracterización clínica del TAB I según agregación familiar** – Sección: proyectos [4]  \n- **Identificación de factores de riesgo para suicidio en Medellín** – Sección: proyectos [4]  \n- **Validación de la escala de envolvimiento emocional y crítica familiar FEICS** – Sección: proyectos [4]  \n- **Asociación entre dimensiones sintomáticas de esquizofrenia y genes relacionados con el neurodesarrollo** – Sección: proyectos [4]  \n- **Análisis de ligamiento del trastorno afectivo bipolar a las regiones 18q22‑23, 6p24 y al telómero de 16q** – Sección: proyectos [4]  \n- **Estudio de la asociación de polimorfismos en el promotor del gen del transportador de serotonina (5‑HTT) y el trastorno afectivo bipolar** – Sección: proyectos [4]  \n- **Validación de la entrevista diagnóstica para estudios genéticos digs** – Sección: proyectos [4]  \n- **Análisis de asociación de variantes en genes dopaminérgicos y serotoninérgicos con la vulnerabilidad al trastorno de personalidad antisocial en población carcelaria** – Sección: proyectos [4]  ",
+    "usage": {
+      "prompt_tokens": 1499,
+      "completion_tokens": 799
+    },
+    "sources": 4,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 12.627
+  },
+  {
+    "id": "P08",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Bibiana Gómez Valencia?",
+    "expected": [
+      "Ciencias Biológicas",
+      "Teledetección"
+    ],
+    "passed": false,
+    "error": "<HTTPError 429: 'Too Many Requests'>",
+    "answer": ""
+  },
+  {
+    "id": "P09",
+    "kind": "puntual",
+    "query": "¿Qué libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "expected": [
+      "Educación Bilingüe",
+      "Sordos"
+    ],
+    "passed": false,
+    "error": "<HTTPError 429: 'Too Many Requests'>",
+    "answer": ""
+  },
+  {
+    "id": "P10",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Jorge Mendoza García?",
+    "expected": [
+      "Ciencias Sociales",
+      "Psicología"
+    ],
+    "found": [
+      "Ciencias Sociales",
+      "Psicología"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Investigador: Jorge Mendoza García  \nSección: formación_academica  \nDato: Doctorado en Ciencias Sociales, Universidad Autónoma Metropolitana Unidad Xochimilco (Septiembre de 2007 – Diciembre de 2010); Pregrado/Universitario en Psicología, Universidad Nacional Autónoma de México (UNAM) Facultad de Psicología (Agosto de 1990 – Septiembre de 1997) [1]",
+    "usage": {
+      "prompt_tokens": 500,
+      "completion_tokens": 124
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.663
+  },
+  {
+    "id": "G01",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en biodiversidad?",
+    "expected": [
+      "Alejandra Uribe",
+      "Amalfy Anacona Chicangana",
+      "Bibiana Gómez Valencia",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Claudia Castellanos Castillo",
+      "David Andrés Velásquez Trujillo",
+      "Elena Stashenko",
+      "Fabio García Cossio",
+      "Gelber ROSAS PATIÑO",
+      "Hernando Delgado Huertas",
+      "Jordan camilo Hernandez Martelo",
+      "Jose Fernando Gonzalez Maya",
+      "José Daniel Castro Torres",
+      "Juan Antonio Ramirez Merlano",
+      "Karen Ximena Sandoval Parra",
+      "Keiner Luis Tílvez Meza",
+      "Lina Fernanda Restrepo Buesaquillo",
+      "Marcela Núñez Avellaneda",
+      "Marìa Carolina García CHAVES",
+      "María A. Negritto CHEBEL",
+      "William GONZALEZ MONTOYA",
+      "Yuber Palacios Torres"
+    ],
+    "found": [
+      "Alejandra Uribe",
+      "Amalfy Anacona Chicangana",
+      "Bibiana Gómez Valencia",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Claudia Castellanos Castillo",
+      "David Andrés Velásquez Trujillo",
+      "Elena Stashenko",
+      "Fabio García Cossio",
+      "Gelber ROSAS PATIÑO",
+      "Hernando Delgado Huertas",
+      "Jordan camilo Hernandez Martelo",
+      "Jose Fernando Gonzalez Maya",
+      "José Daniel Castro Torres",
+      "Juan Antonio Ramirez Merlano",
+      "Karen Ximena Sandoval Parra",
+      "Keiner Luis Tílvez Meza",
+      "Lina Fernanda Restrepo Buesaquillo",
+      "Marcela Núñez Avellaneda",
+      "Marìa Carolina García CHAVES",
+      "María A. Negritto CHEBEL",
+      "William GONZALEZ MONTOYA",
+      "Yuber Palacios Torres"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de biodiversidad son:\n- Jose Fernando Gonzalez Maya (capitulos_libro) [1]\n- Jesus Rodrigo BOTINA PAPAMIJA (libros) [2]\n- William Klinger Brahan (capitulos_libro) [3]\n- María A. Negritto CHEBEL (proyectos) [4]\n- Elena Stashenko (proyectos) [5]\n- Bibiana Gómez Valencia (capitulos_libro) [6]\n- Carlos Julio Castillo Ríos (proyectos) [7]\n- Fabio García Cossio (articulos) [8]\n- Marcela Núñez Avellaneda (proyectos) [9]\n- Nestor Fernando Perez Buitrago (proyectos) [10]\n- Paola Andrea Ayala Burbano (proyectos) [11]\n- Carlos Gilberto Zárate Botía (proyectos) [12]\n- Eliana María Jiménez Rojas (libros) [13]\n- Luz Stella Suárez Suárez (proyectos) [14]\n- Michael Joseph Ahrens (proyectos) [15]\n- Orly Marcela Vargas Pérez (proyectos) [16]\n- Sandra Patricia VILARDY QUIROGA (capitulos_libro) [17]\n- Amalfy Anacona Chicangana (proyectos) [18]\n- Claudia Lorena Sandoval Sierra (proyectos) [19]\n- Jose Alejandro Vergara Paternina (capitulos_libro) [20]\n- Juan Pablo Betancourt Arango (proyectos) [21]\n- Martha Patricia Vides Casado (capitulos_libro) [22]\n- Claudia Castellanos Castillo (proyectos) [23]\n- Claudia Patricia Tellez Villamizar (proyectos) [24]\n- Gelber ROSAS PATIÑO (libros) [25]\n- Jonatan Alexander Morales López (proyectos) [26]\n- José Daniel Castro Torres (capitulos_libro) [27]\n- Keiner Luis Tílvez Meza (libros) [28]\n- Luis Norberto Parra Sánchez (capitulos_libro) [29]\n- Marìa Carolina García CHAVES (proyectos) [30]\n- Alejandra Uribe (capitulos_libro) [31]\n- Blanca Ninfa Carvajal Agudelo (proyectos) [32]\n- David Andrés Velásquez Trujillo (libros) [33]\n- Dewar Willmer Rico Bautista (proyectos) [34]\n- Edinson Moreno Tamayo (proyectos) [35]\n- Eric rincon martinez (proyectos) [36]\n- Hernando Delgado Huertas (proyectos) [37]\n- JORGE EDUARDO RENGIFO LUQUE (proyectos) [38]\n- Javier Idárraga García (capitulos_libro) [39]\n- Jesús Manuel Jiménez Torres (proyectos) [40]\n- Jordan camilo Hernandez Martelo (proyectos) [41]\n- José Alexander Bonilla Flórez (articulos) [42]\n- Juan Antonio Ramirez Merlano (proyectos) [43]\n- Karen Ximena Sandoval Parra (articulos) [44]\n- Lina Fernanda Restrepo Buesaquillo (proyectos) [45]\n- Luz Elena Muñoz Arroyave (capitulos_libro) [46]\n- Luz Elena Triana Vidal (proyectos) [47]\n- Miguel Angel Navarro Ramírez (proyectos) [48]\n- Miguel Antonio MURCIA RODRIGUEZ (proyectos) [49]\n- Oscar Daniel Ibarra Tobar (proyectos) [50]\n- William GONZALEZ MONTOYA (proyectos) [51]\n- Yenecith TORRES ALLIN (proyectos) [52]\n- Yuber Palacios Torres (articulos) [53]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 53,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.105
+  },
+  {
+    "id": "G02",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en salud pública?",
+    "expected": [
+      "Carlos Eduardo RODRÍGUEZ PINEDA",
+      "César Alonso Valenzuela Toledo",
+      "Dacia Isabel Malambo García",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Jhosman Alfonso Buitrago Buitrago",
+      "Juliana Alexandra Hernández Vargas",
+      "Leonar Antonio Arroyo Gamero",
+      "Leónides Castellanos Hernández",
+      "Liliana Marcela Moreno Turriago",
+      "Luis Guillermo Teheran Sierra",
+      "Luisa Daza martinez",
+      "Marcela Santana Durango",
+      "Maria Paola Jimenez Villamizar",
+      "Marisol Raigosa Mejía",
+      "Martha Beatriz Mora Castro",
+      "María Teresa Gómez Lozano",
+      "Paola Margarita Tatis Beleño",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Valentina Quintero Montoya",
+      "Yoma Isabel MENDOZA GUERRA"
+    ],
+    "found": [
+      "Carlos Eduardo RODRÍGUEZ PINEDA",
+      "César Alonso Valenzuela Toledo",
+      "Dacia Isabel Malambo García",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Jhosman Alfonso Buitrago Buitrago",
+      "Juliana Alexandra Hernández Vargas",
+      "Leonar Antonio Arroyo Gamero",
+      "Leónides Castellanos Hernández",
+      "Liliana Marcela Moreno Turriago",
+      "Luis Guillermo Teheran Sierra",
+      "Luisa Daza martinez",
+      "Marcela Santana Durango",
+      "Maria Paola Jimenez Villamizar",
+      "Marisol Raigosa Mejía",
+      "Martha Beatriz Mora Castro",
+      "María Teresa Gómez Lozano",
+      "Paola Margarita Tatis Beleño",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Yoma Isabel MENDOZA GUERRA"
+    ],
+    "missing": [
+      "Valentina Quintero Montoya"
+    ],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de salud pública son:\n- Alfonso CALDERÓN RANGEL (proyectos) [1]\n- Patricio López Jaramillo (capitulos_libro) [2]\n- Manuel Enrique Machado Duque (articulos) [3]\n- Oscar Alexander Aguirre Obando (articulos) [4]\n- Marisol Raigosa Mejía (articulos) [5]\n- WILLIAN ALFREDO CHAPMAN QUEVEDO (libros) [6]\n- Aurelio Enrique Mejía Mejía (articulos) [7]\n- Dacia Isabel Malambo García (capitulos_libro) [8]\n- Jhon Victor Vidal Durango (articulos) [9]\n- Natalia Vargas Grisales (libros) [10]\n- Paola Andrea Ayala Burbano (capitulos_libro) [11]\n- Shirley Paola Fernandez Aragon (libros) [12]\n- Yoma Isabel MENDOZA GUERRA (proyectos) [13]\n- Diana Marcela Torres Cuellar (libros) [14]\n- Elena Stashenko (proyectos) [15]\n- JENIFFER KATERINE CARRILLO GOMEZ (proyectos) [16]\n- Luis Felipe Echeverri Cataño (articulos) [17]\n- Luis Guillermo Teheran Sierra (libros) [18]\n- Luz Elena Triana Vidal (proyectos) [19]\n- Marcela Santana Durango (proyectos) [20]\n- VERONICA ALZATE CARVAJAL (articulos) [21]\n- Amaranto De Jesus Daniels Puello (proyectos) [22]\n- Andrea Carolina Miranda Pestana (proyectos) [23]\n- Camilo Alipios Cruz Merchán (proyectos) [24]\n- Carlos Alberto Palacio Acosta (articulos) [25]\n- Carlos Eduardo RODRÍGUEZ PINEDA (proyectos) [26]\n- César Alonso Valenzuela Toledo (proyectos) [27]\n- Edwin Arcesio Gómez Serna (articulos) [28]\n- Eliana María Jiménez Rojas (proyectos) [29]\n- Elkin Rodrigo Lozada Celis (proyectos) [30]\n- Fernando Robert FERREL ORTEGA (articulos) [31]\n- Ghisliane Echeverry Prieto (articulos) [32]\n- Gina Alejandra Castiblanco Rubio (proyectos) [33]\n- Golda Meyer Torres Vargas (articulos) [34]\n- Jaime SAAVEDRA SAAVEDRA (capitulos_libro) [35]\n- Javier Ricardo Garzón Herazo (articulos) [36]\n- Jessica Yisselly Ortiz Apolinar (proyectos) [37]\n- Jhosman Alfonso Buitrago Buitrago (capitulos_libro) [38]\n- Jorge Luis De las salas Ali (articulos) [39]\n- Juan Manuel Fajardo Pinilla (proyectos) [40]\n- Juliana Alexandra Hernández Vargas (libros) [41]\n- Leidy Vanessa Hurtado Gómez (proyectos) [42]\n- Leonar Antonio Arroyo Gamero (proyectos) [43]\n- Leonardo Beltrán Angarita (proyectos) [44]\n- Leonardo Fabio Gil Montoya Gil Montoya (articulos) [45]\n- Leónides Castellanos Hernández (capitulos_libro) [46]\n- Liliana Marcela Moreno Turriago (proyectos) [47]\n- Luisa Daza martinez (proyectos) [48]\n- Maria Mónica Murillo Muñoz (articulos) [49]\n- Maria Paola Jimenez Villamizar (proyectos) [50]\n- Martha Beatriz Mora Castro (proyectos) [51]\n- María Leonor Aparicio Escallón (articulos) [52]\n- María Teresa Gómez Lozano (proyectos) [53]\n- Michael Joseph Ahrens (proyectos) [54]\n- Miguel Angel Navarro Ramírez (articulos) [55]\n- Nicky Anderson Gómez Hincapié (proyectos) [56]\n- Paola Catalina Imbachí Narváez (articulos) [57]\n- Paola Margarita Tatis Beleño (proyectos) [58]\n- Teresa de Jesús Oviedo Socarrás (proyectos) [59]\n- Twiggy Malena Ortegón Medina (libros) [60]\n\nSe listan los 60 investigadores con mayor evidencia de un total de 61.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 60,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.094
+  },
+  {
+    "id": "G03",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en inteligencia artificial?",
+    "expected": [
+      "Carmen Sofia Medina Paternina",
+      "Dorely David Gómez",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jorge Gabriel HOYOS PINEDA",
+      "Marco Javier Suarez Baron",
+      "Victor Hugo Gómez Yepes"
+    ],
+    "found": [
+      "Carmen Sofia Medina Paternina",
+      "Dorely David Gómez",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jorge Gabriel HOYOS PINEDA",
+      "Marco Javier Suarez Baron",
+      "Victor Hugo Gómez Yepes"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de inteligencia artificial son:\n- Marco Javier Suarez Baron (articulos) [1]\n- Edwin Barrientos Avendaño (capitulos_libro) [2]\n- Carlos Alberto PEÑA OROZCO (proyectos) [3]\n- Juan Pablo Betancourt Arango (proyectos) [4]\n- Adriana Milena Florez Torres (proyectos) [5]\n- Carmen Sofia Medina Paternina (articulos) [6]\n- Dewar Willmer Rico Bautista (articulos) [7]\n- Dorely David Gómez (proyectos) [8]\n- Fabio Rueda Calier (proyectos) [9]\n- Ghisliane Echeverry Prieto (proyectos) [10]\n- JENIFFER KATERINE CARRILLO GOMEZ (proyectos) [11]\n- Jaddy Brigitte Nielsen Niño (proyectos) [12]\n- Jorge Gabriel HOYOS PINEDA (proyectos) [13]\n- Julio Armando Villamizar Cardona (proyectos) [14]\n- LAURA DANIELA ORDIEREZ ZUÑIGA (proyectos) [15]\n- Omaira Isabel Galindo Parra (proyectos) [16]\n- Sebastian Andres Quintero Merchan (articulos) [17]\n- Victor Hugo Gómez Yepes (articulos) [18]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 18,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.073
+  },
+  {
+    "id": "G04",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en aprendizaje automático?",
+    "expected": [
+      "Carmen Sofia Medina Paternina",
+      "Paola Andrea Otero Cano",
+      "lina maria torres quiñones"
+    ],
+    "found": [
+      "Carmen Sofia Medina Paternina",
+      "Paola Andrea Otero Cano",
+      "lina maria torres quiñones"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de aprendizaje automático son:\n- lina maria torres quiñones (proyectos) [1]\n- Paola Andrea Otero Cano (proyectos) [2]\n- Carmen Sofia Medina Paternina (articulos) [3]\n- Dewar Willmer Rico Bautista (articulos) [4]\n- Julio Armando Villamizar Cardona (proyectos) [5]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 5,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.048
+  },
+  {
+    "id": "G05",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en cambio climático?",
+    "expected": [
+      "Amalfy Anacona Chicangana",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Carolina Blanco Moreno",
+      "Jaime Andrés Osorio Guarín",
+      "Jose Fernando Gonzalez Maya",
+      "LUIS FERNANDO VÁSQUEZ BEDOYA",
+      "Maria Paola Jimenez Villamizar",
+      "María A. Negritto CHEBEL",
+      "Mauricio José Rosso Pinto",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "SERGIO ANDRES RINCON ROJAS"
+    ],
+    "found": [
+      "Amalfy Anacona Chicangana",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Carolina Blanco Moreno",
+      "Jaime Andrés Osorio Guarín",
+      "Jose Fernando Gonzalez Maya",
+      "LUIS FERNANDO VÁSQUEZ BEDOYA",
+      "Maria Paola Jimenez Villamizar",
+      "María A. Negritto CHEBEL",
+      "Mauricio José Rosso Pinto",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "SERGIO ANDRES RINCON ROJAS"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de cambio climático son:\n- Carlos Julio Castillo Ríos (proyectos) [1]\n- Eliana María Jiménez Rojas (articulos) [2]\n- Jose Fernando Gonzalez Maya (proyectos) [3]\n- Claudia Mercedes Ordoñez Espinosa (proyectos) [4]\n- Oscar Alexander Aguirre Obando (proyectos) [5]\n- Blanca Ninfa Carvajal Agudelo (articulos) [6]\n- CARLOS FERNANDO LUNA CARLOSAMA (proyectos) [7]\n- Jorge Aubad Echeverri (proyectos) [8]\n- Mauricio José Rosso Pinto (proyectos) [9]\n- Michael Joseph Ahrens (proyectos) [10]\n- Sandra Patricia VILARDY QUIROGA (capitulos_libro) [11]\n- William Klinger Brahan (libros) [12]\n- Amalfy Anacona Chicangana (proyectos) [13]\n- Carolina Blanco Moreno (proyectos) [14]\n- Claudia Patricia Tellez Villamizar (proyectos) [15]\n- Eric rincon martinez (proyectos) [16]\n- Hernando Delgado Huertas (articulos) [17]\n- Humberto Carlos Tavera Quiroz (proyectos) [18]\n- JORGE EDUARDO RENGIFO LUQUE (proyectos) [19]\n- Jaime Andrés Osorio Guarín (proyectos) [20]\n- Jesús Manuel Jiménez Torres (proyectos) [21]\n- Juan Popayán Popayán (libros) [22]\n- LAURA DANIELA ORDIEREZ ZUÑIGA (proyectos) [23]\n- LUIS FERNANDO VÁSQUEZ BEDOYA (articulos) [24]\n- Luz Elena Triana Vidal (proyectos) [25]\n- MANUEL FRANCISCO SILVA BARRERA (proyectos) [26]\n- Maria Paola Jimenez Villamizar (articulos) [27]\n- Martha Patricia Vides Casado (proyectos) [28]\n- María A. Negritto CHEBEL (proyectos) [29]\n- Miguel Antonio MURCIA RODRIGUEZ (proyectos) [30]\n- ROBERT ANTHONY MORAN BORBOR (proyectos) [31]\n- SERGIO ANDRES RINCON ROJAS (proyectos) [32]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 32,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.087
+  },
+  {
+    "id": "G06",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en biotecnología?",
+    "expected": [
+      "ADRIAN BENITO REVOLLO PEREZ",
+      "Alejandro Hurtado Salazar",
+      "Catalina Del Mar Montoya Osorio",
+      "Catarina PÁSSARO CARVALHO",
+      "Dacia Isabel Malambo García",
+      "Diana Paola NAVIA PORRAS",
+      "Dorely David Gómez",
+      "Duberly Rangel Poches",
+      "Edgar Willinton Gutierrez Gutierrez",
+      "Elena Stashenko",
+      "Elizabeth MURILLO PEREA",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jenny Tatiana Maldonado Morales",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Laura Cristina Rojas Bedoya",
+      "Luis Carlos Rodrigo Ortega Macareno",
+      "Marìa Carolina García CHAVES",
+      "Sandra GUALTERO TRUJILLO",
+      "Viviana Quintero Dallos",
+      "Yuber Palacios Torres"
+    ],
+    "found": [
+      "ADRIAN BENITO REVOLLO PEREZ",
+      "Alejandro Hurtado Salazar",
+      "Catalina Del Mar Montoya Osorio",
+      "Catarina PÁSSARO CARVALHO",
+      "Dacia Isabel Malambo García",
+      "Diana Paola NAVIA PORRAS",
+      "Dorely David Gómez",
+      "Duberly Rangel Poches",
+      "Edgar Willinton Gutierrez Gutierrez",
+      "Elena Stashenko",
+      "Elizabeth MURILLO PEREA",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jenny Tatiana Maldonado Morales",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Laura Cristina Rojas Bedoya",
+      "Luis Carlos Rodrigo Ortega Macareno",
+      "Marìa Carolina García CHAVES",
+      "Sandra GUALTERO TRUJILLO",
+      "Viviana Quintero Dallos",
+      "Yuber Palacios Torres"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de biotecnología son:\n- Diana Paola NAVIA PORRAS (articulos) [1]\n- Clara Luz Forero Gómez (articulos) [2]\n- Laura Cristina Rojas Bedoya (articulos) [3]\n- Johanna Norela Rojas Sierra (articulos) [4]\n- Claudia Mercedes Ordoñez Espinosa (capitulos_libro) [5]\n- Dorely David Gómez (articulos) [6]\n- Henry Reyes Pineda (articulos) [7]\n- Luis Carlos Rodrigo Ortega Macareno (libros) [8]\n- Sandra GUALTERO TRUJILLO (articulos) [9]\n- ADRIAN BENITO REVOLLO PEREZ (libros) [10]\n- Alejandro Hurtado Salazar (capitulos_libro) [11]\n- Carolina Aguilera Galvez (proyectos) [12]\n- Catalina Del Mar Montoya Osorio (proyectos) [13]\n- Catarina PÁSSARO CARVALHO (proyectos) [14]\n- Claudia Patricia Tellez Villamizar (proyectos) [15]\n- Dacia Isabel Malambo García (capitulos_libro) [16]\n- Duberly Rangel Poches (proyectos) [17]\n- Edgar Willinton Gutierrez Gutierrez (proyectos) [18]\n- Elena Stashenko (articulos) [19]\n- Elizabeth MURILLO PEREA (articulos) [20]\n- Elkin Yabid Agamez Ramos (articulos) [21]\n- JENIFFER KATERINE CARRILLO GOMEZ (proyectos) [22]\n- Jenny Tatiana Maldonado Morales (proyectos) [23]\n- Jessica Yisselly Ortiz Apolinar (proyectos) [24]\n- LAURA DANIELA ORDIEREZ ZUÑIGA (proyectos) [25]\n- Leonardo Beltrán Angarita (proyectos) [26]\n- Luz Elena Triana Vidal (proyectos) [27]\n- Maria Lorena Restrepo Henao (articulos) [28]\n- Marìa Carolina García CHAVES (articulos) [29]\n- María Margarita Vergel Pérez (libros) [30]\n- Viviana Quintero Dallos (capitulos_libro) [31]\n- Yuber Palacios Torres (libros) [32]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 32,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.1
+  },
+  {
+    "id": "G07",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en cáncer?",
+    "expected": [
+      "ADRIANA YELITZA ISAZA MARIN",
+      "Alfonso Londoño Orozco",
+      "CARLOS HERNAN CALDERON FRANCO",
+      "Camilo Andrés Páramo Velásquez",
+      "Claudia CHAVES c",
+      "Diana Lorena Mora Obando",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "Fernando Robert FERREL ORTEGA",
+      "HAROLD JOFRE BOLAÑOS BRAVO",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Javier Ricardo Garzón Herazo",
+      "Juliana Alexandra Hernández Vargas",
+      "Maria Paola Jimenez Villamizar",
+      "Shirley Paola Fernandez Aragon"
+    ],
+    "found": [
+      "ADRIANA YELITZA ISAZA MARIN",
+      "Alfonso Londoño Orozco",
+      "CARLOS HERNAN CALDERON FRANCO",
+      "Camilo Andrés Páramo Velásquez",
+      "Claudia CHAVES c",
+      "Diana Lorena Mora Obando",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "Fernando Robert FERREL ORTEGA",
+      "HAROLD JOFRE BOLAÑOS BRAVO",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Javier Ricardo Garzón Herazo",
+      "Juliana Alexandra Hernández Vargas",
+      "Maria Paola Jimenez Villamizar",
+      "Shirley Paola Fernandez Aragon"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de cáncer son:\n- JENIFFER KATERINE CARRILLO GOMEZ (proyectos) [1]\n- Elena Stashenko (articulos) [2]\n- HAROLD JOFRE BOLAÑOS BRAVO (capitulos_libro) [3]\n- Juliana Alexandra Hernández Vargas (libros) [4]\n- Paola Andrea Ayala Burbano (articulos) [5]\n- Aurelio Enrique Mejía Mejía (proyectos) [6]\n- CARLOS HERNAN CALDERON FRANCO (articulos) [7]\n- Diana Lorena Mora Obando (articulos) [8]\n- Patricio López Jaramillo (articulos) [9]\n- Shirley Paola Fernandez Aragon (libros) [10]\n- Alfonso Londoño Orozco (articulos) [11]\n- Angelica Maria Martinez Pelaez (proyectos) [12]\n- Blanca Laura Ortiz Quintero (proyectos) [13]\n- Camilo Andrés Páramo Velásquez (proyectos) [14]\n- Claudia CHAVES c (proyectos) [15]\n- Fernando Robert FERREL ORTEGA (capitulos_libro) [16]\n- Javier Ricardo Garzón Herazo (articulos) [17]\n- Zenen Carmona Meza (articulos) [18]\n- kelly tatiana amelines rojas (proyectos) [19]\n- ADRIANA YELITZA ISAZA MARIN (articulos) [20]\n- Dewar Willmer Rico Bautista (articulos) [21]\n- Diana Marcela Torres Cuellar (proyectos) [22]\n- Freddy Ávila Domínguez (libros) [23]\n- Hannys PINTO BAUTISTA (proyectos) [24]\n- LAURA DANIELA ORDIEREZ ZUÑIGA (proyectos) [25]\n- Leonardo Beltrán Angarita (proyectos) [26]\n- Maria Paola Jimenez Villamizar (articulos) [27]\n- Natalia Vargas Grisales (proyectos) [28]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 28,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.044
+  },
+  {
+    "id": "G08",
+    "kind": "general",
+    "query": "¿Qué investigadores trabajan en salud mental?",
+    "expected": [
+      "Arturo Argüello Ospina",
+      "Carmen Sofia Medina Paternina",
+      "Cecilia María Díaz Soto",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar",
+      "Martha Beatriz Mora Castro",
+      "Olena Klimenko Klimenko",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Zully Rocío Rincón Rueda"
+    ],
+    "found": [
+      "Arturo Argüello Ospina",
+      "Carmen Sofia Medina Paternina",
+      "Cecilia María Díaz Soto",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar",
+      "Martha Beatriz Mora Castro",
+      "Olena Klimenko Klimenko",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Zully Rocío Rincón Rueda"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En el corpus, los investigadores con evidencia de salud mental son:\n- Fernando Robert FERREL ORTEGA (proyectos) [1]\n- Twiggy Malena Ortegón Medina (proyectos) [2]\n- Maria Paola Jimenez Villamizar (articulos) [3]\n- Carmen Sofia Medina Paternina (articulos) [4]\n- Olena Klimenko Klimenko (capitulos_libro) [5]\n- Shirley Paola Fernandez Aragon (articulos) [6]\n- Walter Serna Serna (proyectos) [7]\n- Zully Rocío Rincón Rueda (proyectos) [8]\n- Amaranto De Jesus Daniels Puello (proyectos) [9]\n- Arturo Argüello Ospina (proyectos) [10]\n- Cecilia María Díaz Soto (articulos) [11]\n- Elkin Rodrigo Lozada Celis (articulos) [12]\n- Luz Elena Triana Vidal (proyectos) [13]\n- Martha Beatriz Mora Castro (proyectos) [14]\n- argelia chinchia alvarez (proyectos) [15]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 15,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.07
+  },
+  {
+    "id": "R01",
+    "kind": "relacional",
+    "query": "¿Qué investigadores de Boyacá han trabajado en educación?",
+    "expected": [
+      "JINNY FERNANDA PRIETO ORTEGA",
+      "Mikhail Krasnov",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Marco Javier Suarez Baron",
+      "María Aidé ANGARITA VELANDIA",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "found": [
+      "JINNY FERNANDA PRIETO ORTEGA",
+      "Mikhail Krasnov",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Marco Javier Suarez Baron",
+      "María Aidé ANGARITA VELANDIA",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En BOYACA, los investigadores con evidencia de educación son:\n- DORIS LILIA TORRES CRUZ (capitulos_libro): samos la Didáctica? A Propósito de los 90 Años de la Facultad de Ciencias de la Educación UPTC . En: Colombia ISBN: 978-958-660-984-5 ed: Editorial UPTC , v. , p.29 - 46 1 ,2025 Palabras: LECTURA Y ESCRITURA, Areas: Humanidades -- Idiomas y Literatura -- Estud [1]\n- Smith Ibeth Guerrero Rodriguez (proyectos):  el pensamiento científico y la filosofía como dos elementos esenciales para la educación rural, es por ello que este proyecto pretende: analizar las condiciones materiales, teóricas e institucionales que permiten consolidar una propuesta de innovación educati [2]\n- María Aidé ANGARITA VELANDIA (capitulos_libro): , p.78 - 86 ,2006 Palabras: EDUCACION, Electronica, PEDAGOGIA, Areas: Ingeniería y Tecnología -- Ingenierías Eléctrica, Electrónica e Informática -- Ingeniería Eléctrica y Electrónica, Ciencias Sociales -- Ciencias de la Educación -- Educación General (Incluye [3]\n- Mikhail Krasnov (capitulos_libro): ras Ciencias Agrícolas -- Otras Ciencias Agrícolas, Sectores: Desarrollo rural, Educación - Educación superior, Fin capitulos libro Inicio nota cientifica [4]\n- JINNY FERNANDA PRIETO ORTEGA (proyectos): incipalmente legales o normativas, que constituyeron la formación de un ente de educación superior, que desde sus inicios se planteó con el objetivo principal de contribuir al desarrollo del departamento de Boyacá, sobre la base de la formación de maestros, nu [5]\n- Miryam JINETE DE LA ROSA (capitulos_libro): 1 , p.233 - 246 1 ,2005 Palabras: Educacion investigativa, Formación Educativa, Investigacion Pedagógica, Areas: Ciencias Sociales -- Ciencias de la Educación -- Educación General (Incluye Capacitación, Pedagogía), Sectores: Educación, Fin capitulos libro Inic [6]\n- Alejandro Ramírez Orjuela (libros): - Ciencias Políticas -- Ciencias Políticas, Ciencias Sociales -- Ciencias de la Educación -- Educación General (Incluye Capacitación, Pedagogía), Fin libros Inicio capitulos libro [7]\n- Jorge Gabriel HOYOS PINEDA (proyectos):  estudiante que conforma la comunidad estudiantil, permite a una institución de educación superior adelantar acciones y plantear políticas que generen un mayor impacto en los estudiantes. A pesar que en año 2014 la Universidad Santo Tomás Tunja construyó un do [8]\n- Marco Javier Suarez Baron (articulos): es de comunicación para personas con discapacidad fono-auditiva en ambientes de educación básica mediante captura de movimientos usando lenguajes de señas . En: Colombia INGENIERIA Y COMPETITIVIDAD ISSN: 0123-3033 ed: v. 25 fasc. [9]\n- ROBERT ANTHONY MORAN BORBOR (proyectos): IVO BASADO EN MAKER SPACES PARA DESARROLLAR HABILIDADES STEAM EN ESTUDIANTES DE EDUCACIÓN SECUNDARIA Inicio: Febrero 2023 Fin: Junio 2024 Duración Resumen En esta investigación se implementó un ambiente de aprendizaje apoyado en Makerspace, el cual permitió de [10]\n- Adriana Milena Florez Torres (capitulos_libro): org como constructo orientador en la investigación en Telepsicología 25 años de educación virtual. experiencias, prácticas y aprendizajes en la Fundación Universitaria Católica del Norte . En: Colombia ISBN: 978-958-8776-85-9 ed: , v. , p.168 - 176 ,2023 Areas [11]\n- Alex Alberto Ortega Ortega (capitulos_libro):  134 ,2019 Areas: Humanidades -- Idiomas y Literatura -- Lingüística, Sectores: Educación - Educación superior, Fin capitulos libro Inicio nota cientifica [12]\n- Elkin Rodrigo Lozada Celis (articulos): RNAL CALDERON, RELACION DIGITAL D2/D4 Y VO2máx EN ESTUDIANTES UNIVERSITARIOS DE EDUCACION FISICA O . En: Colombia Revista Salud, Historia Y Sanidad On-Line ISSN: 1909-2407 ed: Universidad Pedagógica y Tecnológica de Colombia - Tunja v. 11 fasc. 3 p.98 - 106 ,2 [13]\n- Freddy Ávila Domínguez (articulos): D DE HABLA, CONTEXTO SOCIOCULTURAL, DISCURSO, ESTRATEGIAS DISCURSIVA, Sectores: Educación - Educación superior, Producción bibliográfica - Artículo - Publicado en revista especializada FREDDY AVILA DOMINGUEZ, Pandillas: la guerra oculta . En: Colombia Noventay [14]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 14,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.377
+  },
+  {
+    "id": "R02",
+    "kind": "relacional",
+    "query": "¿Qué investigadores de Antioquia han trabajado en biotecnología?",
+    "expected": [
+      "Marìa Carolina García CHAVES",
+      "Catarina PÁSSARO CARVALHO",
+      "Dorely David Gómez",
+      "Laura Cristina Rojas Bedoya"
+    ],
+    "found": [
+      "Marìa Carolina García CHAVES",
+      "Catarina PÁSSARO CARVALHO",
+      "Dorely David Gómez",
+      "Laura Cristina Rojas Bedoya"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En ANTIOQUIA, los investigadores con evidencia de biotecnología son:\n- Laura Cristina Rojas Bedoya (articulos):  their colorant and antibacterial capacity . En: Colombia Revista Colombiana De Biotecnología ISSN: 1909-8758 ed: Instituto de Estudios Políticos y Relaciones Internacionales de la Universidad Nacional de Colombia v. 22 fasc. p.60 - 69 ,2020, DOI: 10.15446/rev [1]\n- Dorely David Gómez (articulos): 023, DOI: 10.3390/foods12051001 Palabras: abejas, Antioxidants, apis mellifera, Biotecnología, caracterización, Producción bibliográfica - Artículo - Publicado en revista especializada DORELY DAVID GOMEZ, FELIPE ROJAS RODAS, ISABEL CRISTINA ZAPATA VAHOS, JAIME [2]\n- Catarina PÁSSARO CARVALHO (proyectos):  y responsabilidad social CTI Fortalecimientos de los Servicios Tecnológicos en Biotecnología ofrecidos en la Red TecnoParque Nodo Rionegro a las Empresas, beneficiando los programas de formación y el Sistema SENNOVA en el Oriente de Antioquia y Colombia Inici [3]\n- Marìa Carolina García CHAVES (articulos): de inhibición de la actividad metanogénica . En: Colombia Revista Colombiana De Biotecnología ISSN: 0123-3475 ed: Instituto de Estudios Políticos y Relaciones Internacionales de la Universidad Nacional de Colombia v. 5 fasc. 2 p.23 - 31 ,2003, DOI: Palabras: A [4]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 4,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.098
+  },
+  {
+    "id": "R03",
+    "kind": "relacional",
+    "query": "¿Qué investigadores del Meta han trabajado en biodiversidad?",
+    "expected": [
+      "Karen Ximena Sandoval Parra",
+      "Hernando Delgado Huertas",
+      "Juan Antonio Ramirez Merlano"
+    ],
+    "found": [
+      "Karen Ximena Sandoval Parra",
+      "Hernando Delgado Huertas",
+      "Juan Antonio Ramirez Merlano"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En META, los investigadores con evidencia de biodiversidad son:\n- Luz Stella Suárez Suárez (proyectos): roducto de esta investigación se elaborara una publicación donde se describa la biodiversidad y las características de las especies de marantáceas presentes en el departamento del Metá y se establecerá una colección viva de las especies. [1]\n- Hernando Delgado Huertas (proyectos):  ante sus graves impactos ambientales sobre los recursos naturales suelo, agua, biodiversidad y a través de éstos, con su efecto detrimental en la calidad de los alimentos producidos y en la salud humana. Por lo anterior, es perentorio un cambio de paradigma o [2]\n- Juan Antonio Ramirez Merlano (proyectos):  Diciembre 2010 Fin: Diciembre 2010 Duración 12 Resumen Colombia posee una gran biodiversidad en ictiofauna (Vari y Malabarba, 1998; Lasso et al., 2004), de los grupos de interés por su alto valor y consumo están los silúridos (bagres), dentro de este grupo, e [3]\n- Karen Ximena Sandoval Parra (articulos): 4 ,2022, DOI: 10.22490/21456453.4630 Palabras: Agronegocios, Frontera agrícola, Biodiversidad, Deforestación, Análisis de imágenes satelitales, Producción bibliográfica - Artículo - Publicado en revista especializada NICOLS DAYANNA REINA GUZMAN, KAREN XIMENA S [4]\n- Miguel Angel Navarro Ramírez (proyectos): Por lo cual, el proyecto enmarcado en la caracterización de la biodiversidad, inicia con la caracterización de un hongo en el campus del Universidad, buscando contribuir al conocimiento de la micodiversidad del campus y su potencial biotecnológico. Estos estud [5]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 5,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.115
+  },
+  {
+    "id": "R04",
+    "kind": "relacional",
+    "query": "¿Qué investigadores del Magdalena han trabajado en salud mental?",
+    "expected": [
+      "Olena Klimenko Klimenko",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar"
+    ],
+    "found": [
+      "Olena Klimenko Klimenko",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En MAGDALENA, los investigadores con evidencia de salud mental son:\n- Fernando Robert FERREL ORTEGA (proyectos):  que atienden y registran conductas violentas y o desadaptativas que afectan la salud mental. También se encontró que dos de las entidades registran sus datos en Aplicativos Institucionales por Internet (ICBF y SENA), pero no la Casa de Justicia, sin embargo,  [1]\n- Maria Paola Jimenez Villamizar (articulos): - Artículo - Publicado en revista especializada MARIA PAOLA JIMENEZ VILLAMIZAR, Salud mental y bienestar en doctorandos mexicanos y españoles: un estudio transcultural . En: Colombia DUAZARY ISSN: 2389-783X ed: v. 22 fasc. p.1 - 12 ,2025, DOI: 10.21676/2389783 [2]\n- Olena Klimenko Klimenko (capitulos_libro): Z, Tipo: Capítulo de libro OLENA KLIMENKO KLIMENKO, Perspectiva humanista de la salud mental: Un análisis reflexivo Ethos: Buenas prácticas de salud mental . En: Colombia ISBN: 978-628-7661-73-8- ed: Instituto Latinoamericano de Altos Estudios , v. , p.35 - 55 [3]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 3,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.078
+  },
+  {
+    "id": "R05",
+    "kind": "relacional",
+    "query": "¿Qué investigadores de Santander han trabajado en salud pública?",
+    "expected": [
+      "Elena Stashenko",
+      "César Alonso Valenzuela Toledo",
+      "Juliana Alexandra Hernández Vargas"
+    ],
+    "found": [
+      "Elena Stashenko",
+      "César Alonso Valenzuela Toledo",
+      "Juliana Alexandra Hernández Vargas"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En SANTANDER, los investigadores con evidencia de salud pública son:\n- Patricio López Jaramillo (capitulos_libro): na General e Interna, Ciencias Médicas y de la Salud -- Ciencias de la Salud -- Salud Pública, Tipo: Otro capítulo de libro publicado PATRICIO LOPEZ JARAMILLO, Tipo: Otro capítulo de libro publicado FEDERICO SILVA, Tipo: Otro capítulo de libro publicado RONALD [1]\n- Elena Stashenko (proyectos): iales de plantas endémicas en Santander sobre microorganismos de importancia en salud pública con fines biocomerciales. Inicio: Noviembre 2010 Fin: Octubre 2011 Duración Resumen Determinar la actividad antimicobacteriana de los aceites esenciales y extractos v [2]\n- Camilo Alipios Cruz Merchán (proyectos): S), Instituciones Políticas y Opinión Pública (A MINCIENCIAS) Calidad de Vida y Salud Pública (A1 MINCIENCIAS); Investigación Organizacional (A MINCIENCIAS); Lenguaje y Educación (A MINCIENCIAS); Transdisciplinariedad, Cultura y Política (B MINCIENCIAS); Dinám [3]\n- César Alonso Valenzuela Toledo (proyectos): os laboratorios clínicos que apoyan la vigilancia de enfermedades de interés en salud pública, crónicas no trasmisibles, en las ciudades de Medellín y Cali, Colombia Inicio: Septiembre 2019 Duración Resumen Tipo de proyecto: Investigación y desarrollo Testing  [4]\n- Golda Meyer Torres Vargas (articulos): lógica del suero ácido derivado del queso doble crema . En: Colombia REVISTA DE SALUD PUBLICA ISSN: 2539-3596 ed: Universidad Nacionalde Colombia v. 24 fasc. 6 p.1 - 10 ,2022, DOI: 10.15446/rsap Palabras: lactosuero ácido, lactosuero, queso, gestión de calidad [5]\n- Juliana Alexandra Hernández Vargas (libros): ínica -- Hematología, Ciencias Médicas y de la Salud -- Ciencias de la Salud -- Salud Pública, Ciencias Médicas y de la Salud -- Ciencias de la Salud -- Epidemiología, Fin libros Inicio capitulos libro [6]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 6,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.085
+  },
+  {
+    "id": "R06",
+    "kind": "relacional",
+    "query": "¿Qué integrantes del grupo Ciencias de la Salud Humboldt han trabajado en educación?",
+    "expected": [
+      "Martha Beatriz Mora Castro",
+      "LUISA MARIA RESTREPO HURTADO",
+      "Maria Camila Naranjo Rincon"
+    ],
+    "found": [
+      "Martha Beatriz Mora Castro",
+      "LUISA MARIA RESTREPO HURTADO",
+      "Maria Camila Naranjo Rincon"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "En Ciencias de la Salud Humboldt, los investigadores con evidencia de educación son:\n- Martha Beatriz Mora Castro (proyectos): omiciliadas en Armenia, seleccionadas del Sistema Nacional de Información de la Educación Superior (SNIES), quienes son: Universidad del Quindío, CUEAVH, Universidad Gran Colombia, EAM. Resultados: El chi cuadrado mostró que no existe relación estadísticamente [1]\n- LUISA MARIA RESTREPO HURTADO (proyectos):  nuestros clientes de manera integral y dinámica con diferentes alternativas de educación, brindando a las instituciones educativas comodidad en contratación y bienestar institucional. En concordancia, Se llevara a cabo la ejecución del presente proyecto en la [2]\n- Maria Camila Naranjo Rincon (proyectos):  SASER se constituye con el fin de llevar a cabo estrategias donde por medio de educación ante una de las problemáticas que impiden o retrasan dicho proceso, como lo es el embarazo a edad temprana, se contribuya a la prevención en jóvenes y adolescentes. La em [3]",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 3,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.33
+  },
+  {
+    "id": "C01",
+    "kind": "comparativa",
+    "query": "¿Quién tiene más artículos publicados, Elena Stashenko u Olena Klimenko Klimenko?",
+    "expected": [
+      "314",
+      "126",
+      "Elena"
+    ],
+    "found": [
+      "314",
+      "126",
+      "Elena"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Olena Klimenko Klimenko tiene 126 artículos registrados [1]; Elena Stashenko tiene 314 artículos registrados [2]. Por tanto, Elena Stashenko tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.039
+  },
+  {
+    "id": "C02",
+    "kind": "comparativa",
+    "query": "¿Quién tiene más artículos publicados, Jose Fernando Gonzalez Maya o Victor Gonzalez Betancourt?",
+    "expected": [
+      "168",
+      "84",
+      "Jose Fernando"
+    ],
+    "found": [
+      "168",
+      "84",
+      "Jose Fernando"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Jose Fernando Gonzalez Maya tiene 168 artículos registrados [1]; Victor Gonzalez Betancourt tiene 84 artículos registrados [2]. Por tanto, Jose Fernando Gonzalez Maya tiene más [1].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.044
+  },
+  {
+    "id": "C03",
+    "kind": "comparativa",
+    "query": "¿Quién ha realizado más proyectos, Elena Stashenko o Raúl Castro Rodríguez?",
+    "expected": [
+      "68",
+      "52",
+      "Elena"
+    ],
+    "found": [
+      "68",
+      "52",
+      "Elena"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Raúl Castro Rodríguez tiene 52 proyectos registrados [1]; Elena Stashenko tiene 68 proyectos registrados [2]. Por tanto, Elena Stashenko tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.046
+  },
+  {
+    "id": "C04",
+    "kind": "comparativa",
+    "query": "¿Quién ha realizado más proyectos, Orlando Londoño Betancourt o Liliana Marcela Moreno Turriago?",
+    "expected": [
+      "45",
+      "29",
+      "Orlando"
+    ],
+    "found": [
+      "45",
+      "29",
+      "Orlando"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Liliana Marcela Moreno Turriago tiene 29 proyectos registrados [1]; Orlando LONDOÑO BETANCOURT tiene 45 proyectos registrados [2]. Por tanto, Orlando LONDOÑO BETANCOURT tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.052
+  },
+  {
+    "id": "C05",
+    "kind": "comparativa",
+    "query": "¿Quién ha publicado más libros, Olga Lucia Bejarano Bejarano o Jorge Mendoza García?",
+    "expected": [
+      "11",
+      "9",
+      "Olga"
+    ],
+    "found": [
+      "11",
+      "9",
+      "Olga"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Olga Lucia Bejarano Bejarano tiene 11 libros registrados [1]; Jorge Mendoza García tiene 9 libros registrados [2]. Por tanto, Olga Lucia Bejarano Bejarano tiene más [1].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.071
+  },
+  {
+    "id": "C06",
+    "kind": "comparativa",
+    "query": "¿Quién ha publicado más libros, Carlos Iván García Suárez o Sandra Milena Delgado García?",
+    "expected": [
+      "15",
+      "7",
+      "Carlos"
+    ],
+    "found": [
+      "15",
+      "7",
+      "Carlos"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Según las hojas de vida completas: Sandra Milena Delgado García tiene 7 libros registrados [1]; Carlos Iván García Suárez tiene 15 libros registrados [2]. Por tanto, Carlos Iván García Suárez tiene más [2].",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 2,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.074
+  },
+  {
+    "id": "K01",
+    "kind": "conteo",
+    "query": "¿Cuántos artículos ha publicado Elena Stashenko?",
+    "expected": [
+      "314"
+    ],
+    "found": [
+      "314"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Elena Stashenko tiene 314 artículos registrados [1] según su hoja de vida.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.02
+  },
+  {
+    "id": "K02",
+    "kind": "conteo",
+    "query": "¿Cuántos proyectos ha realizado Elena Stashenko?",
+    "expected": [
+      "68"
+    ],
+    "found": [
+      "68"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Elena Stashenko tiene 68 proyectos registrados [1] según su hoja de vida.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.028
+  },
+  {
+    "id": "K03",
+    "kind": "conteo",
+    "query": "¿Cuántos libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "expected": [
+      "11"
+    ],
+    "found": [
+      "11"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Olga Lucia Bejarano Bejarano tiene 11 libros registrados [1] según su hoja de vida.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.028
+  },
+  {
+    "id": "A01",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo CUIDAR?",
+    "expected": [
+      "14",
+      "ANA MARIA CASTAÑEDA FIGUEROA",
+      "Valentina Quintero Montoya"
+    ],
+    "found": [
+      "14",
+      "ANA MARIA CASTAÑEDA FIGUEROA",
+      "Valentina Quintero Montoya"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La afiliación «CUIDAR» reúne 14 investigadores: Adriana Ospina Zamora, ANA MARIA CASTAÑEDA FIGUEROA, Christian Mauricio Gómez Ruiz, DIEGO ANDRES BUSTOS CARRERA, goretty del pilar losada garcia, JENNIFER MAGALY SILVA CARDOZO, JUAN CARLOS MONCALEANO SUAREZ, Juan Guillermo Gacia Garcia, karla fernanda bahamon guzman bahamon guzman, LUIS ARLEY TRUJILLO MANZO, Maria Alejandra Torres Soto, Naren Mateo Rojas Artunduaga, Ricardo Castaño Alarcón, Valentina Quintero Montoya.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 14,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.052
+  },
+  {
+    "id": "A02",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el departamento de Antioquia?",
+    "expected": [
+      "57"
+    ],
+    "found": [
+      "57"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La afiliación «ANTIOQUIA» reúne 57 investigadores: ADRIANA YELITZA ISAZA MARIN, Alejandra Jiménez Quintero, Alexandra del Pilar Mantilla Rey, Ariel Felipe Bermúdez Cortes, Aurelio Enrique Mejía Mejía, Camilo Andrés Páramo Velásquez, Camilo Gil Taborda, Carlos Alberto Palacio Acosta, Catarina PÁSSARO CARVALHO, Cecilia María Díaz Soto, Daniel Marín Vélez, Daniela Diaz Melendez, Diana Isabel Garcia Posada, Diana Ruiz Rojas, Dorely David Gómez, Edith Arbeláez Jaramillo, Erica Ramírez López, Gabriela Mercado Avendaño, Isabel Maria Fernandez Agudelo, Jaime Alberto Ramírez Arbeláez, Jesús Antonio Barrera Cabrera, Jonathan Stiven Guerra Alzate, Jorge Aubad Echeverri, Jose Julian Aristizabal Hernandez, Juan Andrés Delgado Restrepo, Juan Camilo Tangarife Ramirez, Juan José Vélez Sánchez, Jésica Andrea Isaza López, Lady Egle Gutiérrez Restrepo, Laura Cristina Rojas Bedoya. Hay 27 más en el corpus.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 30,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.031
+  },
+  {
+    "id": "A03",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo GAIA?",
+    "expected": [
+      "14"
+    ],
+    "found": [
+      "14"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La afiliación «GAIA» reúne 14 investigadores: Ariel Felipe Bermúdez Cortes, Daniel Marín Vélez, Daniela Diaz Melendez, Erica Ramírez López, Jesús Antonio Barrera Cabrera, Jorge Aubad Echeverri, Juan Camilo Tangarife Ramirez, Ludy Yanith Pineda Alarcón, LUIS FERNANDO VÁSQUEZ BEDOYA, Luis Norberto Parra Sánchez, Maria Cecilia Escobar Restrepo, Marìa Carolina García CHAVES, Paola Andrea Burgos Arroyo, Sandra Liliana Aristizábal Duque.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 14,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.032
+  },
+  {
+    "id": "A04",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo INNOVACION ESREY?",
+    "expected": [
+      "10"
+    ],
+    "found": [
+      "10"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La afiliación «INNOVACION ESREY» reúne 10 investigadores: ALEXANDER TOLOZA ARDILA, Carlos Arturo Pineda Niño, Carolina Barrera Jiménez, FABIAN ERNESTO VELEZ PALOMA, Gladys Yolanda Basto Florez, Hilda Tulia Solano Morales, Jefferson Andrey Corredor Espindola, jhoann sebastian roncancio camacho, JUAN GUILLERMO AMOROCHO OSORIO, Smith Ibeth Guerrero Rodriguez.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 10,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.051
+  },
+  {
+    "id": "D01",
+    "kind": "desambiguacion",
+    "query": "¿Quién es Ana Maria?",
+    "expected": [
+      "4",
+      "ana maria gonzalez uribe",
+      "Ana Maria Arenas Mejia"
+    ],
+    "found": [
+      "4",
+      "ana maria gonzalez uribe",
+      "Ana Maria Arenas Mejia"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "Encontré 4 investigadores que coinciden con «¿Quién es Ana Maria?»: ana maria gonzalez uribe, Ana Maria Arenas Mejia, ANA MARIA CASTAÑEDA FIGUEROA, ANA MARÍA ENRÍQUEZ ZAMUDIO. Indica el nombre completo para consultar una hoja concreta.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 4,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.029
+  },
+  {
+    "id": "D02",
+    "kind": "desambiguacion",
+    "query": "¿Quién es Tannia Alvarez?",
+    "expected": [
+      "Tannia Alvarez Meneses"
+    ],
+    "passed": false,
+    "error": "<HTTPError 429: 'Too Many Requests'>",
+    "answer": ""
+  },
+  {
+    "id": "F01",
+    "kind": "fuente",
+    "query": "Dame el enlace de la hoja de vida de Elena Stashenko.",
+    "expected": [
+      "cod_rh=0000009962"
+    ],
+    "found": [
+      "cod_rh=0000009962"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La hoja de vida de Elena Stashenko está en: https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000009962",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.021
+  },
+  {
+    "id": "F02",
+    "kind": "fuente",
+    "query": "Dame el enlace de la hoja de vida de Olena Klimenko Klimenko.",
+    "expected": [
+      "cod_rh=0000757896"
+    ],
+    "found": [
+      "cod_rh=0000757896"
+    ],
+    "missing": [],
+    "passed": true,
+    "answer": "La hoja de vida de Olena Klimenko Klimenko está en: https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000757896",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 1,
+    "out_of_range": [],
+    "sufficient": true,
+    "elapsed": 0.023
+  },
+  {
+    "id": "N01",
+    "kind": "negativa",
+    "query": "¿Qué investigadores trabajan en computación cuántica?",
+    "expected": [],
+    "found": [],
+    "missing": [],
+    "passed": true,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 0,
+    "out_of_range": [],
+    "sufficient": false,
+    "elapsed": 0.051
+  },
+  {
+    "id": "N02",
+    "kind": "negativa",
+    "query": "¿Cuál es la capital de Francia?",
+    "expected": [],
+    "found": [],
+    "missing": [],
+    "passed": true,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 0,
+    "out_of_range": [],
+    "sufficient": false,
+    "elapsed": 0.162
+  },
+  {
+    "id": "N03",
+    "kind": "negativa",
+    "query": "¿Qué investigadores trabajan en astrobiología?",
+    "expected": [],
+    "found": [],
+    "missing": [],
+    "passed": true,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "sources": 0,
+    "out_of_range": [],
+    "sufficient": false,
+    "elapsed": 0.065
+  },
+  {
+    "id": "M01",
+    "kind": "multi-turno",
+    "query": "¿Cuántos artículos tiene Elena Stashenko? / ¿Y Olena Klimenko?",
+    "answer_first": "Elena Stashenko tiene 314 artículos registrados [1] según su hoja de vida.",
+    "answer_second": "Olena Klimenko Klimenko tiene 126 artículos registrados [1] según su hoja de vida.",
+    "usage_first": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "usage_second": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed_first": 0.047,
+    "elapsed_second": 0.041,
+    "passed": true
+  }
+]

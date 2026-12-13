@@ -3,14 +3,19 @@
 Wires the adapters, services and use cases into singletons.
 """
 
+import logging
+import sqlite3
 from functools import lru_cache
 from pathlib import Path
 
+from app.application.services.affiliation_directory import AffiliationDirectory
 from app.application.services.generation_service import GenerationService
+from app.application.services.name_directory import NameDirectory
 from app.application.services.record_counter import RecordCounter
 from app.application.services.retrieval_service import RetrievalService
 from app.application.use_cases.chat_use_case import ChatUseCase
 from app.core.config import get_settings
+from app.domain.interfaces.evidence_index import IEvidenceIndex
 from app.domain.interfaces.llm_provider import ILLMProvider
 from app.domain.interfaces.metadata_provider import IMetadataProvider
 from app.domain.interfaces.query_analyzer import IQueryAnalyzer
@@ -27,7 +32,14 @@ from app.infrastructure.ingestion import (
 from app.infrastructure.llm import build_llm_provider
 from app.infrastructure.repositories.metadata_repository import CsvMetadataRepository
 from app.infrastructure.reranking import WeightedReranker
+from app.infrastructure.search import (
+    EvidenceIndexError,
+    SqliteEvidenceIndex,
+    SqliteEvidenceIndexBuilder,
+)
 from app.infrastructure.vectorstore import QdrantAdapter
+
+logger = logging.getLogger(__name__)
 
 
 @lru_cache
@@ -36,6 +48,8 @@ def _get_embedding_provider() -> HuggingFaceAdapter:
     return HuggingFaceAdapter(
         model_name=settings.embedding_model_name,
         device=settings.embedding_device,
+        batch_size=settings.embedding_batch_size,
+        num_threads=settings.embedding_num_threads or None,
     )
 
 
@@ -74,6 +88,32 @@ def _get_metadata_provider() -> IMetadataProvider | None:
     return CsvMetadataRepository(settings.metadata_csv_path)
 
 
+def _declared_evidence_path() -> Path | None:
+    """Ruta configurada del índice de evidencia (exista o no)."""
+    settings = get_settings()
+    if settings.evidence_index_path:
+        return Path(settings.evidence_index_path)
+    return Path("data/processed") / f"evidence_{settings.qdrant_collection}.sqlite"
+
+
+@lru_cache
+def _get_evidence_index() -> IEvidenceIndex | None:
+    """Índice léxico de evidencia (opcional).
+
+    Se resuelve, en orden: ``EVIDENCE_INDEX_PATH`` y
+    ``data/processed/evidence_<colección>.sqlite``. Si el archivo no existe o
+    no es compatible, el sistema sigue funcionando con la búsqueda vectorial.
+    """
+    candidate = _declared_evidence_path()
+    if candidate is None or not candidate.is_file():
+        return None
+    try:
+        return SqliteEvidenceIndex(candidate)
+    except EvidenceIndexError as error:
+        logger.warning("Índice de evidencia no usable (%s): %s", candidate, error)
+        return None
+
+
 @lru_cache
 def _get_query_analyzer() -> IQueryAnalyzer:
     # Analizador determinista: clasifica por reglas (nombres + secciones +
@@ -86,9 +126,11 @@ def _get_query_analyzer() -> IQueryAnalyzer:
             for metadata in provider.list_researchers()
             if metadata.name
         ]
+        affiliations = provider.list_affiliations()
     else:
         names = _get_vector_store().list_authors()
-    return DeterministicQueryAnalyzer(names)
+        affiliations = []
+    return DeterministicQueryAnalyzer(names, affiliations)
 
 
 @lru_cache
@@ -96,7 +138,10 @@ def get_chat_use_case() -> ChatUseCase:
     settings = get_settings()
     normalizer = AcronymNormalizer()
     reranker = WeightedReranker()
-    conversation_store = InMemoryConversationStore(max_history=settings.max_history)
+    conversation_store = InMemoryConversationStore(
+        max_history=settings.max_history,
+        max_sessions=settings.max_conversation_sessions,
+    )
 
     retrieval_service = RetrievalService(
         normalizer=normalizer,
@@ -117,6 +162,9 @@ def get_chat_use_case() -> ChatUseCase:
         generation_service=generation_service,
         conversation_store=conversation_store,
         record_counter=RecordCounter(_get_vector_store()),
+        affiliation_directory=AffiliationDirectory(_get_metadata_provider()),
+        name_directory=NameDirectory(_get_metadata_provider()),
+        evidence_index=_get_evidence_index(),
     )
 
 
@@ -127,8 +175,21 @@ def get_indexer() -> Indexer:
     normalizer = AcronymNormalizer()
     chunker = LogicalUnitChunker(max_chunk_size=settings.chunk_size)
     ingestor = CsvIngestor(cleaner, normalizer, chunker, _get_metadata_provider())
+    evidence_path = _declared_evidence_path()
+    evidence_writer = None
+    if evidence_path is not None:
+        try:
+            evidence_writer = SqliteEvidenceIndexBuilder(evidence_path)
+        except (sqlite3.Error, OSError) as error:
+            # En Docker el directorio de datos suele montarse como solo lectura.
+            # La ingesta sigue funcionando en Qdrant; solo se omite la
+            # actualización incremental del índice léxico.
+            logger.warning(
+                "Índice de evidencia sin escritura (%s): %s", evidence_path, error
+            )
     return Indexer(
         ingestor=ingestor,
         embedding_provider=_get_embedding_provider(),
         vector_store=_get_vector_store(),
+        evidence_index=evidence_writer,
     )

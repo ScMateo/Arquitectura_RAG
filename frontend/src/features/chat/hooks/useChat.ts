@@ -29,12 +29,13 @@ function isAbort(error: unknown): boolean {
 }
 
 function messageFrom(error: unknown): string {
-  if (error instanceof ChatApiError && error.status === 429) {
-    return "Se alcanzó el límite de consultas del proveedor. Espera un momento e inténtalo de nuevo.";
+  if (error instanceof ChatApiError) {
+    if (error.status === 429 && /estado 429/.test(error.message)) {
+      return "Se alcanzó el límite de consultas del proveedor. Espera un momento e inténtalo de nuevo.";
+    }
+    return error.message;
   }
-  return error instanceof ChatApiError
-    ? error.message
-    : "No fue posible obtener la respuesta. Inténtalo de nuevo.";
+  return "No fue posible obtener la respuesta. Inténtalo de nuevo.";
 }
 
 /**
@@ -144,6 +145,9 @@ export function useChat({
               const sufficient = event.sufficient ?? undefined;
               applyAssistant(assistantId, (message) => ({
                 ...message,
+                // The backend aligns citations once the full answer is known;
+                // replace the streamed text so `[n]` maps to `sources[n - 1]`.
+                content: event.content ?? message.content,
                 status: "complete",
                 usage,
                 sufficient,

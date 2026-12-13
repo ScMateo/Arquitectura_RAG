@@ -22,6 +22,31 @@ QUERY_STOPWORDS = frozenset({
 # Límite máximo de tamaño de una unidad lógica (fallback de segmentación).
 CHUNK_SIZE = 1500
 
+# Límites de recuperación/listados. Se ajustan por configuración, no por
+# investigador, para que sigan funcionando al crecer el corpus.
+GENERAL_RETRIEVAL_LIMIT = 500
+AFFILIATION_THEME_MAX_MEMBERS = 100
+MAX_THEME_LISTED = 60
+MAX_AFFILIATION_THEME_LISTED = 30
+DEFAULT_CONTEXT_CHUNKS = 15
+
+# Sinónimos de temas para la búsqueda híbrida. Se aplican a la consulta de
+# recuperación, no al prompt: el contexto y los tokens no aumentan. Las claves
+# van sin acentos porque la consulta se compara con ``fold_text``.
+QUERY_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "aprendizaje automatico": ("machine learning", "deep learning"),
+    "inteligencia artificial": ("artificial intelligence", "machine learning"),
+    "ciencia de datos": ("data science",),
+    "procesamiento de lenguaje natural": ("natural language processing",),
+    "vision por computador": ("computer vision",),
+    "cambio climatico": ("climate change",),
+    "salud publica": ("public health",),
+    "salud mental": ("mental health",),
+    "biodiversidad": ("biodiversity",),
+    "biotecnologia": ("biotechnology",),
+    "cancer": ("cancer",),
+}
+
 # Prioridad de secciones CvLAC para re-ranking (REQUISITOS_RECUPERACION.md).
 # Menor valor = mayor prioridad en el contexto enviado al modelo.
 SECTION_PRIORITY: dict[str, int] = {
@@ -49,6 +74,46 @@ SECTION_PRIORITY: dict[str, int] = {
     "par_evaluador": 5,
 }
 
+# Fuerza de la evidencia por sección para los listados temáticos deterministas.
+# Menor valor = evidencia más directa de que el investigador trabaja en el tema:
+#   1. Producción verificable (artículos, proyectos, libros, capítulos).
+#   2. Otros productos y actividades de investigación.
+#   3. Contexto (formación, experiencia, eventos): menciones incidentales.
+# Así un curso de "salud pública" no compite con un artículo sobre el tema.
+EVIDENCE_SECTION_RANK: dict[str, int] = {
+    "articulos": 1,
+    "proyectos": 1,
+    "libros": 1,
+    "capitulos_libro": 1,
+    "software": 2,
+    "productos_tecnologicos": 2,
+    "patentes": 2,
+    "insumos_politica": 2,
+    "procesos_tecnicas": 2,
+    "desarrollos_web": 2,
+    "manuales_guias": 2,
+    "trabajos_dirigidos": 2,
+    "identificacion": 3,
+    "formacion_academica": 3,
+    "formacion_complementaria": 3,
+    "experiencia_profesional": 3,
+    "evento_cientifico": 3,
+    "asesorias": 3,
+    "redes_conocimiento": 3,
+    "redes_sociales": 3,
+    "identificadores_autor": 3,
+    "par_evaluador": 3,
+}
+
+# Secciones que cuentan como evidencia directa de trabajo en un tema. Los
+# listados temáticos las usan primero y solo caen al resto si no hay ninguna.
+PRODUCTIVE_SECTIONS: tuple[str, ...] = (
+    "articulos",
+    "proyectos",
+    "libros",
+    "capitulos_libro",
+)
+
 # Palabras clave que indican la sección solicitada por una consulta específica,
 # en orden de especificidad (las frases más largas primero). Permiten que el
 # re-ranking priorice la sección realmente preguntada (REQUISITOS_RECUPERACION.md).
@@ -59,7 +124,7 @@ SECTION_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "formacion_academica",
-        ("formación académica", "formacion academica", "formación", "formacion", "pregrado", "maestría", "maestria", "doctorado", "título"),
+        ("formación académica", "formacion academica", "formación", "formacion", "académica", "academica", "pregrado", "maestría", "maestria", "doctorado", "título"),
     ),
     (
         "experiencia_profesional",
@@ -84,3 +149,13 @@ SECTION_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("redes_sociales", ("red social", "redes sociales")),
     ("par_evaluador", ("par evaluador", "evaluador")),
 )
+
+# Palabras clave genéricas: identifican una sección solo si no hay una mención
+# más específica. Por ejemplo, "publicado" no debe convertir una pregunta sobre
+# libros en una búsqueda de artículos, y "formación" no debe competir con
+# "formación complementaria". Esto se resuelve por datos, no por investigador.
+SECTION_WEAK_KEYWORDS: dict[str, frozenset[str]] = {
+    "formacion_academica": frozenset({"formación", "formacion"}),
+    "experiencia_profesional": frozenset({"experiencia"}),
+    "articulos": frozenset({"publicado"}),
+}

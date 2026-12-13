@@ -83,7 +83,7 @@ class Judge:
             answer=answer,
         )
         try:
-            raw = self._llm_provider.generate(prompt)
+            raw = self._llm_provider.generate(prompt).text
         except Exception:  # noqa: BLE001 - the judge is best-effort, never fatal
             return None
 

@@ -1,15 +1,29 @@
-"""Generation service: composes the prompt and invokes the LLM."""
+"""Generation service: composes the prompt and invokes the LLM.
 
-from collections.abc import Iterator
+El servicio no guarda estado de la última llamada. Cada ``generate`` devuelve
+un ``GenerationResult`` con su texto, sus fragmentos y su consumo; cada
+``generate_stream`` devuelve un flujo que expone el mismo resultado al
+terminar. Así dos peticiones concurrentes no pueden intercambiar contexto ni
+métricas.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass, field
 
 from ...core.constants import INSUFFICIENT_ANSWER
 from ...domain.entities.chunk import Chunk
 from ...domain.entities.message import Message
 from ...domain.interfaces.llm_provider import ILLMProvider
+from ...domain.value_objects.llm_response import LLMStream
 from ...domain.value_objects.token_usage import TokenUsage
 
-# Rough token estimate for the context budget. Spanish text averages ~4 chars
-# per token; a conservative divisor keeps the prompt under the real limit.
+# Rough token estimate for the context budget. Spanish prose averages ~4
+# chars/token, but CvLAC text mixes prose with identifiers, years and acronyms
+# that tokenize denser. Un divisor menor (3) reduce el prompt, pero cambia el
+# número de fragmentos incluidos y exige revalidar las respuestas generativas;
+# se mantiene 4 hasta poder repetir esa validación con cupo disponible.
 _CHARS_PER_TOKEN = 4
 
 _SYSTEM_INSTRUCTION = (
@@ -17,15 +31,72 @@ _SYSTEM_INSTRUCTION = (
     "CvLAC. Responde usando exclusivamente el contexto proporcionado y no uses "
     "conocimiento externo; no inventes datos, años ni títulos que no aparezcan "
     "en el contexto. Si el contexto contiene información relacionada con la "
-    "pregunta, responde de forma concreta, indica el investigador y la sección "
-    "de donde proviene y cita el fragmento que sustenta cada afirmación con su "
+    "pregunta, responde de forma concreta: indica el investigador, la sección "
+    "y el dato del fragmento que responde a la pregunta, y cita el fragmento "
+    "que sustenta cada afirmación con su "
     "número entre corchetes (por ejemplo [1] o [3]); no uses otros formatos de "
     "cita. Si el prompt incluye DATOS VERIFICADOS, úsalos como cifra oficial "
-    "para totales y comparaciones y no los recalcules a partir de los "
-    "fragmentos; esas cifras no se citan con corchetes, solo se citan los "
-    "fragmentos del CONTEXTO. Si el contexto está vacío o no guarda relación "
+    "para totales y comparaciones, responde con esa cifra exacta y no la "
+    "recalcules ni la sustituyas por un conteo de los fragmentos; esas cifras "
+    "no se citan con corchetes, solo se citan los "
+    "fragmentos del CONTEXTO. No atribuyas un tema a un investigador si el "
+    "fragmento no contiene el término o un sinónimo directo; no infieras temas "
+    "por asociación. Si la pregunta pide un resumen o trayectoria, incluye todas "
+    "las cifras de DATOS VERIFICADOS. Si pide investigadores que cumplan una "
+    "condición, enumera a todos los que aparezcan en el contexto y la cumplan; "
+    "no omitas ninguno. No inventes títulos ni uses textos como «Otro libro "
+    "publicado»; si el fragmento no trae el título, omítelo. Si el contexto está vacío o no guarda relación "
     f"con la pregunta, responde exactamente con esta frase y nada más: «{INSUFFICIENT_ANSWER}»"
 )
+
+
+@dataclass(frozen=True)
+class GenerationResult:
+    """Resultado completo de una generación.
+
+    Attributes:
+        text: Texto generado.
+        used_context: Fragmentos que realmente entraron en el prompt.
+        usage: Tokens consumidos por esta llamada.
+    """
+
+    text: str
+    used_context: tuple[Chunk, ...] = ()
+    usage: TokenUsage = field(default_factory=TokenUsage)
+
+
+class GenerationStream:
+    """Flujo incremental con su resultado asociado.
+
+    Se consume como cualquier iterable de textos. Cuando termina, ``result``
+    devuelve el texto completo, los fragmentos usados y el consumo de tokens de
+    *esa* llamada.
+    """
+
+    def __init__(
+        self,
+        llm_stream: LLMStream,
+        used_context: Sequence[Chunk],
+    ) -> None:
+        self._llm_stream = llm_stream
+        self._used_context = tuple(used_context)
+        self._finished = False
+
+    def __iter__(self) -> Iterator[str]:
+        yield from self._llm_stream
+        self._finished = True
+
+    @property
+    def result(self) -> GenerationResult:
+        if not self._finished:
+            raise RuntimeError(
+                "El flujo de generación debe consumirse completo antes de leer su resultado."
+            )
+        return GenerationResult(
+            text=self._llm_stream.text,
+            used_context=self._used_context,
+            usage=self._llm_stream.usage,
+        )
 
 
 class GenerationService:
@@ -40,7 +111,6 @@ class GenerationService:
         self._llm_provider = llm_provider
         self._system_instruction = system_instruction
         self._max_context_tokens = max_context_tokens
-        self._last_context: list[Chunk] = []
 
     def generate(
         self,
@@ -48,9 +118,16 @@ class GenerationService:
         context: list[Chunk],
         history: list[Message],
         facts: str = "",
-    ) -> str:
-        prompt = self._build_prompt(query, context, history, facts)
-        return self._llm_provider.generate(prompt)
+        scope: str = "",
+    ) -> GenerationResult:
+        """Genera una respuesta completa y devuelve su resultado por llamada."""
+        prompt, included = self._build_prompt(query, context, history, facts, scope)
+        response = self._llm_provider.generate(prompt)
+        return GenerationResult(
+            text=response.text,
+            used_context=tuple(included),
+            usage=response.usage,
+        )
 
     def generate_stream(
         self,
@@ -58,22 +135,14 @@ class GenerationService:
         context: list[Chunk],
         history: list[Message],
         facts: str = "",
-    ) -> Iterator[str]:
-        """Genera la respuesta de forma incremental (streaming)."""
-        prompt = self._build_prompt(query, context, history, facts)
-        yield from self._llm_provider.stream(prompt)
-
-    def usage(self) -> TokenUsage:
-        """Consumo de tokens de la última respuesta generada."""
-        return self._llm_provider.usage()
-
-    def used_context(self) -> list[Chunk]:
-        """Fragmentos que realmente entraron en el último prompt.
-
-        El presupuesto de tokens puede descartar fragmentos recuperados; solo
-        los incluidos sustentan la respuesta y, por tanto, las citas ``[n]``.
-        """
-        return list(self._last_context)
+        scope: str = "",
+    ) -> GenerationStream:
+        """Genera una respuesta incremental con su resultado por llamada."""
+        prompt, included = self._build_prompt(query, context, history, facts, scope)
+        return GenerationStream(
+            llm_stream=self._llm_provider.stream(prompt),
+            used_context=included,
+        )
 
     def _build_prompt(
         self,
@@ -81,9 +150,9 @@ class GenerationService:
         context: list[Chunk],
         history: list[Message],
         facts: str = "",
-    ) -> str:
+        scope: str = "",
+    ) -> tuple[str, list[Chunk]]:
         context_text, included = self._format_context(context)
-        self._last_context = included
         history_text = "\n".join(
             f"{message.role.value}: {message.content}" for message in history
         )
@@ -93,14 +162,24 @@ class GenerationService:
             if facts
             else ""
         )
-        return (
+        scope_block = (
+            "ALCANCE (los fragmentos pertenecen a esta afiliación; úsalo para "
+            f"interpretar la pregunta):\n{scope}\n\n"
+            if scope
+            else ""
+        )
+        prompt = (
             f"{self._system_instruction}\n\n"
-            f"{facts_block}"
+            f"{scope_block}"
             f"CONTEXTO:\n{context_text}\n\n"
             f"HISTORIAL:\n{history_text}\n\n"
             f"PREGUNTA: {query}\n"
+            # Los hechos van al final, junto a la pregunta: con contextos largos
+            # el modelo ignora con más facilidad un bloque colocado al principio.
+            f"{facts_block}"
             "Respuesta:"
         )
+        return prompt, included
 
     def _format_context(self, context: list[Chunk]) -> tuple[str, list[Chunk]]:
         """Formatea el contexto respetando el presupuesto de tokens.

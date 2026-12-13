@@ -4,7 +4,6 @@ import csv
 from collections.abc import Sequence
 
 import pytest
-
 from app.domain.entities.chunk import Chunk
 from app.domain.value_objects.researcher_metadata import ResearcherMetadata
 from app.domain.value_objects.section import Section
@@ -131,10 +130,18 @@ class _StubIngestor:
     def ingest(self, csv_path: str) -> Sequence[Chunk]:
         return [make_chunk(content="a"), make_chunk(content="bb")]
 
+    def ingest_rows(self, csv_path: str):
+        yield "0001", [make_chunk(content="a")]
+        yield "0002", [make_chunk(content="bb")]
+
 
 class _ManyIngestor:
     def ingest(self, csv_path: str) -> Sequence[Chunk]:
         return [make_chunk(content=f"c{index}") for index in range(5)]
+
+    def ingest_rows(self, csv_path: str):
+        for index in range(5):
+            yield f"{index:04d}", [make_chunk(content=f"c{index}")]
 
 
 def test_indexer_embeds_and_stores() -> None:
@@ -158,6 +165,33 @@ def test_indexer_embeds_in_batches() -> None:
 
     assert len(vector_store.added_chunks) == 5
     assert [len(call) for call in embeddings.document_calls] == [2, 2, 1]
+
+
+def test_indexer_resumes_from_checkpoint(tmp_path) -> None:
+    checkpoint = tmp_path / "index.checkpoint.json"
+    checkpoint.write_text('{"rows": 3, "points": 3}', encoding="utf-8")
+    embeddings = FakeEmbeddingProvider()
+    vector_store = FakeVectorStore()
+    indexer = Indexer(_ManyIngestor(), embeddings, vector_store)
+
+    indexed = indexer.index(
+        "cualquier.csv", batch_size=2, checkpoint_path=str(checkpoint)
+    )
+
+    assert indexed == 2
+    assert [chunk.content for chunk in vector_store.added_chunks] == ["c3", "c4"]
+    assert '"rows": 5' in checkpoint.read_text(encoding="utf-8")
+
+
+def test_indexer_writes_checkpoint_when_finishing(tmp_path) -> None:
+    checkpoint = tmp_path / "index.checkpoint.json"
+    vector_store = FakeVectorStore()
+    indexer = Indexer(_ManyIngestor(), FakeEmbeddingProvider(), vector_store)
+
+    indexer.index("cualquier.csv", batch_size=2, checkpoint_path=str(checkpoint))
+
+    assert len(vector_store.added_chunks) == 5
+    assert '"rows": 5' in checkpoint.read_text(encoding="utf-8")
 
 
 def test_indexer_rejects_non_positive_batch_size() -> None:

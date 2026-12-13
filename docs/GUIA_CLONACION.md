@@ -12,14 +12,18 @@ por separado (ver «Datos del corpus»).
 | Git | cualquiera reciente | Clonar y versionar |
 | Python | 3.12 | Backend, ingesta y evaluación |
 | pip + venv | incluidos en Python | Entorno aislado del backend |
-| Node.js | 18.19+ | Frontend (Vite + React 19) |
+| Node.js | 22 LTS (18.19+; evitar 23+) | Frontend (Vite + React 19) |
 | Docker + Compose | 24+ | Qdrant (y, opcional, el stack completo) |
-| Clave de API de un LLM | Gemini o Groq | Clasificación/generación |
+| Clave de API de un LLM | Groq (activo) o Gemini (alternativo) | Clasificación/generación |
 
 Qdrant puede correr como contenedor Docker **o** como binario nativo; Docker no
 es obligatorio para el backend si ya hay un Qdrant disponible. El modelo de
 embeddings (`intfloat/multilingual-e5-base`) corre en CPU y descarga ~1.1 GB la
 primera vez.
+
+**Node:** usa Node 22 LTS (`cd frontend && nvm use`, versión fijada en
+`frontend/.nvmrc`). Node 23+ activa un `localStorage` global que choca con
+`jsdom` y hace fallar las pruebas de Vitest, aunque la aplicación compile.
 
 ## 2. Clonar
 
@@ -54,8 +58,8 @@ cp .env.example .env
 Edita `.env` y define al menos:
 
 ```dotenv
-LLM_PROVIDER=gemini          # o groq
-GOOGLE_API_KEY=...           # o GROQ_API_KEY=...
+LLM_PROVIDER=groq            # proveedor activo (o gemini como alternativo)
+GROQ_API_KEY=...             # o GOOGLE_API_KEY=... si usas Gemini
 QDRANT_URL=http://localhost:6333
 QDRANT_COLLECTION=cvlac_real_sample
 ```
@@ -106,13 +110,17 @@ QDRANT_COLLECTION=cvlac_real_sample \
 CVLAC_METADATA_CSV=data/processed/real_sample_100_metadata.csv \
 PYTHONPATH=backend python scripts/index.py data/processed/real_sample_100.csv
 
-# Corpus completo (cambia la colección a cvlac_researchers)
+# Corpus completo (cambia la colección a cvlac_researchers).
+# El checkpoint permite reanudar si se interrumpe; --restart empieza de cero.
 QDRANT_COLLECTION=cvlac_researchers \
-PYTHONPATH=backend python scripts/index.py "ruta/al/investigadores_lote.csv"
+PYTHONPATH=backend python scripts/index.py "ruta/al/investigadores_lote.csv" \
+  --checkpoint data/processed/cvlac_full.checkpoint.json
 ```
 
 `CVLAC_METADATA_CSV` es opcional: sin él el índice funciona igual, pero sin
-afiliación ni índice de nombres precalculado.
+afiliación ni índice de nombres precalculado. Con el corpus completo conviene
+definirlo siempre: las consultas por departamento/grupo y el listado de
+integrantes se resuelven desde ese CSV, sin recorrer el índice vectorial.
 
 ## 8. Ejecutar
 

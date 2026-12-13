@@ -2,6 +2,7 @@ import ReactMarkdown, { type Components, type Options } from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import type { Source } from "../../../types/chat";
+import { normalizeCitations } from "../../../utils/format";
 import styles from "./AnswerMarkdown.module.css";
 import { remarkCitations } from "./remarkCitations";
 
@@ -37,6 +38,7 @@ export type AnswerMarkdownProps = {
 export function AnswerMarkdown({ content, sources = [] }: AnswerMarkdownProps) {
   // Keep the position: marker n maps to sources[n - 1] even if a URL is empty.
   const urls = sources.map((source) => source.url);
+  const normalizedContent = normalizeCitations(content);
   const remarkPlugins: Options["remarkPlugins"] =
     urls.length > 0 ? [remarkGfm, [remarkCitations, urls]] : [remarkGfm];
 
@@ -47,7 +49,7 @@ export function AnswerMarkdown({ content, sources = [] }: AnswerMarkdownProps) {
         rehypePlugins={[rehypeSanitize]}
         components={components}
       >
-        {content}
+        {normalizedContent}
       </ReactMarkdown>
     </div>
   );

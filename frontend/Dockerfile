@@ -1,4 +1,8 @@
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
+
+# Etiqueta visible del corpus; se fija en tiempo de build (Vite la incrusta).
+ARG VITE_CORPUS_LABEL=
+ENV VITE_CORPUS_LABEL=$VITE_CORPUS_LABEL
 
 WORKDIR /app
 

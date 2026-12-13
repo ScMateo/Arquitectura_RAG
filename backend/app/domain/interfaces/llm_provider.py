@@ -1,14 +1,14 @@
 """LLM provider port (ILLMProvider).
 
 Implemented by GeminiAdapter and GroqAdapter. Covers query analysis and
-generation, including streaming.
+generation, including streaming. Both generation methods return the usage of
+that specific call so concurrent requests never share accounting state.
 """
 
-from collections.abc import Iterator
 from typing import Protocol
 
+from ..value_objects.llm_response import LLMResponse, LLMStream
 from ..value_objects.query_analysis import QueryAnalysis
-from ..value_objects.token_usage import TokenUsage
 
 
 class ILLMProvider(Protocol):
@@ -25,32 +25,25 @@ class ILLMProvider(Protocol):
         """
         ...
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, prompt: str) -> LLMResponse:
         """Genera una respuesta completa a partir de un prompt.
 
         Args:
             prompt: Prompt con instrucción, contexto e historial.
 
         Returns:
-            Respuesta generada.
+            Texto generado y consumo de tokens de esta llamada.
         """
         ...
 
-    def stream(self, prompt: str) -> Iterator[str]:
+    def stream(self, prompt: str) -> LLMStream:
         """Genera una respuesta de manera incremental.
 
         Args:
             prompt: Prompt con instrucción, contexto e historial.
 
-        Yields:
-            Porciones de la respuesta a medida que se generan.
-        """
-        ...
-
-    def usage(self) -> TokenUsage:
-        """Devuelve el consumo de tokens de la última llamada de generación.
-
         Returns:
-            Uso de tokens (entrada y salida) de la última respuesta.
+            Flujo iterable de porciones de texto; su atributo ``usage`` queda
+            disponible al consumirlo por completo.
         """
         ...

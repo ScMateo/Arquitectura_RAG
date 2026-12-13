@@ -19,8 +19,8 @@ groq==1.7.0
 pandas==3.0.0
 
 # Dev / Quality (REGLAS_PROYECTO.md §6)
-ruff
-mypy
+ruff==0.17.6
+mypy==2.4.1
 pytest
 pytest-cov
 

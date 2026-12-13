@@ -60,6 +60,23 @@ export function isInsufficientAnswer(answer: string): boolean {
   return answer.trim() === INSUFFICIENT_ANSWER;
 }
 
+const FULLWIDTH_CITATION = /【\s*(\d{1,2})(?:\s*†[^】]*)?\s*】/g;
+
+/**
+ * Normalizes citations to the `[n]` format the renderer links.
+ *
+ * Streaming sends the model tokens as they arrive, before the backend can
+ * normalize the complete answer, so some providers' full-width markers
+ * (`【1】`, `【1†L1-L4】`) reach the browser. They are rewritten here so the
+ * displayed text matches the non-streaming response.
+ *
+ * Args:
+ *   answer: Answer text, possibly with full-width citation markers.
+ */
+export function normalizeCitations(answer: string): string {
+  return answer.replace(FULLWIDTH_CITATION, "[$1]");
+}
+
 /**
  * Tells whether an assistant message reports insufficient information.
  *

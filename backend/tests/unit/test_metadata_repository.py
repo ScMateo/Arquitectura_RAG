@@ -75,3 +75,63 @@ def test_rows_without_cod_rh_are_ignored(tmp_path) -> None:
     researchers = CsvMetadataRepository(str(path)).list_researchers()
 
     assert [researcher.researcher_id for researcher in researchers] == ["0003"]
+
+
+def test_list_affiliations_deduplicates_departments_and_groups(tmp_path) -> None:
+    path = tmp_path / "metadata.csv"
+    _write(
+        path,
+        [
+            ["ANTIOQUIA", "Grupo A", "Ana", _url("0001")],
+            ["ANTIOQUIA", "Grupo B", "Luis", _url("0002")],
+        ],
+    )
+
+    affiliations = CsvMetadataRepository(str(path)).list_affiliations()
+
+    assert affiliations == ["ANTIOQUIA", "Grupo A", "Grupo B"]
+
+
+def test_list_by_affiliation_returns_all_members(tmp_path) -> None:
+    path = tmp_path / "metadata.csv"
+    _write(
+        path,
+        [
+            ["ANTIOQUIA", "Grupo A", "Zulema", _url("0003")],
+            ["ANTIOQUIA", "Grupo B", "Ana", _url("0001")],
+            ["META", "Grupo A", "Luis", _url("0002")],
+        ],
+    )
+    repository = CsvMetadataRepository(str(path))
+
+    members = repository.list_by_affiliation("Grupo A")
+
+    assert [member.name for member in members] == ["Luis", "Zulema"]
+    assert repository.list_by_affiliation("No existe") == []
+
+
+def test_group_acronym_is_an_alias_for_the_full_name(tmp_path) -> None:
+    path = tmp_path / "metadata.csv"
+    _write(
+        path,
+        [
+            [
+                "ANTIOQUIA",
+                "Grupo de Investigación en Gestión y Modelación Ambiental (GAIA)",
+                "Ana",
+                _url("0001"),
+            ],
+            [
+                "ANTIOQUIA",
+                "Grupo de Investigación en Gestión y Modelación Ambiental (GAIA)",
+                "Luis",
+                _url("0002"),
+            ],
+        ],
+    )
+    repository = CsvMetadataRepository(str(path))
+
+    assert "GAIA" in repository.list_affiliations()
+    members = repository.list_by_affiliation("GAIA")
+
+    assert [member.name for member in members] == ["Ana", "Luis"]

@@ -94,3 +94,62 @@ def test_single_topic_query_is_not_multi_topic() -> None:
 
     assert analysis.is_multi_topic is False
     assert analysis.topics == ()
+
+
+def test_detects_group_affiliation_in_the_query() -> None:
+    analyzer = DeterministicQueryAnalyzer(
+        ["Marta Ochoa"], ["Biología vegetal", "Grupo de Recursos Naturales"]
+    )
+
+    analysis = analyzer.analyze(
+        "¿Qué investigadores pertenecen al grupo Biología vegetal?"
+    )
+
+    assert analysis.affiliations == ("Biología vegetal",)
+
+
+def test_affiliation_match_respects_word_boundaries() -> None:
+    analyzer = DeterministicQueryAnalyzer([], ["META"])
+
+    assert analyzer.analyze("consulta sobre metadatos").affiliations == ()
+    assert analyzer.analyze("investigadores del departamento Meta").affiliations == (
+        "META",
+    )
+
+
+def test_affiliation_detection_is_case_and_accent_insensitive() -> None:
+    analyzer = DeterministicQueryAnalyzer([], ["Biología vegetal"])
+
+    analysis = analyzer.analyze("GRUPO biologia VEGETAL")
+
+    assert analysis.affiliations == ("Biología vegetal",)
+
+
+def test_books_query_does_not_also_match_articles_by_published() -> None:
+    analysis = _analyzer().analyze("¿Cuántos libros ha publicado Laura Gómez Gómez?")
+
+    assert analysis.sections == (Section.LIBROS,)
+
+
+def test_complementary_training_wins_over_generic_training() -> None:
+    analysis = _analyzer().analyze(
+        "¿Qué formación complementaria tiene Laura Gómez Gómez?"
+    )
+
+    assert analysis.sections == (Section.FORMACION_COMPLEMENTARIA,)
+
+
+def test_book_chapter_wins_over_book() -> None:
+    analysis = _analyzer().analyze(
+        "¿Qué capítulo de libro tiene Laura Gómez Gómez?"
+    )
+
+    assert analysis.sections == (Section.CAPITULOS_LIBRO,)
+
+
+def test_multiple_explicit_sections_are_preserved() -> None:
+    analysis = _analyzer().analyze(
+        "¿Qué artículos y libros tiene Laura Gómez Gómez?"
+    )
+
+    assert set(analysis.sections) == {Section.ARTICULOS, Section.LIBROS}

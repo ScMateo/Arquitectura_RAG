@@ -1,6 +1,6 @@
 # Reglas de Proyecto - Arquitectura_RAG (Sistema CvLAC)
 
-> **Versión:** 1.1 | **Fecha:** 2026-10-12 | **Stack:** Python 3.12 + FastAPI + Qdrant + Gemini 2.5 Flash + React 19 + Vite
+> **Versión:** 1.2 | **Fecha:** 2026-11-25 | **Stack:** Python 3.12 + FastAPI + Qdrant + Groq (`openai/gpt-oss-120b`; Gemini como adaptador alternativo) + React 19 + Vite
 > Este documento es **normativo**. Todo PR que no cumpla será rechazado. Define cómo se estructura el código, cómo se nombra y cómo se comenta para garantizar SOLID, mantenibilidad y trazabilidad con las HU-01 a HU-10.
 
 ---
@@ -193,7 +193,7 @@ export const SourceList = ({ sources }: Props) => {}
 2.  **Sin números mágicos:** `MAX_HISTORY = 10` en `core/constants.py`, no `[-10:]` suelto.
 3.  **Manejo de errores:** No `except: pass`. Usa excepciones de dominio `DomainError`, `NotFoundError` en `core/exceptions.py`.
 4.  **Logging:** Usa `logger.info("HU-07 history_len=%s", len(history))`, no `print`. Nivel `INFO` para flujo, `DEBUG` para vectores.
-5.  **Config:** Nunca hardcodear `GOOGLE_API_KEY`, `QDRANT_URL`. Usa `core/config.py` con `pydantic-settings` + `.env`.
+5.  **Config:** Nunca hardcodear `GROQ_API_KEY` ni `GOOGLE_API_KEY`, `QDRANT_URL`. Usa `core/config.py` con `pydantic-settings` + `.env`.
 6.  **Formato:** `ruff`, `mypy --strict` (backend) | `eslint + prettier` (frontend). Se ejecuta en pre-commit.
 7.  **Sin código muerto:** Si no se usa, se borra. No `frontend_old`.
 
@@ -240,7 +240,7 @@ main (protegida)
 - [ ] ¿Docstring Google/JSDoc con Args/Returns/HU?
 - [ ] ¿Tests de las 20 consultas si toca RAG?
 - [ ] ¿`ruff && mypy && pytest` pasa?
-- [ ] ¿No expone `.env` ni `GOOGLE_API_KEY`?
+- [ ] ¿No expone `.env` ni `GROQ_API_KEY`/`GOOGLE_API_KEY`?
 - [ ] ¿Frontend muestra `sources` con URL (HU-10) si aplica?
 
 ---

@@ -28,7 +28,7 @@ export type ChatResponse = {
 export type StreamEvent =
   | { type: "token"; content?: string | null }
   | { type: "sources"; sources?: Source[] | null }
-  | { type: "done"; usage?: TokenUsage | null; sufficient?: boolean | null };
+  | { type: "done"; content?: string | null; usage?: TokenUsage | null; sufficient?: boolean | null };
 
 export type ChatRole = "user" | "assistant";
 

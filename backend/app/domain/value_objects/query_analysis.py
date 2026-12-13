@@ -22,6 +22,9 @@ class QueryAnalysis:
             lo que permite responder de forma breve sin gastar en generación.
         topics: Frases temáticas de la consulta cuando combina varios temas
             (relacional), p. ej. "aprendizaje automático" y "salud pública".
+        affiliations: Departamentos o grupos de investigación detectados en la
+            consulta, tal como aparecen en los metadatos (p. ej. "ANTIOQUIA" o
+            "Biología vegetal"). Permiten filtrar por payload sin LLM.
     """
 
     query_type: QueryType
@@ -29,6 +32,7 @@ class QueryAnalysis:
     sections: tuple[Section, ...] = ()
     is_negative: bool = False
     topics: tuple[str, ...] = ()
+    affiliations: tuple[str, ...] = ()
 
     @property
     def researcher_name(self) -> str | None:

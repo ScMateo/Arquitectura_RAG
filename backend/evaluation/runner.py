@@ -26,9 +26,9 @@ from app.application.services.retrieval_service import RetrievalService
 from app.core.config import get_settings
 from app.domain.entities.chunk import Chunk
 from app.domain.interfaces.llm_provider import ILLMProvider
+from app.domain.value_objects.llm_response import LLMResponse, LLMStream
 from app.domain.value_objects.query_analysis import QueryAnalysis
 from app.domain.value_objects.query_type import QueryType
-from app.domain.value_objects.token_usage import TokenUsage
 from app.infrastructure.analysis import DeterministicQueryAnalyzer
 from app.infrastructure.embeddings import Bm25SparseEncoder, HuggingFaceAdapter
 from app.infrastructure.ingestion import (
@@ -117,14 +117,11 @@ class StubLLMProvider:
             )
         return QueryAnalysis(query_type=QueryType.GENERAL)
 
-    def generate(self, prompt: str) -> str:
-        return "respuesta simulada"
+    def generate(self, prompt: str) -> LLMResponse:
+        return LLMResponse(text="respuesta simulada")
 
-    def stream(self, prompt: str):
-        yield "respuesta simulada"
-
-    def usage(self) -> TokenUsage:
-        return TokenUsage()
+    def stream(self, prompt: str) -> LLMStream:
+        return LLMStream.from_iterable(iter(["respuesta simulada"]))
 
 
 @dataclass

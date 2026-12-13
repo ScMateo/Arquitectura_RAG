@@ -4,6 +4,10 @@ import re
 from dataclasses import dataclass
 
 _COD_RH = re.compile(r"cod_rh=(\d+)")
+_CV_BASE = (
+    "https://scienti.minciencias.gov.co/cvlac/visualizador/"
+    "generarCurriculoCv.do?cod_rh="
+)
 
 
 @dataclass(frozen=True)
@@ -19,6 +23,14 @@ class CvLACUrl:
     def __post_init__(self) -> None:
         if not self.value.startswith("https://"):
             raise ValueError(f"URL must use HTTPS: {self.value!r}")
+
+    @classmethod
+    def for_researcher(cls, researcher_id: str) -> "CvLACUrl":
+        """Construye la URL canónica a partir del ``cod_rh``.
+
+        Se usa cuando la fuente es el CSV de metadatos y no un fragmento
+        indexado (por ejemplo, para listar integrantes de un grupo)."""
+        return cls(f"{_CV_BASE}{researcher_id}")
 
     @property
     def researcher_id(self) -> str:

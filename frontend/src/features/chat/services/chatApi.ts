@@ -37,10 +37,16 @@ async function post(
   }
 
   if (!response.ok) {
-    throw new ChatApiError(
-      `El servicio respondió con estado ${response.status}.`,
-      response.status,
-    );
+    let detail = `El servicio respondió con estado ${response.status}.`;
+    try {
+      const body = (await response.json()) as { detail?: unknown };
+      if (typeof body.detail === "string" && body.detail.trim()) {
+        detail = body.detail;
+      }
+    } catch {
+      // Non-JSON error (for example an nginx page): keep the status message.
+    }
+    throw new ChatApiError(detail, response.status);
   }
   return response;
 }

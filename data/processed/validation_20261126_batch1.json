@@ -1,0 +1,712 @@
+[
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 5022,
+      "completion_tokens": 41
+    },
+    "elapsed": 1.094,
+    "answer": "Elena Stashenko ha publicado 314 artículos.",
+    "id": "K01",
+    "kind": "conteo",
+    "query": "¿Cuántos artículos ha publicado Elena Stashenko?",
+    "expected": [
+      "314"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 3671,
+      "completion_tokens": 52
+    },
+    "elapsed": 6.045,
+    "answer": "Elena Stashenko ha realizado **68 proyectos** en la sección de proyectos.",
+    "id": "K02",
+    "kind": "conteo",
+    "query": "¿Cuántos proyectos ha realizado Elena Stashenko?",
+    "expected": [
+      "68"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "11"
+    ],
+    "cited": [
+      1,
+      2
+    ],
+    "out_of_range": [],
+    "sources": 2,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4493,
+      "completion_tokens": 175
+    },
+    "elapsed": 32.284,
+    "answer": "Olga Lucía Bejarano Bejarano ha publicado **8 libros**. Los títulos aparecen en las secciones “libros” del contexto: cuatro en el fragmento [1] y cuatro en el fragmento [2].",
+    "id": "K03",
+    "kind": "conteo",
+    "query": "¿Cuántos libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "expected": [
+      "11"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 8,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed": 0.025,
+    "answer": "La afiliación «CUIDAR» reúne 8 investigadores: ANA MARIA CASTAÑEDA FIGUEROA, Christian Mauricio Gómez Ruiz, goretty del pilar losada garcia, karla fernanda bahamon guzman bahamon guzman, Maria Alejandra Torres Soto, Naren Mateo Rojas Artunduaga, Ricardo Castaño Alarcón, Valentina Quintero Montoya.",
+    "id": "A01",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo CUIDAR?",
+    "expected": [
+      "8",
+      "ANA MARIA CASTAÑEDA FIGUEROA",
+      "Valentina Quintero Montoya"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 28,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed": 0.042,
+    "answer": "La afiliación «ANTIOQUIA» reúne 28 investigadores: ADRIANA YELITZA ISAZA MARIN, Alejandra Jiménez Quintero, Alexandra del Pilar Mantilla Rey, Camilo Andrés Páramo Velásquez, Carlos Alberto Palacio Acosta, Catarina PÁSSARO CARVALHO, Cecilia María Díaz Soto, Daniel Marín Vélez, Dorely David Gómez, Edith Arbeláez Jaramillo, Erica Ramírez López, Gabriela Mercado Avendaño, Isabel Maria Fernandez Agudelo, Jonathan Stiven Guerra Alzate, Laura Cristina Rojas Bedoya, Laura Penélope Porras Osorio, Leydi Johanna Espinosa García, Liana Stefany Martínez Vélez, Ludy Yanith Pineda Alarcón, LUIS FERNANDO VÁSQUEZ BEDOYA, Maritza Buitrago Vásquez, Marìa Carolina García CHAVES, NESTOR A POMPEY LOPEZ, Olga Lucia Morales Múnera, Paola Andrea Burgos Arroyo, RICARDO LONDOÑO ROJAS, Sandra Liliana Aristizábal Duque, Sergio Andrés Mejía Espinosa.",
+    "id": "A02",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el departamento de Antioquia?",
+    "expected": [
+      "28"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "7"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 3152,
+      "completion_tokens": 37
+    },
+    "elapsed": 18.101,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "A03",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo GAIA?",
+    "expected": [
+      "7"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 6,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed": 0.026,
+    "answer": "La afiliación «INNOVACION ESREY» reúne 6 investigadores: ALEXANDER TOLOZA ARDILA, FABIAN ERNESTO VELEZ PALOMA, Hilda Tulia Solano Morales, Jefferson Andrey Corredor Espindola, jhoann sebastian roncancio camacho, JUAN GUILLERMO AMOROCHO OSORIO.",
+    "id": "A04",
+    "kind": "afiliacion",
+    "query": "¿Quiénes integran el grupo INNOVACION ESREY?",
+    "expected": [
+      "6"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 3,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "elapsed": 0.042,
+    "answer": "Encontré 3 investigadores que coinciden con «¿Quién es Ana Maria?»: ana maria gonzalez uribe, Ana Maria Arenas Mejia, ANA MARIA CASTAÑEDA FIGUEROA. Indica el nombre completo para consultar una hoja concreta.",
+    "id": "D01",
+    "kind": "desambiguacion",
+    "query": "¿Quién es Ana Maria?",
+    "expected": [
+      "3",
+      "ana maria gonzalez uribe",
+      "Ana Maria Arenas Mejia"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "Tannia Alvarez Meneses"
+    ],
+    "cited": [
+      1
+    ],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4640,
+      "completion_tokens": 108
+    },
+    "elapsed": 29.222,
+    "answer": "Investigador: Tannia Alvarez Meneses – sección identificación. Según el fragmento, su nombre completo es **Tannia Alvarez Meneses**, es **colombiana**, de sexo **femenino** y está registrada como **par evaluador reconocido por Minciencias** con categoría **Investigador Junior (IJ)**[1].",
+    "id": "D02",
+    "kind": "desambiguacion",
+    "query": "¿Quién es Tannia Alvarez?",
+    "expected": [
+      "Tannia Alvarez Meneses"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "cod_rh=0000009962"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 1754,
+      "completion_tokens": 37
+    },
+    "elapsed": 11.815,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "F01",
+    "kind": "fuente",
+    "query": "Dame el enlace de la hoja de vida de Elena Stashenko.",
+    "expected": [
+      "cod_rh=0000009962"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "cod_rh=0000757896"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 4397,
+      "completion_tokens": 41
+    },
+    "elapsed": 29.876,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "F02",
+    "kind": "fuente",
+    "query": "Dame el enlace de la hoja de vida de Olena Klimenko Klimenko.",
+    "expected": [
+      "cod_rh=0000757896"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 4611,
+      "completion_tokens": 34
+    },
+    "elapsed": 33.105,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "N01",
+    "kind": "negativa",
+    "query": "¿Qué investigadores trabajan en computación cuántica?",
+    "expected": []
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 4105,
+      "completion_tokens": 35
+    },
+    "elapsed": 30.021,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "N02",
+    "kind": "negativa",
+    "query": "¿Cuál es la capital de Francia?",
+    "expected": []
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 658,
+      "completion_tokens": 57
+    },
+    "elapsed": 3.809,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "N03",
+    "kind": "negativa",
+    "query": "¿Qué investigadores trabajan en ingeniería de minas?",
+    "expected": []
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1
+    ],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 412,
+      "completion_tokens": 194
+    },
+    "elapsed": 0.884,
+    "answer": "Investigador: Elena Stashenko  \nSección: formación_academica  \n\n- Doctorado Universitet Druzbi Narodov Química Enerode 1985 – 1989 (Investigación de derivados de la piperidina por diferentes técnicas de Espectrometría de Masas) [1]  \n- Pregrado/Universitario Universitet Druzbi Narodov Química Enerode 1975 – 1981 (Químico‑Magister) [1]",
+    "id": "P01",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Elena Stashenko?",
+    "expected": [
+      "Doctorado",
+      "Química"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "out_of_range": [],
+    "sources": 4,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 1353,
+      "completion_tokens": 855
+    },
+    "elapsed": 9.619,
+    "answer": "**Doctorado**  \n- Pontificia Universidad Católica de Argentina – Doctorado en Psicopedagogía (Junio 2013 – Octubre 2021) – “Estudio sobre el fomento de la capacidad creativa en una muestra de instituciones educativas de la cuidad de Medellin, Colombia.”[1]  \n- Atlantic International University – Doctorado en Psicología Educativa (Enero 2008 – Mayo 2015) – “Fomento de las habilidades para el aprendizaje autorregulado en los estudiantes de la Básica Primaria.”[1]\n\n**Maestría / Magister**  \n- Universidad de Antioquia – Maestría en Ciencias Sociales con énfasis en Psicología (Enero 2000 – 2004) – “Aborto en condiciones del socialismo favorables para la maternidad.”[2]  \n- Universidad Estatal de Moscú M.V. Lomonosov – Maestría en Psicología (Febrero 1989 – 1992) – “Principios de la psicología étnica.”[2]\n\n**Pregrado / Universitario**  \n- Universidad Estatal de Moscú M.V. Lomonosov – Psicología (Enero 1984 – Diciembre 1988) – “Dibujo de familia como herramienta diagnóstica en la terapia infantil.”[2]\n\n**Perfeccionamiento / Cursos y diplomados**  \n- Fundación Universitaria Católica del Norte – Diplomado en Ambientes Virtuales de Aprendizaje (Abril 2014 – Junio 2014)[2]  \n- Pontificia Universidad Católica Argentina – “La investigación cualitativa: interrogación, diseño, estrategia y técnicas metodológicas” (Febrero 2014)[2]  \n- Pontificia Universidad Católica Argentina – Análisis de datos con SPSS (Febrero 2014)[2]  \n- Pontificia Universidad Católica Argentina – Técnicas de investigación psicológica (Febrero 2014)[2]  \n- Pontificia Universidad Católica Argentina – Taller de escritura de Tesis Doctoral (Febrero 2014)[2]  \n- Pontificia Universidad Católica Argentina – Técnicas y prácticas de investigación en psicología (Agosto 2013)[2]  \n- Pontificia Universidad Católica Argentina – Crisis, una aproximación interdisciplinar (Julio 2013)[4]  \n- Universidad Cooperativa de Colombia – Curso de Evaluación por Competencias (Enero 2007)[3]  \n- Universidad Cooperativa de Colombia – Curso de pedagogía y didáctica (Enero 2006)[3]  \n- Fundación Universitaria Católica del Norte – Diplomado en Pedagogía para la Virtualidad (Enero 2006)[3]  \n- Universidad de Antioquia – Curso de Extensión en Psicoanálisis Infantil (Enero 2000)[3]  \n- Universidad Cooperativa de Colombia – Diplomado en Docencia Universitaria (Enero 1999)[3]  \n- Universidad Cooperativa de Colombia – Metodología de talleres en la enseñanza universitaria (1999)[3]  \n- Fundación latinoamericana para el desarrollo del liderazgo – Escribir para publicar (Marzo 2010)[4]  \n- Universidad Pontificia Bolivariana – Seminario taller Investigación y análisis del discurso (Marzo 2010)[4]  \n- Universidad Cooperativa de Colombia – Administración de investigación (Septiembre 2009)[4]  \n- Universidad de Antioquia – Seminario taller sobre Concepciones de aprendizaje de profesores y alumnos (Enero 2009)[4]  \n- Universidad Cooperativa de Colombia – Seminario taller textos para publicar (Enero 2009)[4]  \n- Universidad Cooperativa de Colombia – Redacción de textos para publicar (2008)[4]  \n- Universidad Cooperativa de Colombia – Seminario taller Metodología de investigación (2008)[4]",
+    "id": "P02",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Olena Klimenko Klimenko?",
+    "expected": [
+      "Psicopedagogía",
+      "Psicología"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "out_of_range": [],
+    "sources": 9,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 3451,
+      "completion_tokens": 1491
+    },
+    "elapsed": 34.993,
+    "answer": "Jose Fernando González Maya ha desarrollado los siguientes proyectos de investigación (todos aparecen en la sección “proyectos” del CVLAC):\n\n- **Caracterización de mamíferos del territorio CAR, amenazas para el control y seguimiento y protocolo del manejo de especies ingresadas en el CAVF** – Investigación y desarrollo (Inicio diciembre 2017 – Fin abril 2019)[1]  \n- **Caracterización, diagnóstico y protocolo de prevención, mitigación e intervención a eventos de depredación de animales domésticos por fauna silvestre para el territorio CAR** – Investigación y desarrollo (Inicio enero 2017 – Fin junio 2017)[1]  \n- **Distribución y Estado de Conservación de mamíferos de Costa Rica** – Investigación y desarrollo (Inicio enero 2006)[1]  \n- **Densidad, uso de hábitat y presas del jaguar (Panthera onca) y el conflicto con humanos en la región de Talamanca, Costa Rica** – Investigación y desarrollo (Inicio enero 2006)[1]  \n- **Plan de Conservación de Félidos del Caribe Colombiano** – Investigación y desarrollo (Inicio enero 2009 – Fin enero 2011)[1]  \n- **Análisis de la estructura demográfica, genética y ambiental de las poblaciones de Caimán crocodilus fuscus…** – Investigación y desarrollo (Inicio enero 2009)[1]  \n- **Proceso de investigación, caracterización, diagnóstico y manejo de conflicto entre humanos y felinos… (farallones de Medina/Gachalá y PNN Chingaza)** – Investigación y desarrollo (Julio 2015 – Diciembre 2015)[2]  \n- **Ecología, manejo y conservación de pequeños carnívoros en el trópico** – Investigación y desarrollo (Inicio enero 2009)[3]  \n- **Diversidad funcional, taxonómica y filogenética de mamíferos a múltiples escalas: implicaciones de conservación** – Investigación y desarrollo (Inicio enero 2011)[3]  \n- **Diseño, validación y herramientas para el diseño y planificación de corredores biológicos** – Investigación y desarrollo (Inicio enero 2013)[3]  \n- **Diseño de un Plan de Manejo para los felinos del Magdalena** – Investigación y desarrollo (Febrero 2017 – Enero 2018)[3]  \n- **Monitoreo, evaluación y planificación de conservación de felinos y presas en zonas de explotación de hidrocarburos en Casanare** – Investigación y desarrollo (Agosto 2016 – Enero 2017)[4]  \n- **Evaluación de la distribución, amenazas principales y estado de conservación del jaguar (Panthera onca) en la jurisdicción de CODECHOCO** – Investigación y desarrollo (Agosto 2017 – Octubre 2017)[4]  \n- **Análisis de conectividad ecológica usando mamíferos como herramientas de gestión entre los Farallones de Medina / Gachalá y el PNN Chingaza** – Investigación y desarrollo[4]  \n- **Distribución histórica, actual y futura de mamíferos y sus relaciones e importancia sociocultural en Cundinamarca** – Investigación y desarrollo (Julio 2019)[5]  \n- **Colección Húmeda de Vertebrados** – Investigación y desarrollo (Inicio enero 2003 – Duración 24 años)[5]  \n- **Diseñar e implementar un sistema de monitoreo participativo para medir el impacto de las implementaciones del proyecto Áreas Protegidas y Paz** – Investigación y desarrollo (Septiembre 2020)[5]  \n- **Priorización y construcción de estrategias de conservación y desarrollo productivo sostenible en la Reserva Forestal de Coraza y Montes de María** – Investigación y desarrollo (Septiembre 2020)[5]  \n- **Evaluación de distribución, extensión poblacional, hábitat y ecología de la Chauna (Chauna chavarria) en el Bloque VMM2, Cesar** – Investigación y desarrollo (Septiembre 2020)[6]  \n- **Evaluación de distribución, extensión poblacional, hábitat y ecología de la Marteja (Aotus griseimembra) en el Campo Arjona, Cesar** – Investigación y desarrollo (Octubre 2020)[6]  \n- **Formulación del Plan de Compensación por pérdida de la biodiversidad del proyecto minero La Esmeralda, Tolima** – Investigación y desarrollo (Abril 2021)[6]  \n- **Evaluación de la distribución, hábitats prioritarios y corredores de conectividad para el tigrillo lanudo (Leopardus tigrinus) en la Subzona Hidrográfica del río Bogotá** – Investigación y desarrollo (Agosto 2020 – Noviembre 2020)[6]  \n- **Conservation corridors assessment in Costa Rica: reconnecting life** – Investigación y desarrollo (Enero 2020 – Diciembre 2020)[6]  \n- **Información biológica basada en objetos de Conservación para el establecimiento del Corredor Biológico Osa** – Investigación y desarrollo (Enero 2004)[7]  \n- **Densidad relativa de la nutria neotropical (Lontra longicaudis) y composición de su dieta en el Río Sarapiquí, Heredia** – Investigación y desarrollo (Enero 2009)[7]  \n- **The phylogeography of the Oncilla (Leopardus tigrinus oncilla)** – Investigación y desarrollo (Junio 2007)[7]  \n- **Jaguar density, prey abundance and conservation in Tortuguero Conservation Area, Costa Rica** – Investigación y desarrollo[7]  \n- **Diagnóstico y propuesta de mitigación a la problemática de conflictos ocasionados por Jaguar y Puma en la jurisdicción de CORPOGUAVIO, Cundinamarca** – Investigación y desarrollo (Junio 2014 – Abril 2015)[8]  \n- **Caracterización de las presiones actuales sobre poblaciones de mamíferos grandes y medianos en el territorio CAR** – Investigación y desarrollo (Diciembre 2017 – Abril 2019)[8]  \n- **Plan de conservación del puma (Puma concolor) en Arauca, Vichada y Casanare** – Investigación y desarrollo (Enero 2019 – Junio 2019)[8]  \n- **Corridor design, assessment and implementation** – Investigación y desarrollo (sin fechas especificadas)[9]  \n- **Distribución histórica, actual y futura de mamíferos y sus relaciones e importancia sociocultural en Cundinamarca (detalle del proyecto)** – Investigación y desarrollo (Junio 2019 – Marzo 2021)[9]",
+    "id": "P03",
+    "kind": "puntual",
+    "query": "¿Qué proyectos de investigación ha realizado Jose Fernando Gonzalez Maya?",
+    "expected": [
+      "Corredor Biológico Osa",
+      "jaguar"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1,
+      2,
+      3
+    ],
+    "out_of_range": [],
+    "sources": 3,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 2145,
+      "completion_tokens": 879
+    },
+    "elapsed": 23.555,
+    "answer": "**Investigador:** Raúl Castro Rodríguez  \n\n**Sección:** experiencia_profesional  \n\n**Datos de la experiencia profesional:**\n\n- **ECON Y DER** – Pregrado – Memoria de grado (Julio 2008) y diversas actividades de investigación y desarrollo, entre ellas consultoría a la Mesa de Planificación Regional, elaboración de manual metodológico para proyectos de energía eléctrica, debate académico a la Misión Alesina, evaluación de la eficiencia de tasas retributivas y procesos de titularización de bonos de deuda pública, dirección de trabajos de grado (2001‑2002, 1999‑2006)[1].  \n\n- **Universidad de las Palmas de Gran Canaria** – Dedicación 20 h/semana (agosto 2019‑enero 2020)[1].  \n\n- **Universidad Externado de Colombia** – Dedicación 0 h/semana (junio 1990‑noviembre 2006)[1].  \n\n- **Secretaría de Hacienda de Cundinamarca** – Consultor Metodologías para Evaluación Económica y Social de Proyectos (enero 1998‑enero 2001); Consultor‑Director (enero 2000); Consultor Estimación precios sociales para economía boliviana (enero 1997‑2000)[1].  \n\n- **Universidad de los Andes** – Dedicación 0 h/semana (enero 1987‑2000); cargos de docente‑investigador, miembro de consejo de centro, y docente en múltiples cursos de pregrado (Evaluación social de proyectos, Economía Matemática, Economía del Bienestar, Evaluación Privada y social de Proyectos, Evaluación de Políticas Públicas, Microeconomía, Asignación de Recursos)[1].  \n\n- **Investigador principal y asistente** en varios proyectos de investigación y desarrollo (cálculo de tasa social de descuentos, precios de cuenta, tasa de cambio efectiva, metodologías de evaluación de proyectos cinematográficos, políticas comerciales de la CEE, evaluación económica del poliducto de Oriente, costos económicos del carbón, ventajas comparativas en exportaciones de manufacturas) entre 1987 y 1998[1].  \n\n- **Gobernación de Cundinamarca** – Secretario de Hacienda (octubre 1986‑diciembre 2000) y Jefe de División Administrativa y Financiera (octubre 1986‑mayo 1987)[2].  \n\n- **Universidad Nacional de Colombia, sede Bogotá** – Docente (enero 1994) y cursos de Fundamento de Economía Matemática y Equilibrio General (1994)[2].  \n\n- **Secretaría de Educación** – Jefe de División Administrativa y Financiera (octubre 1986‑mayo 1987)[2].  \n\n- **Universidad Central** – Docente (julio 1982‑noviembre 1982) y curso de Proyectos I (1982)[2].  \n\n- **Oficina de Planeación** – Jefe Sección Estadística y Presupuesto (junio 1986‑octubre 1986)[2].  \n\n- **Secretaría de Educación del Distrito** – Jefe (junio 1986‑octubre 1986)[2].  \n\n- **Universidad Católica de Colombia** – Docente (julio 1982‑noviembre 1982)[2].  \n\n- **Universidad de los Andes (actual)** – Dedicación 40 h/semana (enero 1987‑actual); docente de postgrado y pregrado en cursos como Microeconomía para Asuntos Públicos, Microeconomía II, Teoría del Consumidor y Firma, Pre‑seminario de Tesis, Economía para Asuntos Públicos, Microeconomía III, Seminario de Intervención del Estado[3].",
+    "id": "P04",
+    "kind": "puntual",
+    "query": "¿Cuál es la experiencia profesional de Raúl Castro Rodríguez?",
+    "expected": [
+      "Universidad de Los Andes",
+      "1987"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "Instituto Geográfico Agustín Codazzi",
+      "SIG"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 4366,
+      "completion_tokens": 35
+    },
+    "elapsed": 39.953,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "P05",
+    "kind": "puntual",
+    "query": "¿Qué formación complementaria tiene Tannia Alvarez Meneses?",
+    "expected": [
+      "Instituto Geográfico Agustín Codazzi",
+      "SIG"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1
+    ],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 532,
+      "completion_tokens": 229
+    },
+    "elapsed": 1.074,
+    "answer": "Investigador: Marcela Núñez Avellaneda  \nSección: formación_academica  \n\n- Maestría/Magister, Universidad Nacional De Colombia - Sede Amazonía, Estudios Amazónicos, 2001‑2005: “Fitoplancton de ambientes acuáticos de la cuenca del río Putumayo (Amazonia colombo‑peruana)”  \n- Pregrado/Universitario, Universidad Distrital Francisco José de Caldas, Licenciatura en Biología, 1988‑1995: “Estudio del estado trófico de las lagunas Verde y Seca del Parque Nacional Natural Chingaza mediante la composición, productividad y biomasa de la comunidad fitoplanctónica”  \n- Perfeccionamiento, Universidad Nacional De Colombia - Sede Amazonía, Curso Macroinvertebrados acuáticos, junio 2009  \n- Perfeccionamiento, Universidad del Valle, Análisis Multivariado, noviembre 2008  \n\n[1]",
+    "id": "P06",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Marcela Núñez Avellaneda?",
+    "expected": [
+      "Estudios Amazónicos",
+      "Biología"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "out_of_range": [],
+    "sources": 4,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 1392,
+      "completion_tokens": 657
+    },
+    "elapsed": 10.987,
+    "answer": "Carlos Alberto Palacio Acosta – Sección: proyectos  \n\n- Caracterización clínica y análisis de simulación de familias antioqueñas con trastorno afectivo bipolar I [1]  \n- Análisis de asociación de variantes en genes del sistema serotoninérgico con conducta suicida en pacientes con trastorno depresivo mayor [1]  \n- Análisis cuantitativo y cualitativo de asociación con base en familias de esquizofrenia con los genes relacionados con el neurodesarrollo CAPON y MAG [1]  \n- Prueba de desequilibrio de transmisión en tríos familiares de pacientes esquizofrénicos con predominio de síntomas negativos [2]  \n- CTI Medicamentos y función neuropsicológica de los pacientes eutimicos con trastorno bipolar I [2]  \n- Vigilancia epidemiológica del suicidio y la conducta suicida en Antioquia [2]  \n- Estudio clínico molecular de familias con trastorno afectivo bipolar [2]  \n- Búsqueda de loci genéticos involucrados en la predisposición al trastorno bipolar I en la población de Antioquia, Colombia: colección de la muestra de estudio [2]  \n- Comparación genética de dos poblaciones altamente afectadas con TAB I [2]  \n- Búsqueda de loci genéticos involucrados en la predisposición al TAB I en la población de Antioquia, Colombia. Análisis genéticos [2]  \n- Trastorno afectivo bipolar I en Antioquia: caracterización neuropsicológica de un grupo de pacientes con trastorno afectivo bipolar I [2]  \n- Búsqueda de un endofenotipo [3]  \n- Validación de la escala de evaluación de introspección: SAI‑E (Schedule of Assessment of Insight – Expanded) [3]  \n- Validación del instrumento Reasons for Living Inventory (RFL) para población clínica colombiana [3]  \n- Caracterización clínica del TAB I según agregación familiar [4]  \n- Identificación de factores de riesgo para suicidio en Medellín [4]  \n- Validación de la escala de envolvimiento emocional y crítica familiar FEICS [4]  \n- Asociación entre dimensiones sintomáticas de esquizofrenia y genes relacionados con el neurodesarrollo [4]  \n- Análisis de ligamiento del trastorno afectivo bipolar a las regiones 18q22‑23, 6p24 y al telómero de 16q [4]  \n- Estudio de la asociación de polimorfismos en el promotor del gen del transportador de serotonina (5‑HTT) y el trastorno afectivo bipolar [4]  \n- Validación de la entrevista diagnóstica para estudios genéticos digs [4]  \n- Análisis de asociación de variantes en genes dopaminérgicos y serotoninérgicos con la vulnerabilidad al trastorno de personalidad antisocial en población carcelaria [4]",
+    "id": "P07",
+    "kind": "puntual",
+    "query": "¿Qué proyectos ha desarrollado Carlos Alberto Palacio Acosta?",
+    "expected": [
+      "TAB I",
+      "suicidio"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1
+    ],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 673,
+      "completion_tokens": 432
+    },
+    "elapsed": 7.695,
+    "answer": "Investigador: Bibiana Gómez Valencia  \nSección: formacion_academica  \n\n- Doctorado, UNIVERSIDAD DE BUENOS AIRES, Ciencias Biológicas, Oct. 2011 – Mar. 2020. Tema: “MEDIANOS Y GRANDES MAMÍFEROS EN FRAGMENTOS DE BOSQUE CHAQUEÑO: CONSERVACIÓN EN PAISAJES AGRÍCOLAS” [1]  \n- Maestría/Magister, UNIVERSIDAD NACIONAL DE COLOMBIA SEDE BOGOTÁ, Maestría en Ciencias‑Biología, Feb. 2008 – Oct. 2010. Tema: “DENSIDAD Y ÁREAS DE OCUPACIÓN DEL PECARÍ DE COLLAR (Pecari tajacu) Y SU RELACIÓN CON EL HÁBITAT EN EL PARQUE NACIONAL TUPARRO Y LA RESERVA NATURAL PUINAWAI” [1]  \n- Especialización, UNIVERSIDAD DE BUENOS AIRES, Teledetección y SIG aplicados al estudio de los recursos naturales y la producción agropecuaria, Aug. 2013 – Nov. 2017. Tema: “FRAGMENTACIÓN DEL PAISAJE: RELACIÓN ENTRE LA CONFIGURACIÓN Y LOS TIPOS FUNCIONALES EN EL SUROESTE DE LA PROVINCIA DEL CHACO.” [1]  \n- Pregrado/Universitario, UNIVERSIDAD NACIONAL DE COLOMBIA SEDE BOGOTÁ, Biología, Feb. 1999 – Sept. 2004. Tema: “Estructura de la comunidad de pequeños mamíferos en un gradiente altitudinal, Reserva Río Blanco, Manizales‑Caldas, Colombia” [1]  \n- Secundario, INEM LUIS LOPEZ DE MEZA, Villavicencio, Feb. 1993 – Dic. 1998 [1]",
+    "id": "P08",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Bibiana Gómez Valencia?",
+    "expected": [
+      "Ciencias Biológicas",
+      "Teledetección"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "11"
+    ],
+    "cited": [
+      1,
+      2
+    ],
+    "out_of_range": [],
+    "sources": 2,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4491,
+      "completion_tokens": 353
+    },
+    "elapsed": 35.094,
+    "answer": "- **Los proyectos pedagógicos y la lengua escrita en la educación bilingüe y bicultural para sordos** (Colombia, 2007) – Sección: libros [1]  \n- **Integración Escolar De Sordos Usuarios De La Lengua De Señas Colombiana En Colegios Distritales** (Colombia, 2006) – Sección: libros [1]  \n- **Tejiendo saberes que emancipan y transforman la escuela** (Colombia, 2020) – Sección: libros [1]  \n- **Tejiendo saberes que transforman y emancipan la escuela. Una experiencia de sistematización con maestras y maestros** (Colombia, 2020) – Sección: libros [1]  \n- **Propuestas de lineamientos de formación de maestros en el contexto de los procesos educativos a poblaciones con limitaciones o con capacidades excepcionales** (Colombia, 1997) – Sección: libros [2]  \n- **Educación Bilingüe Para Sordos - Etapa Escolar - Orientaciones Pedagógicas** (Colombia, 2005) – Sección: libros [2]  \n- **Educar para el Diálogo crítico y la inclusión: Estrategias pedagógicas para la práctica docente** (Colombia, 2018) – Sección: libros [2]  \n- **¿Hacia dónde va la evaluación? Aportes conceptuales para pensar y transformar las prácticas de evaluación** (Colombia, 2017) – Sección: libros [2]",
+    "id": "P09",
+    "kind": "puntual",
+    "query": "¿Qué libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "expected": [
+      "11",
+      "Educación bilingüe"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [
+      1
+    ],
+    "out_of_range": [],
+    "sources": 1,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 393,
+      "completion_tokens": 114
+    },
+    "elapsed": 0.652,
+    "answer": "Investigador: Jorge Mendoza García  \nSección: formacion_academica  \nDatos: Doctorado en Ciencias Sociales, Universidad Autónoma Metropolitana Unidad Xochimilco (Septiembre de 2007 – Diciembre de 2010); Pregrado/Universitario en Psicología, Universidad Nacional Autónoma de México (UNAM) Facultad de Psicología (Agosto de 1990 – Septiembre de 1997)[1]",
+    "id": "P10",
+    "kind": "puntual",
+    "query": "¿Cuál es la formación académica de Jorge Mendoza García?",
+    "expected": [
+      "Ciencias Sociales",
+      "Psicología"
+    ]
+  },
+  {
+    "passed": true,
+    "missing": [],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 2,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4728,
+      "completion_tokens": 59
+    },
+    "elapsed": 33.964,
+    "answer": "Según las hojas de vida completas: Olena Klimenko Klimenko tiene 126 artículos registrados; Elena Stashenko tiene 314 artículos registrados.",
+    "id": "C01",
+    "kind": "comparativa",
+    "query": "¿Quién tiene más artículos publicados, Elena Stashenko u Olena Klimenko Klimenko?",
+    "expected": [
+      "314",
+      "126",
+      "Elena"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "Jose Fernando"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 2,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 5003,
+      "completion_tokens": 77
+    },
+    "elapsed": 32.592,
+    "answer": "Jose Fernando Gonzalez Maya tiene más artículos publicados (168 registros) que Victor Gonzalez Betancourt (84 registros).",
+    "id": "C02",
+    "kind": "comparativa",
+    "query": "¿Quién tiene más artículos publicados, Jose Fernando Gonzalez Maya o Victor Gonzalez Betancourt?",
+    "expected": [
+      "168",
+      "84",
+      "Jose Fernando"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "68",
+      "52"
+    ],
+    "cited": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "out_of_range": [],
+    "sources": 10,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 3687,
+      "completion_tokens": 209
+    },
+    "elapsed": 18.308,
+    "answer": "Elena Stashenko ha realizado más proyectos que Raúl Castro Rodríguez. En el contexto aparecen ocho proyectos asociados a Elena Stashenko (por ejemplo, los fragmentos [1], [2], [4], [5], [6], [7], [8] y [10]), mientras que a Raúl Castro Rodríguez le corresponden solo dos proyectos (fragmentos [3] y [9]).",
+    "id": "C03",
+    "kind": "comparativa",
+    "query": "¿Quién ha realizado más proyectos, Elena Stashenko o Raúl Castro Rodríguez?",
+    "expected": [
+      "68",
+      "52",
+      "Elena"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "45",
+      "29",
+      "Orlando"
+    ],
+    "cited": [],
+    "out_of_range": [],
+    "sources": 0,
+    "sufficient": false,
+    "usage": {
+      "prompt_tokens": 4044,
+      "completion_tokens": 61
+    },
+    "elapsed": 27.943,
+    "answer": "No hay información suficiente en las hojas de vida para responder.",
+    "id": "C04",
+    "kind": "comparativa",
+    "query": "¿Quién ha realizado más proyectos, Orlando Londoño Betancourt o Liliana Marcela Moreno Turriago?",
+    "expected": [
+      "45",
+      "29",
+      "Orlando"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "11",
+      "9"
+    ],
+    "cited": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "out_of_range": [],
+    "sources": 4,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4433,
+      "completion_tokens": 147
+    },
+    "elapsed": 31.192,
+    "answer": "Olga Lucía Bejarano Bejarano ha publicado más libros que Jorge Mendoza García, ya que en su hoja de vida aparecen múltiples entradas en la sección libros (por ejemplo, los registros de libros en los fragmentos [1], [2], [3] y [4]), mientras que la hoja de vida de Jorge Mendoza García no contiene ninguna entrada en la sección libros.",
+    "id": "C05",
+    "kind": "comparativa",
+    "query": "¿Quién ha publicado más libros, Olga Lucia Bejarano Bejarano o Jorge Mendoza García?",
+    "expected": [
+      "11",
+      "9",
+      "Olga"
+    ]
+  },
+  {
+    "passed": false,
+    "missing": [
+      "15",
+      "7"
+    ],
+    "cited": [
+      1,
+      2,
+      3
+    ],
+    "out_of_range": [],
+    "sources": 3,
+    "sufficient": true,
+    "usage": {
+      "prompt_tokens": 4303,
+      "completion_tokens": 344
+    },
+    "elapsed": 30.628,
+    "answer": "- **Investigador:** Sandra Milena Delgado García  \n- **Sección:** libros  \n- **Dato:** Aparece una lista de ocho libros publicados (cuatro en el fragmento [1] y cuatro en el fragmento [2]) — por ejemplo, “La hulla hídrica en nuestras cuencas: 1. Guayuriba” y “Mujer, autocuidado y entorno saludable” — lo que indica que ha publicado más libros que Carlos Iván García Suárez.  \n\n- **Investigador:** Carlos Iván García Suárez  \n- **Sección:** libros  \n- **Dato:** Se enumeran tres libros publicados (por ejemplo, “Habitantes De La Calle”, “En Algún Lugar Parcharemos…”, “Medios y desplazados…”) — según el fragmento [3].  \n\n**Conclusión:** Sandra Milena Delgado García ha publicado más libros que Carlos Iván García Suárez.",
+    "id": "C06",
+    "kind": "comparativa",
+    "query": "¿Quién ha publicado más libros, Carlos Iván García Suárez o Sandra Milena Delgado García?",
+    "expected": [
+      "15",
+      "7",
+      "Carlos Iván"
+    ]
+  }
+]

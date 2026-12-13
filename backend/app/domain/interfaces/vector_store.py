@@ -30,6 +30,7 @@ class IVectorStore(Protocol):
         authors: Sequence[str] | None = None,
         section: Section | None = None,
         top_k: int = 20,
+        affiliations: Sequence[str] | None = None,
     ) -> list[Chunk]:
         """Recupera los fragmentos más relevantes mediante búsqueda híbrida.
 
@@ -39,6 +40,8 @@ class IVectorStore(Protocol):
             authors: Filtro opcional por uno o más investigadores (HU-04).
             section: Filtro opcional por sección.
             top_k: Número máximo de fragmentos a recuperar.
+            affiliations: Filtro opcional por departamento o grupo de
+                investigación (HU-05). Se aplica sobre el payload, sin LLM.
 
         Returns:
             Fragmentos ordenados por relevancia descendente.

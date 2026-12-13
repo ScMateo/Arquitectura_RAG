@@ -4,6 +4,7 @@ import {
   formatLatency,
   formatTokens,
   isInsufficientMessage,
+  normalizeCitations,
   pluralize,
   uniqueSources,
 } from "../../../utils/format";
@@ -85,7 +86,7 @@ export function AnswerPanel({ message, onCopy, onRetry }: AnswerPanelProps) {
             <button
               type="button"
               className={styles.copy}
-              onClick={() => onCopy(message.content)}
+              onClick={() => onCopy(normalizeCitations(message.content))}
               disabled={message.status === "streaming"}
             >
               <CopyIcon size={13} /> Copiar

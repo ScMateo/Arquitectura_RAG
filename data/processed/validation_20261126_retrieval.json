@@ -1,0 +1,777 @@
+[
+  {
+    "id": "P01",
+    "query": "¿Cuál es la formación académica de Elena Stashenko?",
+    "chunks": 1,
+    "authors": [
+      "Elena Stashenko"
+    ],
+    "expected": [
+      "Elena Stashenko"
+    ],
+    "found": [
+      "Elena Stashenko"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P02",
+    "query": "¿Cuál es la formación académica de Olena Klimenko Klimenko?",
+    "chunks": 4,
+    "authors": [
+      "Olena Klimenko Klimenko"
+    ],
+    "expected": [
+      "Olena Klimenko Klimenko"
+    ],
+    "found": [
+      "Olena Klimenko Klimenko"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P03",
+    "query": "¿Qué proyectos de investigación ha realizado Jose Fernando Gonzalez Maya?",
+    "chunks": 10,
+    "authors": [
+      "Jose Fernando Gonzalez Maya"
+    ],
+    "expected": [
+      "Jose Fernando Gonzalez Maya"
+    ],
+    "found": [
+      "Jose Fernando Gonzalez Maya"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P04",
+    "query": "¿Cuál es la experiencia profesional de Raúl Castro Rodríguez?",
+    "chunks": 3,
+    "authors": [
+      "Raúl Castro Rodríguez"
+    ],
+    "expected": [
+      "Raúl Castro Rodríguez"
+    ],
+    "found": [
+      "Raúl Castro Rodríguez"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P05",
+    "query": "¿Qué formación complementaria tiene Tannia Alvarez Meneses?",
+    "chunks": 2,
+    "authors": [
+      "Tannia Alvarez Meneses"
+    ],
+    "expected": [
+      "Tannia Alvarez Meneses"
+    ],
+    "found": [
+      "Tannia Alvarez Meneses"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P06",
+    "query": "¿Cuál es la formación académica de Marcela Núñez Avellaneda?",
+    "chunks": 1,
+    "authors": [
+      "Marcela Núñez Avellaneda"
+    ],
+    "expected": [
+      "Marcela Núñez Avellaneda"
+    ],
+    "found": [
+      "Marcela Núñez Avellaneda"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P07",
+    "query": "¿Qué proyectos ha desarrollado Carlos Alberto Palacio Acosta?",
+    "chunks": 4,
+    "authors": [
+      "Carlos Alberto Palacio Acosta"
+    ],
+    "expected": [
+      "Carlos Alberto Palacio Acosta"
+    ],
+    "found": [
+      "Carlos Alberto Palacio Acosta"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P08",
+    "query": "¿Cuál es la formación académica de Bibiana Gómez Valencia?",
+    "chunks": 1,
+    "authors": [
+      "Bibiana Gómez Valencia"
+    ],
+    "expected": [
+      "Bibiana Gómez Valencia"
+    ],
+    "found": [
+      "Bibiana Gómez Valencia"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P09",
+    "query": "¿Qué libros ha publicado Olga Lucia Bejarano Bejarano?",
+    "chunks": 4,
+    "authors": [
+      "Olga Lucia Bejarano Bejarano"
+    ],
+    "expected": [
+      "Olga Lucia Bejarano Bejarano"
+    ],
+    "found": [
+      "Olga Lucia Bejarano Bejarano"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "P10",
+    "query": "¿Cuál es la formación académica de Jorge Mendoza García?",
+    "chunks": 1,
+    "authors": [
+      "Jorge Mendoza García"
+    ],
+    "expected": [
+      "Jorge Mendoza García"
+    ],
+    "found": [
+      "Jorge Mendoza García"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "G01",
+    "query": "¿Qué investigadores trabajan en biodiversidad?",
+    "chunks": 15,
+    "authors": [
+      "Marìa Carolina García CHAVES",
+      "María A. Negritto CHEBEL",
+      "Fabio García Cossio",
+      "Amalfy Anacona Chicangana",
+      "Marcela Núñez Avellaneda",
+      "Bibiana Gómez Valencia",
+      "Jose Fernando Gonzalez Maya",
+      "Victoria Eugenia Gonzalez Ceballos",
+      "Lina Marcela Mosquera Chaverra",
+      "Alba Lucy Guerrero Diaz",
+      "Eric Córdoba Suarez"
+    ],
+    "expected": [
+      "Alejandra Uribe",
+      "Amalfy Anacona Chicangana",
+      "Bibiana Gómez Valencia",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Claudia Castellanos Castillo",
+      "David Andrés Velásquez Trujillo",
+      "Elena Stashenko",
+      "Fabio García Cossio",
+      "Gelber ROSAS PATIÑO",
+      "Hernando Delgado Huertas",
+      "Jordan camilo Hernandez Martelo",
+      "Jose Fernando Gonzalez Maya",
+      "José Daniel Castro Torres",
+      "Juan Antonio Ramirez Merlano",
+      "Karen Ximena Sandoval Parra",
+      "Keiner Luis Tílvez Meza",
+      "Lina Fernanda Restrepo Buesaquillo",
+      "Marcela Núñez Avellaneda",
+      "Marìa Carolina García CHAVES",
+      "María A. Negritto CHEBEL",
+      "William GONZALEZ MONTOYA",
+      "Yuber Palacios Torres"
+    ],
+    "found": [
+      "Amalfy Anacona Chicangana",
+      "Bibiana Gómez Valencia",
+      "Fabio García Cossio",
+      "Jose Fernando Gonzalez Maya",
+      "Marcela Núñez Avellaneda",
+      "Marìa Carolina García CHAVES",
+      "María A. Negritto CHEBEL"
+    ],
+    "missing": [
+      "Alejandra Uribe",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Claudia Castellanos Castillo",
+      "David Andrés Velásquez Trujillo",
+      "Elena Stashenko",
+      "Gelber ROSAS PATIÑO",
+      "Hernando Delgado Huertas",
+      "Jordan camilo Hernandez Martelo",
+      "José Daniel Castro Torres",
+      "Juan Antonio Ramirez Merlano",
+      "Karen Ximena Sandoval Parra",
+      "Keiner Luis Tílvez Meza",
+      "Lina Fernanda Restrepo Buesaquillo",
+      "William GONZALEZ MONTOYA",
+      "Yuber Palacios Torres"
+    ],
+    "coverage": 0.318
+  },
+  {
+    "id": "G02",
+    "query": "¿Qué investigadores trabajan en salud pública?",
+    "chunks": 15,
+    "authors": [
+      "Marisol Raigosa Mejía",
+      "William GONZALEZ MONTOYA",
+      "Javier Adolfo Aguirre Ramos",
+      "Carlos Alberto Palacio Acosta",
+      "Leonar Antonio Arroyo Gamero",
+      "Alejandro  Rojas Urrea",
+      "Fernando Robert FERREL ORTEGA",
+      "Sandra GUALTERO TRUJILLO",
+      "Juliana Alexandra Hernández  Vargas",
+      "Diana Marcela  Torres Cuellar",
+      "Maria Paola Jimenez Villamizar",
+      "Claudia CHAVES c",
+      "Fanny BENAVIDES ACOSTA",
+      "Twiggy Malena Ortegón Medina",
+      "Jaider frederich Acosta Guzman"
+    ],
+    "expected": [
+      "Carlos Eduardo RODRÍGUEZ PINEDA",
+      "César Alonso Valenzuela Toledo",
+      "Dacia Isabel Malambo García",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Jhosman Alfonso Buitrago Buitrago",
+      "Juliana Alexandra Hernández Vargas",
+      "Leonar Antonio Arroyo Gamero",
+      "Leónides Castellanos Hernández",
+      "Liliana Marcela Moreno Turriago",
+      "Luis Guillermo Teheran Sierra",
+      "Luisa Daza martinez",
+      "Marcela Santana Durango",
+      "Maria Paola Jimenez Villamizar",
+      "Marisol Raigosa Mejía",
+      "Martha Beatriz Mora Castro",
+      "María Teresa Gómez Lozano",
+      "Paola Margarita Tatis Beleño",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Valentina Quintero Montoya",
+      "Yoma Isabel MENDOZA GUERRA"
+    ],
+    "found": [
+      "Diana Marcela Torres Cuellar",
+      "Juliana Alexandra Hernández Vargas",
+      "Leonar Antonio Arroyo Gamero",
+      "Maria Paola Jimenez Villamizar",
+      "Marisol Raigosa Mejía",
+      "Twiggy Malena Ortegón Medina"
+    ],
+    "missing": [
+      "Carlos Eduardo RODRÍGUEZ PINEDA",
+      "César Alonso Valenzuela Toledo",
+      "Dacia Isabel Malambo García",
+      "Elena Stashenko",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Jhosman Alfonso Buitrago Buitrago",
+      "Leónides Castellanos Hernández",
+      "Liliana Marcela Moreno Turriago",
+      "Luis Guillermo Teheran Sierra",
+      "Luisa Daza martinez",
+      "Marcela Santana Durango",
+      "Martha Beatriz Mora Castro",
+      "María Teresa Gómez Lozano",
+      "Paola Margarita Tatis Beleño",
+      "Shirley Paola Fernandez Aragon",
+      "Valentina Quintero Montoya",
+      "Yoma Isabel MENDOZA GUERRA"
+    ],
+    "coverage": 0.25
+  },
+  {
+    "id": "G03",
+    "query": "¿Qué investigadores trabajan en inteligencia artificial?",
+    "chunks": 15,
+    "authors": [
+      "Marco Javier Suarez Baron",
+      "Adan Alberto Gomez Salgado",
+      "Yeison Alberto Garcés Gómez",
+      "Raul Emiro Toscano Miranda",
+      "Jefferson Enrique Arias Gómez",
+      "Nolfer Alberto  Rico  Bautista",
+      "TEDDY MICHAEL DAU NIETO",
+      "Victor Hugo Gómez Yepes",
+      "HEIDIS PATRICIA CANO CUADRO",
+      "Edgar Willinton Gutierrez Gutierrez",
+      "carolina Montoya Mejia",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Gloria Almeida Parra"
+    ],
+    "expected": [
+      "Carmen Sofia Medina Paternina",
+      "Dorely David Gómez",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jorge Gabriel HOYOS PINEDA",
+      "Marco Javier Suarez Baron",
+      "Victor Hugo Gómez Yepes"
+    ],
+    "found": [
+      "Marco Javier Suarez Baron",
+      "Victor Hugo Gómez Yepes"
+    ],
+    "missing": [
+      "Carmen Sofia Medina Paternina",
+      "Dorely David Gómez",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "coverage": 0.333
+  },
+  {
+    "id": "G04",
+    "query": "¿Qué investigadores trabajan en aprendizaje automático?",
+    "chunks": 15,
+    "authors": [
+      "Marco Javier Suarez Baron",
+      "Nolfer Alberto  Rico  Bautista",
+      "Paola Andrea Otero Cano",
+      "Adan Alberto Gomez Salgado",
+      "ALEX JAVIER BACCA NARVAEZ",
+      "Leonardo Vélez Castañeda",
+      "Leonardo Fabio Quijano Brand",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Diana Lorena Mora Obando",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "DORIS YASMIN  GOMEZ  NIÑO",
+      "Amalfy Anacona Chicangana",
+      "Yeison Alberto Garcés Gómez",
+      "PIEDAD MARCELA  MERA  MONTILLA",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "expected": [
+      "Carmen Sofia Medina Paternina",
+      "Paola Andrea Otero Cano",
+      "lina maria torres quiñones"
+    ],
+    "found": [
+      "Paola Andrea Otero Cano"
+    ],
+    "missing": [
+      "Carmen Sofia Medina Paternina",
+      "lina maria torres quiñones"
+    ],
+    "coverage": 0.333
+  },
+  {
+    "id": "G05",
+    "query": "¿Qué investigadores trabajan en cambio climático?",
+    "chunks": 15,
+    "authors": [
+      "Bibiana Gómez Valencia",
+      "Maria Paola Jimenez Villamizar",
+      "SERGIO ANDRES RINCON ROJAS",
+      "Amalfy Anacona Chicangana",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Jorge Andrés Urrutia Mosquera",
+      "Jose Fernando Gonzalez Maya",
+      "Blanca Ninfa  Carvajal   Agudelo",
+      "Mauricio José Rosso Pinto",
+      "Luis Fernando Escalante Ramirez",
+      "Luisa Fernanda Villalobos Perez",
+      "Yoma Isabel MENDOZA GUERRA",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jaime Alberto Susunaga Quintana",
+      "Gelber ROSAS PATIÑO"
+    ],
+    "expected": [
+      "Amalfy Anacona Chicangana",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Carolina Blanco Moreno",
+      "Jaime Andrés Osorio Guarín",
+      "Jose Fernando Gonzalez Maya",
+      "LUIS FERNANDO VÁSQUEZ BEDOYA",
+      "Maria Paola Jimenez Villamizar",
+      "María A. Negritto CHEBEL",
+      "Mauricio José Rosso Pinto",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "SERGIO ANDRES RINCON ROJAS"
+    ],
+    "found": [
+      "Amalfy Anacona Chicangana",
+      "Blanca Ninfa Carvajal Agudelo",
+      "Jose Fernando Gonzalez Maya",
+      "Maria Paola Jimenez Villamizar",
+      "Mauricio José Rosso Pinto",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "SERGIO ANDRES RINCON ROJAS"
+    ],
+    "missing": [
+      "Carolina Blanco Moreno",
+      "Jaime Andrés Osorio Guarín",
+      "LUIS FERNANDO VÁSQUEZ BEDOYA",
+      "María A. Negritto CHEBEL"
+    ],
+    "coverage": 0.636
+  },
+  {
+    "id": "G06",
+    "query": "¿Qué investigadores trabajan en biotecnología?",
+    "chunks": 15,
+    "authors": [
+      "Carolina Aguilera Galvez",
+      "Maritza Buitrago Vásquez",
+      "Alejandro Hurtado Salazar",
+      "ADRIAN BENITO REVOLLO PEREZ",
+      "Elena Stashenko",
+      "Luis Carlos Rodrigo Ortega Macareno",
+      "Diana Paola NAVIA PORRAS",
+      "Laura Cristina Rojas Bedoya",
+      "Nancy Serrano Silva",
+      "Leonardo Beltrán Angarita",
+      "Liliana Marcela Moreno Turriago",
+      "Marìa Carolina García CHAVES",
+      "Dorely David Gómez"
+    ],
+    "expected": [
+      "ADRIAN BENITO REVOLLO PEREZ",
+      "Alejandro Hurtado Salazar",
+      "Catalina Del Mar Montoya Osorio",
+      "Catarina PÁSSARO CARVALHO",
+      "Dacia Isabel Malambo García",
+      "Diana Paola NAVIA PORRAS",
+      "Dorely David Gómez",
+      "Duberly Rangel Poches",
+      "Edgar Willinton Gutierrez Gutierrez",
+      "Elena Stashenko",
+      "Elizabeth MURILLO PEREA",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jenny Tatiana Maldonado Morales",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Laura Cristina Rojas Bedoya",
+      "Luis Carlos Rodrigo Ortega Macareno",
+      "Marìa Carolina García CHAVES",
+      "Sandra GUALTERO TRUJILLO",
+      "Viviana Quintero Dallos",
+      "Yuber Palacios Torres"
+    ],
+    "found": [
+      "ADRIAN BENITO REVOLLO PEREZ",
+      "Alejandro Hurtado Salazar",
+      "Diana Paola NAVIA PORRAS",
+      "Dorely David Gómez",
+      "Elena Stashenko",
+      "Laura Cristina Rojas Bedoya",
+      "Luis Carlos Rodrigo Ortega Macareno",
+      "Marìa Carolina García CHAVES"
+    ],
+    "missing": [
+      "Catalina Del Mar Montoya Osorio",
+      "Catarina PÁSSARO CARVALHO",
+      "Dacia Isabel Malambo García",
+      "Duberly Rangel Poches",
+      "Edgar Willinton Gutierrez Gutierrez",
+      "Elizabeth MURILLO PEREA",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Jenny Tatiana Maldonado Morales",
+      "Jessica Yisselly Ortiz Apolinar",
+      "Sandra GUALTERO TRUJILLO",
+      "Viviana Quintero Dallos",
+      "Yuber Palacios Torres"
+    ],
+    "coverage": 0.4
+  },
+  {
+    "id": "G07",
+    "query": "¿Qué investigadores trabajan en cáncer?",
+    "chunks": 15,
+    "authors": [
+      "HAROLD JOFRE BOLAÑOS BRAVO",
+      "Shirley Paola Fernandez  Aragon",
+      "Camilo Andrés  Páramo Velásquez",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Juliana Alexandra Hernández  Vargas",
+      "Claudia CHAVES c",
+      "Javier Ricardo  Garzón Herazo",
+      "Fanny BENAVIDES ACOSTA",
+      "Alba Lucy Guerrero Diaz"
+    ],
+    "expected": [
+      "ADRIANA YELITZA ISAZA MARIN",
+      "Alfonso Londoño Orozco",
+      "CARLOS HERNAN CALDERON FRANCO",
+      "Camilo Andrés Páramo Velásquez",
+      "Claudia CHAVES c",
+      "Diana Lorena Mora Obando",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "Fernando Robert FERREL ORTEGA",
+      "HAROLD JOFRE BOLAÑOS BRAVO",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Javier Ricardo Garzón Herazo",
+      "Juliana Alexandra Hernández Vargas",
+      "Maria Paola Jimenez Villamizar",
+      "Shirley Paola Fernandez Aragon"
+    ],
+    "found": [
+      "Camilo Andrés Páramo Velásquez",
+      "Claudia CHAVES c",
+      "HAROLD JOFRE BOLAÑOS BRAVO",
+      "JENIFFER KATERINE CARRILLO GOMEZ",
+      "Javier Ricardo Garzón Herazo",
+      "Juliana Alexandra Hernández Vargas",
+      "Shirley Paola Fernandez Aragon"
+    ],
+    "missing": [
+      "ADRIANA YELITZA ISAZA MARIN",
+      "Alfonso Londoño Orozco",
+      "CARLOS HERNAN CALDERON FRANCO",
+      "Diana Lorena Mora Obando",
+      "Diana Marcela Torres Cuellar",
+      "Elena Stashenko",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar"
+    ],
+    "coverage": 0.467
+  },
+  {
+    "id": "G08",
+    "query": "¿Qué investigadores trabajan en salud mental?",
+    "chunks": 15,
+    "authors": [
+      "Maria Paola Jimenez Villamizar",
+      "Fernando Robert FERREL ORTEGA",
+      "Carlos Alberto Palacio Acosta",
+      "Twiggy Malena Ortegón Medina",
+      "Cecilia María Díaz Soto",
+      "Martha Beatriz Mora  Castro",
+      "Claudia CHAVES c",
+      "Olena Klimenko Klimenko",
+      "Leonardo Beltrán Angarita",
+      "Jhosman Alfonso Buitrago Buitrago",
+      "Fanny BENAVIDES ACOSTA",
+      "Maria Luisa PINZÓN ROCHA",
+      "William GONZALEZ MONTOYA",
+      "Lina Maria Echeverry Pineda"
+    ],
+    "expected": [
+      "Arturo Argüello Ospina",
+      "Carmen Sofia Medina Paternina",
+      "Cecilia María Díaz Soto",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar",
+      "Martha Beatriz Mora Castro",
+      "Olena Klimenko Klimenko",
+      "Shirley Paola Fernandez Aragon",
+      "Twiggy Malena Ortegón Medina",
+      "Zully Rocío Rincón Rueda"
+    ],
+    "found": [
+      "Cecilia María Díaz Soto",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar",
+      "Martha Beatriz Mora Castro",
+      "Olena Klimenko Klimenko",
+      "Twiggy Malena Ortegón Medina"
+    ],
+    "missing": [
+      "Arturo Argüello Ospina",
+      "Carmen Sofia Medina Paternina",
+      "Shirley Paola Fernandez Aragon",
+      "Zully Rocío Rincón Rueda"
+    ],
+    "coverage": 0.6
+  },
+  {
+    "id": "R01",
+    "query": "¿Qué investigadores de Boyacá han trabajado en educación?",
+    "chunks": 15,
+    "authors": [
+      "Jeinson Fernando Bello Barrera",
+      "ANGELA ANDREA LÓPEZ GUIO",
+      "Tannia Alvarez Meneses",
+      "JINNY FERNANDA  PRIETO ORTEGA",
+      "María Aidé ANGARITA VELANDIA",
+      "Marco Javier Suarez Baron",
+      "DORIS YASMIN  GOMEZ  NIÑO",
+      "DANIEL FERNANDO CORTES RUIZ",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "JUAN CARLOS HERNANDEZ HERNANDEZ",
+      "Mikhail Krasnov",
+      "Hilda Tulia Solano Morales",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "expected": [
+      "JINNY FERNANDA PRIETO ORTEGA",
+      "Mikhail Krasnov",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Marco Javier Suarez Baron",
+      "María Aidé ANGARITA VELANDIA",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "found": [
+      "JINNY FERNANDA PRIETO ORTEGA",
+      "Mikhail Krasnov",
+      "ROBERT ANTHONY MORAN BORBOR",
+      "Marco Javier Suarez Baron",
+      "María Aidé ANGARITA VELANDIA",
+      "Jorge Gabriel HOYOS PINEDA"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "R02",
+    "query": "¿Qué investigadores de Antioquia han trabajado en biotecnología?",
+    "chunks": 15,
+    "authors": [
+      "Sandra Liliana Aristizábal  Duque",
+      "Catarina PÁSSARO CARVALHO",
+      "Carlos Alberto Palacio Acosta",
+      "Olga Lucia  Morales  Múnera",
+      "Dorely David Gómez",
+      "Marìa Carolina García CHAVES",
+      "Laura Cristina Rojas Bedoya",
+      "Maritza Buitrago Vásquez",
+      "Laura Penélope Porras  Osorio",
+      "Ludy Yanith Pineda Alarcón"
+    ],
+    "expected": [
+      "Marìa Carolina García CHAVES",
+      "Catarina PÁSSARO CARVALHO",
+      "Dorely David Gómez",
+      "Laura Cristina Rojas Bedoya"
+    ],
+    "found": [
+      "Marìa Carolina García CHAVES",
+      "Catarina PÁSSARO CARVALHO",
+      "Dorely David Gómez",
+      "Laura Cristina Rojas Bedoya"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "R03",
+    "query": "¿Qué investigadores del Meta han trabajado en biodiversidad?",
+    "chunks": 15,
+    "authors": [
+      "Karen Ximena Sandoval Parra",
+      "Juan Antonio Ramirez Merlano",
+      "Yinny Marcela  Cano  Calderón",
+      "Christian Fabian  Varela Olivera",
+      "Oscar Ivan  Vargas Pineda",
+      "Maria Luisa PINZÓN ROCHA",
+      "Hernando Delgado Huertas",
+      "Sandra Milena Delgado García",
+      "SANDRA YANETH DELGADO SOLANO",
+      "Hernan Santiago Niño Calvano",
+      "JOHANNA RAMOS PEREZ",
+      "Danna Lizeth Guevara Prieto",
+      "david fernando tachak  aleman"
+    ],
+    "expected": [
+      "Karen Ximena Sandoval Parra",
+      "Hernando Delgado Huertas",
+      "Juan Antonio Ramirez Merlano"
+    ],
+    "found": [
+      "Karen Ximena Sandoval Parra",
+      "Hernando Delgado Huertas",
+      "Juan Antonio Ramirez Merlano"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "R04",
+    "query": "¿Qué investigadores del Magdalena han trabajado en salud mental?",
+    "chunks": 15,
+    "authors": [
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar",
+      "Olena Klimenko Klimenko",
+      "María A. Negritto CHEBEL"
+    ],
+    "expected": [
+      "Olena Klimenko Klimenko",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar"
+    ],
+    "found": [
+      "Olena Klimenko Klimenko",
+      "Fernando Robert FERREL ORTEGA",
+      "Maria Paola Jimenez Villamizar"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  },
+  {
+    "id": "R05",
+    "query": "¿Qué investigadores de Santander han trabajado en salud pública?",
+    "chunks": 15,
+    "authors": [
+      "Juliana Alexandra Hernández  Vargas",
+      "Elena Stashenko",
+      "Alirio Martínez Cuadros",
+      "Nolfer Alberto  Rico  Bautista",
+      "Gloria Almeida Parra",
+      "fredy fabian parada becerra",
+      "LILIA GUTIERREZ BAUTISTA",
+      "Daniel Botero Guzmán"
+    ],
+    "expected": [
+      "Elena Stashenko",
+      "César Alonso Valenzuela Toledo",
+      "Juliana Alexandra Hernández Vargas"
+    ],
+    "found": [
+      "Elena Stashenko",
+      "Juliana Alexandra Hernández Vargas"
+    ],
+    "missing": [
+      "César Alonso Valenzuela Toledo"
+    ],
+    "coverage": 0.667
+  },
+  {
+    "id": "R06",
+    "query": "¿Qué integrantes del grupo Ciencias de la Salud Humboldt han trabajado en educación?",
+    "chunks": 15,
+    "authors": [
+      "Martha Beatriz Mora  Castro",
+      "LUISA MARIA RESTREPO  HURTADO",
+      "Diony  Lozano MUNOZ",
+      "Maria Camila Naranjo Rincon",
+      "Lina Maria Echeverry Pineda"
+    ],
+    "expected": [
+      "Martha Beatriz Mora Castro",
+      "LUISA MARIA RESTREPO HURTADO",
+      "Maria Camila Naranjo Rincon"
+    ],
+    "found": [
+      "Martha Beatriz Mora Castro",
+      "LUISA MARIA RESTREPO HURTADO",
+      "Maria Camila Naranjo Rincon"
+    ],
+    "missing": [],
+    "coverage": 1.0
+  }
+]

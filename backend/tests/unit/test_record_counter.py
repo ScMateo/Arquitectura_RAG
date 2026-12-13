@@ -2,6 +2,7 @@
 
 from app.application.services.record_counter import RecordCounter
 from app.domain.value_objects.section import Section
+
 from tests.helpers import FakeVectorStore, make_chunk
 
 _ARTICLE = "Producción bibliográfica - Artículo"
