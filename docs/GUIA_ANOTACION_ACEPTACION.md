@@ -56,7 +56,8 @@ adaptación documentada, no un cumplimiento estricto del §5.4.
 | `data/eval/acceptance/ambiguous_names.csv` | Claves parciales ambiguas de B |
 | `data/eval/cases_acceptance.draft.jsonl` | Borrador de los 60 casos (se entrega aparte) |
 | `data/eval/annotation/qrels_A1.csv` | Plantilla de anotación de A1 |
-| `data/eval/annotation/qrels_A2.csv` | Plantilla de anotación de A2 |
+| `data/eval/annotation/qrels_A2.csv` | Plantilla de la segunda pasada (test-retest) |
+| `data/eval/annotation/correcciones.csv` | Correcciones de consulta, referencia o hechos |
 | `data/eval/annotation/adjudicacion.csv` | Decisiones de A3 |
 
 ## 3. Composición de los 60 casos
@@ -184,7 +185,21 @@ secuencia y la respuesta esperada de cada turno.
 - Se anota la URL completa y el `cod_rh`.
 - Se comprueba que la URL responde y que el `cod_rh` coincide.
 
-## 6. qrels y acuerdo
+## 6. Correcciones de los casos deterministas
+
+Para no editar el JSONL a mano, usa `data/eval/annotation/correcciones.csv`:
+
+```csv
+case_id,campo,valor_nuevo,comentario
+B-P01,hechos_clave,"Doctorado en Química; 1985-1989","El extracto crudo se reemplaza por hechos atómicos"
+B-K01,respuesta_referencia,"48 artículos","Verificado contra RecordCounter"
+```
+
+`campo` puede ser `consulta`, `respuesta_referencia`, `hechos_clave`,
+`fuentes_esperadas` o `seccion`. El evaluador aplica estas correcciones al
+borrador antes de la corrida final.
+
+## 7. qrels y acuerdo
 
 Para cada caso general o relacional, cada anotador llena:
 
@@ -206,7 +221,7 @@ Acuerdo:
 - Si κ < 0,70, se revisa la rúbrica y se re-anota el 20 %.
 - A3 adjudica las discrepancias y registra el motivo.
 
-## 7. Verificación de negativas
+## 8. Verificación de negativas
 
 1. Buscar el término en todo el corpus, no solo en B.
 2. Revisar sinónimos y variantes ortográficas.
@@ -215,7 +230,7 @@ Acuerdo:
 5. No usar una negativa si el término aparece en el corpus aunque sea en otra
    sección.
 
-## 8. Respuesta de referencia
+## 9. Respuesta de referencia
 
 - Se redacta con los hechos y la fuente.
 - No se copia la respuesta del sistema.
@@ -223,7 +238,7 @@ Acuerdo:
 - Si el caso es negativo, la referencia es el rechazo canónico.
 - Se revisa que las cifras coincidan con `RecordCounter`.
 
-## 9. Lista de verificación antes de firmar
+## 10. Lista de verificación antes de firmar
 
 - [ ] Los 60 casos tienen `id`, tipo, consulta y referencia.
 - [ ] Cada caso positivo tiene al menos un hecho clave y una fuente.
@@ -237,7 +252,7 @@ Acuerdo:
 - [ ] κ ≥ 0,70 o existe plan de re-anotación.
 - [ ] La versión del corpus y de los qrels está registrada.
 
-## 10. Qué no se debe hacer
+## 11. Qué no se debe hacer
 
 - No mirar la respuesta del sistema antes de anotar.
 - No cambiar el sistema después de ver B.
@@ -246,7 +261,7 @@ Acuerdo:
 - No aceptar un autor por una coincidencia léxica sin evidencia.
 - No mezclar los controles de A con las métricas agregadas de B.
 
-## 11. Tiempo estimado
+## 12. Tiempo estimado
 
 | Actividad | Tiempo |
 |---|---:|
