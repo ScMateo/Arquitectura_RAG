@@ -216,7 +216,39 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=OUT / "acceptance_manifest.json")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--annotation-dir", type=Path, default=DEFAULT_ANNOTATION)
+    parser.add_argument(
+        "--force-annotations",
+        action="store_true",
+        help="Sobrescribe qrels/casos_revision aunque ya tengan anotaciones.",
+    )
     args = parser.parse_args()
+
+    def has_annotations(path: Path) -> bool:
+        if not path.is_file():
+            return False
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        if "relevante" in (rows[0] if rows else {}):
+            return any((row.get("relevante") or "").strip() for row in rows)
+        if "estado" in (rows[0] if rows else {}):
+            return any(
+                (row.get("estado") or "").strip().lower()
+                not in {"", "pendiente", "borrador"}
+                or (row.get("comentario") or "").strip()
+                for row in rows
+            )
+        return bool(rows)
+
+    protected = [
+        args.annotation_dir / "qrels_A1.csv",
+        args.annotation_dir / "casos_revision.csv",
+    ]
+    has_existing_annotations = any(has_annotations(path) for path in protected)
+    if has_existing_annotations and not args.force_annotations:
+        raise SystemExit(
+            "Hay anotaciones en qrels_A1.csv o casos_revision.csv; "
+            "usa --force-annotations solo si vas a reiniciar A1."
+        )
 
     profiles = read_profiles(args.csv, args.metadata)
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -349,9 +381,11 @@ def main() -> int:
             used.update({left.cod_rh, right.cod_rh})
 
     # Afiliaciones: dos grupos y dos departamentos con varios integrantes en B.
+    # Las afiliaciones se calculan sobre el conjunto indexado (219), no solo
+    # sobre la base de 200: la app consulta todos los puntos de cvlac_acceptance.
     group_members: dict[str, list[Profile]] = defaultdict(list)
     department_members: dict[str, list[Profile]] = defaultdict(list)
-    for profile in base:
+    for profile in profiles:
         for group in profile.groups:
             group_members[group].append(profile)
         for department in profile.departments:
@@ -793,25 +827,26 @@ def main() -> int:
         "hecho_clave",
         "comentario",
     ]
-    for name in ("qrels_A1.csv", "qrels_A2.csv"):
-        with (args.annotation_dir / name).open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=qrels_fields, lineterminator="\n")
-            writer.writeheader()
-            for item in cases:
-                if item["tipo"] not in {"general", "relacional"}:
-                    continue
-                for candidate in item.get("candidatos", []):
-                    writer.writerow(
-                        {
-                            "case_id": item["id"],
-                            "autor": candidate["nombre"],
-                            "cod_rh": candidate["cod_rh"],
-                            "relevante": "",
-                            "seccion_evidencia": "",
-                            "hecho_clave": "",
-                            "comentario": "",
-                        }
-                    )
+    with (args.annotation_dir / "qrels_A1.csv").open(
+        "w", encoding="utf-8", newline=""
+    ) as handle:
+        writer = csv.DictWriter(handle, fieldnames=qrels_fields, lineterminator="\n")
+        writer.writeheader()
+        for item in cases:
+            if item["tipo"] not in {"general", "relacional"}:
+                continue
+            for candidate in item.get("candidatos", []):
+                writer.writerow(
+                    {
+                        "case_id": item["id"],
+                        "autor": candidate["nombre"],
+                        "cod_rh": candidate["cod_rh"],
+                        "relevante": "",
+                        "seccion_evidencia": "",
+                        "hecho_clave": "",
+                        "comentario": "",
+                    }
+                )
     with (args.annotation_dir / "casos_revision.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:

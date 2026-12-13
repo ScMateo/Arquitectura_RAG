@@ -288,6 +288,27 @@ def test_execute_does_not_use_partial_fragment_counts() -> None:
     )
 
 
+def test_execute_caps_generation_context_without_cutting_retrieval() -> None:
+    vector_store = FakeVectorStore(
+        results=[make_chunk(content=f"hola dato {index}") for index in range(10)]
+    )
+    retrieval = RetrievalService(
+        normalizer=_NoopNormalizer(),
+        analyzer=FakeQueryAnalyzer(analysis=QueryAnalysis(query_type=QueryType.GENERAL)),
+        embedding_provider=FakeEmbeddingProvider(),
+        vector_store=vector_store,
+        reranker=WeightedReranker(),
+    )
+    llm = FakeLLMProvider(answer="respuesta")
+    use_case = ChatUseCase(retrieval, GenerationService(llm), InMemoryConversationStore())
+
+    use_case.execute(ChatRequest(message="hola"))
+
+    prompt = llm.prompts[0]
+    assert "[8]" in prompt
+    assert "[9]" not in prompt
+
+
 def test_execute_keeps_only_cited_sources() -> None:
     vector_store = FakeVectorStore(
         results=[

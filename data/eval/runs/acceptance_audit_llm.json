@@ -1,0 +1,118 @@
+{
+  "cases": 8,
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "zero_token": 0,
+  "tokens": 28768,
+  "latency_ms": {
+    "mean": 7454.648,
+    "max": 27361.012
+  },
+  "rows": [
+    {
+      "case_id": "B-P01",
+      "tipo": "puntual",
+      "consulta": "¿Cuál es la formación académica de Meredith Leonor Jiménez Cárdenas?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 1102,
+      "latency_ms": 1694.27,
+      "sources": 1,
+      "sufficient": true,
+      "answer": "Investigador: Meredith Leonor Jiménez Cárdenas   Sección: formacion_academica    - Doctorado: “Doctorado en Ciencia Mención Gerencia” (Enerode2013 – Noviembre de 2016) – título: *Producción científica del docente‑investigador de las universidades públicas del Departamento de la Guajira desde la perspectiva del impacto académico*[1]   - Maestría/Magister, Universidad Nacional Experimental Rafael María Baralt: “Maestría en Docencia para la Educación Superior” (Enerode2013 – Mayo de 2016) – título: *Estrategias instruccionales aplicadas por los docentes, en el marco del desarrollo de los procesos",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-P02",
+      "tipo": "puntual",
+      "consulta": "¿Qué proyectos de investigación ha realizado Angel Alberto Nava Chirinos?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 4257,
+      "latency_ms": 1833.24,
+      "sources": 8,
+      "sufficient": true,
+      "answer": "- **CTI INTERVENCION SOCIAL BIODIVERSIDAD, AMBIENTAL BAJO EL CAPTUS GUAJIRO** – Tipo de proyecto: Extensión y responsabilidad social [1]   - **INTERVENCION SOCIAL MUJER‑GENERO EMPRENDIMIENTO SOCIAL** – Tipo de proyecto: Investigación y desarrollo [1]   - **ESCUELAS DE LIDERAZGO, EMPRENDIMIENTO E INNOVACIÓN PARA EL DESARROLLO LOCAL** – Tipo de proyecto: Extensión y responsabilidad social [1]   - **CTI Formacion Administrativa y Contable para Jóvenes sin Oficio** – Tipo de proyecto: Extensión y responsabilidad social [1]   - **REVISTA CIENTIFICA ESPECIALIZADA ¿CIENCIAS SOCIALES HUMANAS?** – Tipo",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-P03",
+      "tipo": "puntual",
+      "consulta": "¿Cuál es la experiencia profesional de Ana Sofìa FIGUEROA INFANTE?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 2578,
+      "latency_ms": 3394.531,
+      "sources": 2,
+      "sufficient": true,
+      "answer": "**Investigador:** Ana Sofía FIGUEROA INFANTE   **Sección:** experiencia_profesional    - Dedicación: 5 horas semanales – Actividades de administración – Miembro de consejo de centro – Cargo: INVESTIGACIÓN – Marzo 2006 (Escuela Militar de Cadetes General José María Córdova)[1]   - Dedicación: 0 horas semanales – Actividades de administración – Miembro de consejo de centro – Cargo: PROFESOR – Marzo 2004 – Abril 2004 (Escuela Militar de Cadetes General José María Córdova)[1]   - Dedicación: 0 horas semanales – Actividades de docencia – Postgrado – Curso: “ESTABILIZACIONES Y MATERIALES PARA CARRET",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-P04",
+      "tipo": "puntual",
+      "consulta": "¿Qué formación complementaria tiene Sandra Ximena Olaya Garay?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 896,
+      "latency_ms": 842.716,
+      "sources": 1,
+      "sufficient": true,
+      "answer": "Investigador: Sandra Ximena Olaya Garay   Sección: formación complementaria    - Cursos de corta duración en la Universidad Tecnológica de Pereira – educación médica (abril 2017 – agosto 2017)   - Curso básico teórico‑práctico de cirugía mínimamente invasiva en el Hospital Hernando Moncaleano Perdomo (agosto 2004)   - Extensión en Medical University of Vienna – Perioperative bleeding management (abril 2019)   - Extensión en la Universidad Tecnológica de Pereira – expresión oral y habilidades comunicativas (febrero 2017)   - Extensión en la Universidad Tecnológica de Pereira – curso Flipped lea",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-P05",
+      "tipo": "puntual",
+      "consulta": "¿Qué artículos ha publicado Alejandro Román González?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 6832,
+      "latency_ms": 20273.477,
+      "sources": 11,
+      "sufficient": true,
+      "answer": "**Investigador:** Alejandro Román González   **Sección:** artículos    - *Utility of clinical scoring systems, laboratory and genetic testing for appropriate classification of severe Hypertriglyceridemic patients in a Latin American Cohort* – [1]   - *Real life evidence of volanesorsen for Familial Chylomicronemia Syndrome in Colombia* – [1]   - *Systemic therapies for medullary thyroid carcinoma: state of the art* – [1]   - *Prevención y manejo de la enfermedad tromboembólica venosa en el síndrome de Cushing. Una propuesta a partir de un caso y revisión de la literatura* – [1]   - *Pegvisoman",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-S01",
+      "tipo": "resumen",
+      "consulta": "Resume la trayectoria de Diego Edgardo Rojas  Escobar.",
+      "ok": true,
+      "checks": "cifras=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 4617,
+      "latency_ms": 2358.096,
+      "sources": 5,
+      "sufficient": true,
+      "answer": "Diego Edgardo Rojas Escobar es investigador asociado (I) reconocido por Minciencias, con vigencia hasta la publicación de los resultados de la siguiente convocatoria [1].    **Producción bibliográfica**   - Artículos publicados en revistas especializadas entre 2010 y 2017, entre los que se destacan:     * “De la formación integral universitaria a la construcción de gobernabilidad” (2010) [2]     * “Presupuesto público. Motor de desarrollo y transformación social” (2015) [2]     * “Legitimidad del Estado colombiano: una aproximación a los conceptos de gobernabilidad y gobernanza” (2012) [3]    ",
+      "notes": ""
+    },
+    {
+      "case_id": "B-S02",
+      "tipo": "resumen",
+      "consulta": "Resume la trayectoria de JOSE MAURICIO PEREZ ROYERO.",
+      "ok": true,
+      "checks": "cifras=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 5430,
+      "latency_ms": 27361.012,
+      "sources": 6,
+      "sufficient": true,
+      "answer": "**Identificación**   - Nombre: JOSE MAURICIO PEREZ ROYERO (citado como PEREZ ROYERO, JOSE MAURICIO) – nacionalidad colombiana, sexo masculino[1].    **Participación en eventos científicos**   - Ha sido ponente y asistente en numerosos eventos nacionales e internacionales relacionados con la ingeniería ambiental, entre los que destacan:     - IV Seminario Nacional en Hidrología y Contaminantes Ambientales (2018)[2].     - II Foro Regional del Agua – Sustentabilidad del recurso hídrico (2019)[2].     - III Encuentro Internacional de Investigación en Ingenierías (2020)[2].     - III Congreso Inte",
+      "notes": ""
+    },
+    {
+      "case_id": "B-S03",
+      "tipo": "resumen",
+      "consulta": "Resume la trayectoria de Renso Alfredo Aragón Calderón.",
+      "ok": true,
+      "checks": "cifras=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 3056,
+      "latency_ms": 1879.841,
+      "sources": 7,
+      "sufficient": true,
+      "answer": "**Identificación**   - Nombre: Renso Alfredo Aragón Calderón, nacionalidad colombiana, sexo masculino[1].    **Formación académica**   - Doctorado en Agroindustria y Desarrollo Agrícola Sostenible, Universidad Surcolombiana (marzo 2021)[7].   - Maestría en Ingeniería Agrícola, Universidade Federal de Lavras (septiembre 2016 – junio 2019)[7].   - Pregrado en Ingeniería Agrícola, Universidad Surcolombiana (enero 2005 – julio 2010)[7].    **Experiencia profesional**   - Practicante‑auxiliar administrativo (noviembre – diciembre 2010)[4].   - Auxiliar de investigación en varios proyectos de optimi",
+      "notes": ""
+    }
+  ]
+}

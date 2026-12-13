@@ -15,6 +15,7 @@ un buscador tradicional.
 - Informe de ajustes y umbrales (2026-11-27): `docs/INFORME_AJUSTES_2026-11-27.md`.
 - Protocolo de prueba con usuarios: `docs/PROTOCOLO_PRUEBA_USUARIOS.md`.
 - Estrategia de normalización, abreviaturas y acrónimos: `docs/ESTRATEGIA_NORMALIZACION_CVLAC.md`.
+- Auditoría de calidad y tokens sobre B: `docs/INFORME_CALIDAD_TOKENS_2026-12-13.md`.
 - Plan de migración al corpus real CvLAC: `docs/PLAN_MIGRACION_CORPUS_REAL.md`.
 
 ## Requisitos
@@ -404,12 +405,19 @@ parte del trabajo sin llamar al LLM:
   se generaba una respuesta de ~4.200 tokens para rechazarla.
 - **Contabilidad de tokens**: `ChatResponse.usage` (y el evento `done` del
   streaming) reporta `prompt_tokens` y `completion_tokens` de cada respuesta.
+- **Contexto acotado en generación**: se envían como máximo
+  `GENERATION_CONTEXT_CHUNKS=8` fragmentos al LLM (`top_k_final=15` se conserva
+  para las métricas de recuperación), con `MAX_CONTEXT_TOKENS=3000` y
+  `MAX_OUTPUT_TOKENS=1500`. En la muestra generativa de B esto redujo el prompt
+  entre 23 % y 31 % sin perder los hechos esperados.
 
 El LLM solo interviene para generar la respuesta final a partir del contexto
 recuperado. En la batería funcional de 45 casos (muestra de 1.000), 34 se
-resuelven con 0 tokens y el total consumido es ≈ 25.300. La medición del ahorro
-de tokens y de la paridad de calidad está en `docs/RESULTADOS_OPTIMIZACION.md`
-y en `docs/INFORME_AJUSTES_2026-11-27.md`.
+resuelven con 0 tokens y el total consumido es ≈ 25.300. En la auditoría de B,
+47 casos deterministas se resolvieron con **0 tokens**; la muestra generativa
+pasó 8/8 y el contexto acotado redujo el consumo. La evidencia está en
+`docs/INFORME_CALIDAD_TOKENS_2026-12-13.md`, `docs/RESULTADOS_OPTIMIZACION.md`
+y `docs/INFORME_AJUSTES_2026-11-27.md`.
 
 ## Calidad y pruebas
 

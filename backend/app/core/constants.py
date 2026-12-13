@@ -29,6 +29,10 @@ AFFILIATION_THEME_MAX_MEMBERS = 100
 MAX_THEME_LISTED = 60
 MAX_AFFILIATION_THEME_LISTED = 30
 DEFAULT_CONTEXT_CHUNKS = 15
+# El contexto que se envía al LLM se limita por separado de top_k_final: la
+# recuperación conserva 15 fragmentos para métricas, pero redactar con 8 reduce
+# tokens sin perder los hechos que sustentan la respuesta.
+GENERATION_CONTEXT_CHUNKS = 8
 
 # Sinónimos de temas para la búsqueda híbrida. Se aplican a la consulta de
 # recuperación, no al prompt: el contexto y los tokens no aumentan. Las claves

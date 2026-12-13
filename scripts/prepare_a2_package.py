@@ -15,6 +15,7 @@ Salidas:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -39,6 +40,42 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Congela v1 y prepara A2.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Sobrescribe el paquete A2 aunque ya tenga anotaciones.",
+    )
+    args = parser.parse_args()
+
+    def has_annotations(path: Path) -> bool:
+        if not path.is_file():
+            return False
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        if not rows:
+            return False
+        if "relevante" in rows[0]:
+            return any((row.get("relevante") or "").strip() for row in rows)
+        if "estado" in rows[0]:
+            return any(
+                (row.get("estado") or "").strip().lower()
+                not in {"", "pendiente", "borrador"}
+                or (row.get("comentario") or "").strip()
+                for row in rows
+            )
+        return True
+
+    protected = [
+        A2 / "casos_A2.csv",
+        A2 / "qrels_A2.csv",
+        A2 / "casos_A2_revision.csv",
+    ]
+    if not args.force and any(has_annotations(path) for path in protected):
+        raise SystemExit(
+            "El paquete A2 ya tiene datos; usa --force solo si vas a reiniciarlo."
+        )
+
     items = [
         json.loads(line)
         for line in CASES.read_text(encoding="utf-8").splitlines()

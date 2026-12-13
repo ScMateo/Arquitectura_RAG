@@ -9,6 +9,7 @@ from ...core.constants import (
     AFFILIATION_THEME_MAX_MEMBERS,
     DEFAULT_CONTEXT_CHUNKS,
     GENERAL_RETRIEVAL_LIMIT,
+    GENERATION_CONTEXT_CHUNKS,
     INSUFFICIENT_ANSWER,
     MAX_AFFILIATION_THEME_LISTED,
     MAX_THEME_LISTED,
@@ -266,6 +267,8 @@ class ChatUseCase:
                     )
             if retrieval_limit is not None:
                 chunks = chunks[:DEFAULT_CONTEXT_CHUNKS]
+            else:
+                chunks = chunks[:GENERATION_CONTEXT_CHUNKS]
             facts = verified_facts(request.message, analysis, self._record_counter)
             if is_summary_question(request.message):
                 facts = summary_facts(analysis, self._record_counter) or facts
@@ -497,6 +500,8 @@ class ChatUseCase:
                 return
         if retrieval_limit is not None:
             chunks = chunks[:DEFAULT_CONTEXT_CHUNKS]
+        else:
+            chunks = chunks[:GENERATION_CONTEXT_CHUNKS]
 
         facts = verified_facts(request.message, analysis, self._record_counter)
         if is_summary_question(request.message):

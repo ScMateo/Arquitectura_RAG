@@ -20,7 +20,7 @@
 | Conjunto combinado para indexar | **219** únicos (1 coincide entre base y suplemento) |
 | Solapamiento base B ∩ A | **0** |
 | Colección | `cvlac_acceptance` |
-| Casos | **60** (v1 congelada; SHA-256 `2bb7b0e5…`) |
+| Casos | **60** (v1 congelada; SHA-256 `9f89a177…`) |
 
 El suplemento incluye 3 `cod_rh` que también están en A. Se conservan para que
 los pares de homónimos queden completos y se marcan como control; no se usan en
@@ -87,7 +87,7 @@ duplicados que Qdrant consolida; no hay investigadores sin indexar.
 Archivos:
 
 - `data/eval/cases_acceptance.v1.jsonl` (**congelado**, SHA-256
-  `2bb7b0e5388e3e05…`)
+  `9f89a1775f9572d8…`)
 - `data/eval/annotation/qrels_A1.csv` (94 filas)
 - `data/eval/annotation/A2/casos_A2.csv` (18 casos: 12 negativas/comparativas +
   6 generales/relacionales)

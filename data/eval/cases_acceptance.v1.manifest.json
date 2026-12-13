@@ -1,8 +1,8 @@
 {
   "version": "acceptance_b_v1",
-  "created_at": "2026-12-13T16:53:59",
+  "created_at": "2026-12-13T17:58:43",
   "cases_file": "data\\eval\\cases_acceptance.v1.jsonl",
-  "cases_sha256": "2bb7b0e5388e3e057018ffcf2f4085fa26c1264ce47be761fe982647534bda68",
+  "cases_sha256": "9f89a1775f9572d8720c9e28dca7d26ade6c113b781b6958a8022d21848f8d1c",
   "cases": 60,
   "a2_seed": 20261213,
   "a2_cases": 18,

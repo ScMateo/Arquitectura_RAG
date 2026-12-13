@@ -16,4 +16,4 @@ B-N05,negativa,¿Qué investigadores trabajan en derecho espacial?,obligatoria (
 B-N06,negativa,¿Qué investigadores trabajan en energía de fusión?,obligatoria (negativa/comparativa),pendiente,
 B-R04,relacional,¿Qué investigadores del departamento ANTIOQUIA han trabajado en biotecnología?,30 % para qrels,pendiente,
 B-R05,relacional,¿Qué investigadores del departamento ANTIOQUIA han trabajado en cáncer?,30 % para qrels,pendiente,
-B-R06,relacional,¿Qué investigadores del departamento CAQUETA han trabajado en biodiversidad?,30 % para qrels,pendiente,
+B-R06,relacional,¿Qué investigadores del departamento CALDAS han trabajado en biotecnología?,30 % para qrels,pendiente,

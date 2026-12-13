@@ -1,0 +1,59 @@
+{
+  "cases": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "zero_token": 0,
+  "tokens": 12166,
+  "latency_ms": {
+    "mean": 1962.248,
+    "max": 2718.837
+  },
+  "rows": [
+    {
+      "case_id": "B-P02",
+      "tipo": "puntual",
+      "consulta": "¿Qué proyectos de investigación ha realizado Angel Alberto Nava Chirinos?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 3263,
+      "prompt_tokens": 2693,
+      "completion_tokens": 570,
+      "latency_ms": 1799.087,
+      "sources": 6,
+      "sufficient": true,
+      "answer": "Angel Alberto Nava Chirinos ha desarrollado los siguientes proyectos de investigación (sección “proyectos”):  - **CTI INTERVENCION SOCIAL BIODIVERSIDAD, AMBIENTAL BAJO EL CAPTUS GUAJIRO** – Tipo de proyecto: Extensión y responsabilidad social. Inicio febrero 2021 – fin diciembre 2021. [1]   - **INTERVENCION SOCIAL MUJER‑GENERO EMPRENDIMIENTO SOCIAL** – Tipo de proyecto: Investigación y desarrollo. Inicio febrero 2021 – fin diciembre 2021. [1]   - **ESCUELAS DE LIDERAZGO, EMPRENDIMIENTO E INNOVACIÓN PARA EL DESARROLLO LOCAL** – Tipo de proyecto: Extensión y responsabilidad social. Inicio enero ",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-P05",
+      "tipo": "puntual",
+      "consulta": "¿Qué artículos ha publicado Alejandro Román González?",
+      "ok": true,
+      "checks": "respuesta no vacia=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 5084,
+      "prompt_tokens": 4173,
+      "completion_tokens": 911,
+      "latency_ms": 2718.837,
+      "sources": 8,
+      "sufficient": true,
+      "answer": "**Investigador:** Alejandro Román González   **Sección:** artículos    - *Utility of clinical scoring systems, laboratory and genetic testing for appropriate classification of severe Hypertriglyceridemic patients in a Latin American Cohort* – [1]   - *Real life evidence of volanesorsen for Familial Chylomicronemia Syndrome in Colombia* – [1]   - *Systemic therapies for medullary thyroid carcinoma: state of the art* – [1]   - *Prevención y manejo de la enfermedad tromboembólica venosa en el síndrome de Cushing. Una propuesta a partir de un caso y revisión de la literatura* – [1]   - *Pegvisoman",
+      "notes": "revisión manual de hechos"
+    },
+    {
+      "case_id": "B-S02",
+      "tipo": "resumen",
+      "consulta": "Resume la trayectoria de JOSE MAURICIO PEREZ ROYERO.",
+      "ok": true,
+      "checks": "cifras=si; suficiente=si; citas en rango=si; urls con cod_rh=si",
+      "tokens": 3819,
+      "prompt_tokens": 3465,
+      "completion_tokens": 354,
+      "latency_ms": 1368.819,
+      "sources": 3,
+      "sufficient": true,
+      "answer": "**JOSE MAURICIO PEREZ ROYERO**    - **Identificación**: Nombre completo y citaciones aparecen en la sección de identificación del CV LAC[1].    - **Eventos científicos**: Participó como asistente, ponente o organizador en al menos 13 eventos entre 2018 y 2022, abarcando encuentros nacionales e internacionales sobre medio ambiente, gestión del agua y sostenibilidad (por ejemplo, IV Seminario Nacional en Hidrología y Contaminantes Ambientales 2018, II Foro Regional del Agua 2019, III Encuentro Internacional de Investigación en Ingenierías 2020, Encuentro Internacional de Educación en Ingeniería ",
+      "notes": ""
+    }
+  ]
+}
