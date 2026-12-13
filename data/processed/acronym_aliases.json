@@ -1,0 +1,15 @@
+{
+  "version": "aliases_v1",
+  "source": "acrónimos institucionales de alta confianza; evidencia en el corpus y catálogos oficiales",
+  "aliases": {
+    "UNAL": "Universidad Nacional de Colombia",
+    "UdeA": "Universidad de Antioquia",
+    "UIS": "Universidad Industrial de Santander",
+    "UPTC": "Universidad Pedagógica y Tecnológica de Colombia",
+    "INS": "Instituto Nacional de Salud",
+    "CENICAFÉ": "Centro Nacional de Investigaciones de Café",
+    "CENICAFE": "Centro Nacional de Investigaciones de Café",
+    "IIAP": "Instituto Amazónico de Investigaciones Científicas Sinchi",
+    "OMS": "Organización Mundial de la Salud"
+  }
+}

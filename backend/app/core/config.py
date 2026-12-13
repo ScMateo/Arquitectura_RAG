@@ -102,6 +102,15 @@ class Settings(BaseSettings):
             "y si no, los listados temáticos caen a la búsqueda vectorial."
         ),
     )
+    acronym_aliases_path: str | None = Field(
+        default=None,
+        alias="ACRONYM_ALIASES_PATH",
+        description=(
+            "Ruta del diccionario JSON de alias de acrónimos institucionales. "
+            "Se aplica solo a consultas; el texto indexado conserva su forma "
+            "original. Si falta, no se expanden acrónimos."
+        ),
+    )
 
     # --- Embeddings ---
     embedding_model_name: str = Field(

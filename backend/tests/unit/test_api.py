@@ -111,6 +111,29 @@ def test_metadata_provider_is_none_when_csv_is_missing(
         dependencies._get_metadata_provider.cache_clear()
 
 
+def test_acronym_aliases_load_from_json(
+    monkeypatch: pytest.MonkeyPatch, tmp_path
+) -> None:
+    path = tmp_path / "aliases.json"
+    path.write_text(
+        '{"aliases": {"UNAL": "Universidad Nacional de Colombia", "": "x"}}',
+        encoding="utf-8",
+    )
+    dependencies._get_acronym_aliases.cache_clear()
+    monkeypatch.setattr(
+        dependencies,
+        "get_settings",
+        lambda: SimpleNamespace(acronym_aliases_path=str(path)),
+    )
+
+    try:
+        assert dependencies._get_acronym_aliases() == {
+            "UNAL": "Universidad Nacional de Colombia"
+        }
+    finally:
+        dependencies._get_acronym_aliases.cache_clear()
+
+
 def test_chat_stream_emits_sse_events(client: TestClient) -> None:
     response = client.post("/api/chat/stream", json={"message": "hola"})
 

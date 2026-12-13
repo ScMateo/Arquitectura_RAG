@@ -3,6 +3,7 @@
 Wires the adapters, services and use cases into singletons.
 """
 
+import json
 import logging
 import sqlite3
 from functools import lru_cache
@@ -115,6 +116,35 @@ def _get_evidence_index() -> IEvidenceIndex | None:
 
 
 @lru_cache
+def _get_acronym_aliases() -> dict[str, str]:
+    """Carga alias institucionales de alta confianza para consultas (HU-09).
+
+    El diccionario se aplica al normalizar la pregunta, no al indexar: el texto
+    original de la hoja de vida se conserva para citas y trazabilidad. Si el
+    archivo falta o es inválido, las consultas siguen funcionando sin expansión.
+    """
+    settings = get_settings()
+    path = Path(
+        settings.acronym_aliases_path or "data/processed/acronym_aliases.json"
+    )
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        logger.warning("Diccionario de alias ilegible (%s): %s", path, error)
+        return {}
+    aliases = data.get("aliases", data) if isinstance(data, dict) else {}
+    if not isinstance(aliases, dict):
+        return {}
+    return {
+        str(alias): str(canonical)
+        for alias, canonical in aliases.items()
+        if str(alias).strip() and str(canonical).strip()
+    }
+
+
+@lru_cache
 def _get_query_analyzer() -> IQueryAnalyzer:
     # Analizador determinista: clasifica por reglas (nombres + secciones +
     # negación) sin gastar tokens del LLM. Con metadatos, los nombres salen del
@@ -136,7 +166,7 @@ def _get_query_analyzer() -> IQueryAnalyzer:
 @lru_cache
 def get_chat_use_case() -> ChatUseCase:
     settings = get_settings()
-    normalizer = AcronymNormalizer()
+    normalizer = AcronymNormalizer(_get_acronym_aliases())
     reranker = WeightedReranker()
     conversation_store = InMemoryConversationStore(
         max_history=settings.max_history,

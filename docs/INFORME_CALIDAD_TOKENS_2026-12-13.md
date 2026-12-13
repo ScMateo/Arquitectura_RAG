@@ -168,6 +168,8 @@ Los tres pasaron las comprobaciones de suficiencia, cifras, citas y fuentes.
 | `scripts/audit_acceptance.py` | Auditoría de v1, tokens, citas y fuentes |
 | `scripts/build_acceptance_cases.py` | Afiliaciones sobre 219; protección contra sobrescribir anotaciones |
 | `scripts/prepare_a2_package.py` | Protección del paquete A2 |
+| `backend/app/api/dependencies.py` | Carga alias de acrónimos institucionales en consulta |
+| `data/processed/acronym_aliases.json` | 9 entradas de alta confianza (8 instituciones) |
 
 ---
 
@@ -177,7 +179,8 @@ Los tres pasaron las comprobaciones de suficiencia, cifras, citas y fuentes.
    anotados.
 2. Verificar los 219 enlaces con `scripts/check_links.py`.
 3. Medir repeticiones y V-O04 con la configuración final.
-4. Integrar el diccionario de alias en `AcronymNormalizer` (HU-09).
+4. Ampliar el catálogo de alias en `AcronymNormalizer`; la integración inicial
+   de 9 entradas ya está activa en consulta (HU-09).
 5. Actualizar la app Docker con la configuración compacta y repetir el smoke.
 
 ---

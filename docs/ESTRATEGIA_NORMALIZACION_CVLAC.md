@@ -3,7 +3,7 @@
 > **Versión:** 1.0 | **Fecha:** 2026-12-13
 > **Corpus analizado:** 17.029 hojas de vida
 > **SHA-256 del lote:** `b41b3b41ab176b14cca8e214fdd9ef9211eda220e94e0d8bfe90865837bb47b8`
-> **Estado:** estrategia y evidencia; pendiente de integrar el diccionario de alias al runtime.
+> **Estado:** estrategia, evidencia e integración inicial de alias institucionales en consulta; pendiente ampliar el catálogo con validación.
 > **Historias:** HU-09 (acrónimos y equivalencias), HU-04/HU-05 (identificación y búsqueda), HU-10 (trazabilidad).
 
 ---
@@ -362,6 +362,8 @@ El pipeline es **idempotente**: el mismo registro produce el mismo alias y la mi
 |---|---|
 | `core/normalization.py` | `fold_text`, `normalize_key`, extracción de acrónimos y abreviaturas, con pruebas |
 | `AcronymNormalizer` | Acepta un mapeo inyectado; no hardcodea |
+| `data/processed/acronym_aliases.json` | Catálogo inicial de 9 entradas (8 instituciones; dos grafías de CENICAFÉ) |
+| `dependencies._get_acronym_aliases` | Carga el catálogo y lo aplica solo a consultas |
 | `core/affiliations.py` | Deriva alias de grupos desde el nombre |
 | Índice FTS5 | Tokenizador `unicode61 remove_diacritics 2` |
 | `normalize_phrase` | Minúsculas, sin tildes, espacios simples |
@@ -370,12 +372,12 @@ El pipeline es **idempotente**: el mismo registro produce el mismo alias y la mi
 
 ### 6.2 Brechas
 
-1. **El runtime no inyecta un mapeo de acrónimos.** `AcronymNormalizer()` se construye sin mapping en la composición de dependencias; la expansión de acrónimos de HU-09 no está activa en la API.
-2. **No hay diccionario de instituciones.** Solo existen alias de grupos.
+1. **El catálogo inicial es pequeño.** La API ya inyecta 9 entradas de acrónimos institucionales de alta confianza, pero falta ampliarlo con revisión y con alias de grupos no ambiguos.
+2. **No hay catálogo completo de instituciones.** El inventario muestra 30–54 variantes por universidad; la canonicalización es una fase posterior.
 3. **No hay parser de proyectos.** El texto de proyectos se indexa, pero no se separa tipo/título.
 4. **Los tokens en mayúsculas no se clasifican.** Mezclan nombres, códigos bibliográficos, taxones y acrónimos.
-5. **No hay confianza ni versión de alias.** Un alias no se puede auditar ni revertir.
-6. **El mapeo del arnés de evaluación es manual** (`ACRONYM_MAPPING`), no derivado del corpus.
+5. **El archivo de alias no incluye confianza por entrada.** Tiene versión y fuente global; falta el detalle por alias.
+6. **El mapeo del arnés de evaluación sigue siendo manual** (`ACRONYM_MAPPING`), no derivado del catálogo.
 
 ---
 
@@ -453,8 +455,9 @@ El script no depende de la muestra de 1.000: procesa cualquier lote con el mismo
 ### Fase 1 — Normalización de consulta (bajo riesgo)
 
 - Mantener `fold_text` y `normalize_key` como capa común.
-- Inyectar un diccionario de alias de alta confianza en `AcronymNormalizer`.
+- Ampliar el catálogo `acronym_aliases.json` con alias revisados; ya está inyectado en consulta.
 - Expandir solo alias con evidencia; si no, conservar el token.
+- No aplicar el catálogo al texto indexado: la fuente se conserva.
 
 ### Fase 2 — Instituciones y grupos
 
