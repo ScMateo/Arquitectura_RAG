@@ -14,13 +14,34 @@
 | Rol | Responsabilidad |
 |---|---|
 | **A1** | Anota de forma independiente autores relevantes, secciones y hechos clave |
-| **A2** | Anota de forma independiente los mismos casos, sin ver la anotación de A1 |
+| **A2** | Segunda pasada independiente (test-retest) o segundo anotador humano si existe |
 | **A3** | Adjudica discrepancias y firma la versión final de los qrels |
 | **Evaluador** | Ejecuta el sistema, guarda respuestas y calcula métricas; no anota |
 
-Se necesitan **dos anotadores independientes** y un tercero para adjudicar. Una
-misma persona no puede cubrir A1 y A2. El evaluador puede ser A3 si no participó
-en A1/A2.
+El plan original exige **dos anotadores humanos independientes** y un tercero
+para adjudicar. Si solo hay una persona, no se puede calcular el κ humano-humano
+del §5.4. En ese caso se aplica el protocolo de la sección 1.1 y se declara la
+limitación en el informe de aceptación.
+
+### 1.1 Protocolo con un solo anotador
+
+Cuando solo hay una persona disponible:
+
+1. **A1** anota los 60 casos en una primera pasada.
+2. Se espera al menos **48 horas**.
+3. **A1** vuelve a anotar, sin mirar la primera pasada, un **30 % aleatorio**
+   de los casos, incluyendo el **100 % de negativas y comparativas**.
+4. Se calcula el **κ intra-anotador** entre la primera y la segunda pasada.
+   El objetivo es **κ ≥ 0,80**; si es menor, se revisa la rúbrica y se repite
+   el 20 %.
+5. **A3** (el evaluador) revisa las discrepancias y firma la versión final.
+6. El informe declara: “una sola persona anotadora; no se dispone de κ
+   humano-humano; se reporta κ intra-anotador y se limita la inferencia”.
+7. Si el director exige κ humano-humano, será necesario incorporar una segunda
+   persona para el 30 % doble-anotado y el 100 % de negativas/comparativas.
+
+Este protocolo **no es equivalente** a dos anotadores independientes. Es una
+adaptación documentada, no un cumplimiento estricto del §5.4.
 
 ## 2. Materiales
 
