@@ -146,7 +146,9 @@ Consultas deterministas contra `cvlac_acceptance` (0 tokens):
    independiente el 30 % aleatorio y el 100 % de negativas y comparativas.
    A3 adjudica y se calcula κ humano-humano (≥ 0,70).
 2. **Adjudicación A3** y llenado de `autores_relevantes`, `hechos_clave` y
-   `respuesta_referencia` definitivos.
+   `respuesta_referencia` definitivos. El κ se calcula con
+   `python scripts/compute_agreement.py`; las salidas son `agreement.json` y
+   `disagreements.csv`.
 3. **Completar candidatos** de general/relacional con búsqueda densa/híbrida,
    además de la léxica.
 4. **Repetir la recuperación** con los qrels anotados (sin `--use-candidates`).

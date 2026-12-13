@@ -34,6 +34,9 @@ las discrepancias.
    `adjudicacion.csv`.
 5. Se calcula el **κ de Cohen humano-humano** sobre el subconjunto
    doble-anotado. Se exige **κ ≥ 0,70**.
+   Comando: `python scripts/compute_agreement.py`.
+   Salidas: `data/eval/annotation/agreement.json` y
+   `data/eval/annotation/disagreements.csv`.
 6. Si κ < 0,70, se revisa la rúbrica y se re-anota el 20 %.
 7. A1 completa el resto de los casos; A3 firma la versión final.
 
@@ -60,6 +63,7 @@ las discrepancias.
 | `data/eval/annotation/A2/INSTRUCCIONES_A2.md` | Instrucciones aisladas para A2 |
 | `data/eval/annotation/correcciones.csv` | Correcciones de consulta, referencia o hechos |
 | `data/eval/annotation/adjudicacion.csv` | Decisiones de A3 |
+| `scripts/compute_agreement.py` | Cálculo reproducible de κ y desacuerdos |
 
 ## 3. Composición de los 60 casos
 
