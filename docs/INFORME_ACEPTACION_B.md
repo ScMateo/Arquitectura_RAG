@@ -138,11 +138,9 @@ Consultas deterministas contra `cvlac_acceptance` (0 tokens):
 
 ## 8. Lo que falta para cerrar B
 
-1. **Anotación de los 60 casos y qrels.** El plan original exige dos
-   anotadores humanos; si solo hay una persona, se aplica el protocolo de
-   test-retest de `docs/GUIA_ANOTACION_ACEPTACION.md` §1.1, se reporta
-   κ intra-anotador y se declara la limitación. No se puede afirmar un κ
-   humano-humano sin una segunda persona.
+1. **Anotación de los 60 casos y qrels.** A1 anota los 60; A2 anota de forma
+   independiente el 30 % aleatorio y el 100 % de negativas y comparativas.
+   A3 adjudica y se calcula κ humano-humano (≥ 0,70).
 2. **Adjudicación A3** y llenado de `autores_relevantes`, `hechos_clave` y
    `respuesta_referencia` definitivos.
 3. **Completar candidatos** de general/relacional con búsqueda densa/híbrida,

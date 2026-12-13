@@ -13,41 +13,33 @@
 
 | Rol | Responsabilidad |
 |---|---|
-| **A1** | Anota de forma independiente autores relevantes, secciones y hechos clave |
-| **A2** | Segunda pasada independiente (test-retest) o segundo anotador humano si existe |
+| **A1** | Anota los 60 casos: autores relevantes, secciones y hechos clave |
+| **A2** | Segundo anotador humano independiente; no ve la anotación de A1 |
 | **A3** | Adjudica discrepancias y firma la versión final de los qrels |
 | **Evaluador** | Ejecuta el sistema, guarda respuestas y calcula métricas; no anota |
 
-El plan original exige **dos anotadores humanos independientes** y un tercero
-para adjudicar. Si solo hay una persona, no se puede calcular el κ humano-humano
-del §5.4. En ese caso se aplica el protocolo de la sección 1.1 y se declara la
-limitación en el informe de aceptación.
+Se usan **dos anotadores humanos independientes** y un tercero para adjudicar.
+A1 anota los 60 casos. A2 anota de forma independiente el **30 % aleatorio** y
+el **100 % de negativas y comparativas**; no necesita anotar los 60. A3 resuelve
+las discrepancias.
 
-### 1.1 Protocolo con un solo anotador
+### 1.1 Protocolo activo de dos anotadores
 
-Cuando solo hay una persona disponible:
+1. A1 anota los 60 casos en `qrels_A1.csv` y `casos_revision.csv`.
+2. Se selecciona el 30 % de los casos y se añaden todas las negativas y
+   comparativas.
+3. A2 anota ese subconjunto en `qrels_A2.csv` sin ver la anotación de A1.
+4. A3 compara A1 y A2, adjudica las discrepancias y registra el motivo en
+   `adjudicacion.csv`.
+5. Se calcula el **κ de Cohen humano-humano** sobre el subconjunto
+   doble-anotado. Se exige **κ ≥ 0,70**.
+6. Si κ < 0,70, se revisa la rúbrica y se re-anota el 20 %.
+7. A1 completa el resto de los casos; A3 firma la versión final.
 
-1. **A1** anota los 60 casos en una primera pasada.
-2. Se espera al menos **48 horas**.
-3. **A1** vuelve a anotar, sin mirar la primera pasada, un **30 % aleatorio**
-   de los casos, incluyendo el **100 % de negativas y comparativas**.
-4. Se calcula el **κ intra-anotador** entre la primera y la segunda pasada.
-   El objetivo es **κ ≥ 0,80**; si es menor, se revisa la rúbrica y se repite
-   el 20 %.
-5. **A3** (el evaluador) revisa las discrepancias y firma la versión final.
-6. El informe declara: “una sola persona anotadora; no se dispone de κ
-   humano-humano; se reporta κ intra-anotador y se limita la inferencia”.
-7. Si el director exige κ humano-humano, será necesario incorporar una segunda
-   persona para el 30 % doble-anotado y el 100 % de negativas/comparativas.
-
-Este protocolo **no es equivalente** a dos anotadores independientes. Es una
-adaptación documentada, no un cumplimiento estricto del §5.4.
-
-> **No se debe documentar como “dos evaluadores”.** Es una sola persona con dos
-> pasadas separadas en el tiempo. Si el requisito institucional exige dos
-> personas, hace falta una segunda persona para el 30 % doble-anotado y el
-> 100 % de negativas/comparativas; el test-retest no sustituye el κ
-> humano-humano.
+> **Si A2 no está disponible**, no se debe documentar como “dos evaluadores”.
+> En ese caso se aplica una adaptación de test-retest, se reporta κ
+> intra-anotador y se declara la limitación. Esa adaptación **no cumple
+> estrictamente** el §5.4; el director decide si la acepta.
 
 ## 2. Materiales
 
@@ -62,7 +54,7 @@ adaptación documentada, no un cumplimiento estricto del §5.4.
 | `data/eval/acceptance/ambiguous_names.csv` | Claves parciales ambiguas de B |
 | `data/eval/cases_acceptance.draft.jsonl` | Borrador de los 60 casos (se entrega aparte) |
 | `data/eval/annotation/qrels_A1.csv` | Plantilla de anotación de A1 |
-| `data/eval/annotation/qrels_A2.csv` | Plantilla de la segunda pasada (test-retest) |
+| `data/eval/annotation/qrels_A2.csv` | Plantilla del segundo anotador independiente (A2) |
 | `data/eval/annotation/correcciones.csv` | Correcciones de consulta, referencia o hechos |
 | `data/eval/annotation/adjudicacion.csv` | Decisiones de A3 |
 
@@ -273,7 +265,7 @@ Acuerdo:
 |---|---:|
 | Lectura de la guía y del manifiesto | 30 min |
 | Anotación A1 de los 60 casos | 6–8 h |
-| Anotación A2 de los 60 casos | 6–8 h |
+| Anotación A2 del subconjunto doble (30 % + negativas/comparativas) | 3–4 h |
 | Adjudicación y cálculo de κ | 2–3 h |
 | Correcciones y firma | 1–2 h |
 
