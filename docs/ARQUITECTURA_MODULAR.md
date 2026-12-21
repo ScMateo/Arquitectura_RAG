@@ -4,6 +4,8 @@ En el siguiente documento se presenta el diseño detallado de la arquitectura mo
 
 El diseño se organiza en tres partes: la estructura estática (capas, módulos e interfaces), los flujos dinámicos (preparación, recuperación y generación) y el despliegue.
 
+> **Estado de la implementación:** este documento conserva el diseño modular y las decisiones de arquitectura. Para el flujo que ejecuta actualmente el código —incluidas las rutas sin LLM, la búsqueda híbrida densa/dispersa, el índice FTS5 opcional y el streaming— consultar [ARQUITECTURA_FLUJO_EJECUCION.md](ARQUITECTURA_FLUJO_EJECUCION.md). Ese documento refleja el estado del código y aclara las diferencias con algunas decisiones originales de diseño.
+
 ## 1. Principios de Diseño
 
 El diseño se rige por la arquitectura limpia y por los principios SOLID:
@@ -55,37 +57,37 @@ La regla de dependencia indica que `api -> application -> domain <- infrastructu
 
 ### 3.1 Capa de Dominio
 
-| Módulo | Responsabilidad |
-|---|---|
-| `entities` | Modelos puros: `Researcher`, `Chunk`, `Message`, `Conversation`, `Source` |
-| `value_objects` | Objetos inmutables con validación: `CvLACUrl`, `Section`, `QueryType` |
-| `interfaces` | Puertos: `IVectorStore`, `IEmbeddingProvider`, `ILLMProvider`, `IIngestor`, `IConversationStore`, `INormalizer`, `IChunker`, `IReranker`, `IMetadataProvider` |
+| Módulo          | Responsabilidad                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `entities`      | Modelos puros: `Researcher`, `Chunk`, `Message`, `Conversation`, `Source`                                                                                     |
+| `value_objects` | Objetos inmutables con validación: `CvLACUrl`, `Section`, `QueryType`                                                                                         |
+| `interfaces`    | Puertos: `IVectorStore`, `IEmbeddingProvider`, `ILLMProvider`, `IIngestor`, `IConversationStore`, `INormalizer`, `IChunker`, `IReranker`, `IMetadataProvider` |
 
 ### 3.2 Capa de Aplicación
 
-| Módulo | Responsabilidad |
-|---|---|
-| `dto` | Contratos de entrada y salida: `ChatRequest`, `ChatResponse`, `Source`, `RetrievalResult` |
-| `services` | Orquestación reutilizable: `RetrievalService`, `GenerationService` |
+| Módulo      | Responsabilidad                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| `dto`       | Contratos de entrada y salida: `ChatRequest`, `ChatResponse`, `Source`, `RetrievalResult`        |
+| `services`  | Orquestación reutilizable: `RetrievalService`, `GenerationService`                               |
 | `use_cases` | Casos de uso: `ChatUseCase` (HU-04/05), `SummarizeUseCase` (HU-08), `CiteSourcesUseCase` (HU-10) |
 
 ### 3.3 Capa de Infraestructura
 
-| Módulo | Responsabilidad | Implementa |
-|---|---|---|
-| `vectorstore` | `QdrantAdapter`: búsqueda híbrida, filtrado por metadatos, indexación | `IVectorStore` |
-| `llm` | `GeminiAdapter` y `GroqAdapter`: generación, clasificación, streaming; `build_llm_provider` selecciona por `LLM_PROVIDER` | `ILLMProvider` |
-| `embeddings` | `HuggingFaceAdapter`: generación de embeddings con prefijos | `IEmbeddingProvider` |
-| `ingestion` | `CsvReader`, `Cleaner`, `Chunker`, `Normalizer`, `Indexer` | `IIngestor`, `IChunker`, `INormalizer` |
-| `repositories` | `CsvMetadataRepository`: metadatos de afiliación por `cod_rh` | `IMetadataProvider` |
-| `conversation` | `InMemoryConversationStore`: contexto por sesión | `IConversationStore` |
+| Módulo         | Responsabilidad                                                                                                           | Implementa                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `vectorstore`  | `QdrantAdapter`: búsqueda híbrida, filtrado por metadatos, indexación                                                     | `IVectorStore`                         |
+| `llm`          | `GeminiAdapter` y `GroqAdapter`: generación, clasificación, streaming; `build_llm_provider` selecciona por `LLM_PROVIDER` | `ILLMProvider`                         |
+| `embeddings`   | `HuggingFaceAdapter`: generación de embeddings con prefijos                                                               | `IEmbeddingProvider`                   |
+| `ingestion`    | `CsvReader`, `Cleaner`, `Chunker`, `Normalizer`, `Indexer`                                                                | `IIngestor`, `IChunker`, `INormalizer` |
+| `repositories` | `CsvMetadataRepository`: metadatos de afiliación por `cod_rh`                                                             | `IMetadataProvider`                    |
+| `conversation` | `InMemoryConversationStore`: contexto por sesión                                                                          | `IConversationStore`                   |
 
 ### 3.4 Capa de API
 
-| Módulo | Responsabilidad |
-|---|---|
-| `chat.py` | Endpoint `POST /api/chat`: recibe la consulta, inyecta dependencias, invoca el caso de uso |
-| `health.py` | Endpoint `GET /health`: verificación de disponibilidad |
+| Módulo      | Responsabilidad                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| `chat.py`   | Endpoint `POST /api/chat`: recibe la consulta, inyecta dependencias, invoca el caso de uso |
+| `health.py` | Endpoint `GET /health`: verificación de disponibilidad                                     |
 
 ## 4. Interfaces y Adaptadores (DIP)
 
