@@ -29,7 +29,7 @@ flowchart TB
     subgraph APPLICATION["3. Aplicación | orquestación del caso de uso"]
         CHAT_UC["ChatUseCase<br/>coordina sesión, análisis, rutas y respuesta"]
         ANALYSIS["Consulta + QueryAnalysis<br/>nombres, afiliación, sección,<br/>negación, temas e historial"]
-        ROUTE{ "¿Se resuelve<br/>sin generación?" }
+        ROUTE{"¿Se resuelve<br/>sin generación?"}
         DIRECT["Rutas deterministas<br/>afiliaciones · nombres ambiguos<br/>enlaces · conteos · evidencia temática"]
         RETRIEVAL["RetrievalService<br/>normaliza y expande consulta;<br/>busca candidatos y los ordena"]
         GENERATION["GenerationService<br/>arma prompt con pregunta,<br/>contexto, historial y datos verificados"]
@@ -125,18 +125,18 @@ flowchart TB
 
 ## 2. Módulos y responsabilidades
 
-| Capa o módulo | Responsabilidad en ejecución | Componentes principales |
-|---|---|---|
-| Frontend | Capturar la pregunta, mantener el estado visible de la sesión, consumir SSE, mostrar texto y fuentes; puede cancelar, reintentar y usar JSON como fallback si el stream falla antes del primer token. | `frontend/src/features/chat/hooks/useChat.ts`, `services/chatApi.ts` |
-| API | Validar el contrato HTTP, resolver el caso de uso y serializar respuesta JSON o eventos Server-Sent Events. | `api/v1/endpoints/chat.py`, `health.py` |
-| Composición | Leer configuración y construir/cachar adaptadores, servicios y caso de uso. | `api/dependencies.py`, `core/config.py` |
-| Aplicación | Orquestar rutas deterministas, recuperación, generación, historial, validación de evidencia y ensamblaje de fuentes. | `ChatUseCase`, `RetrievalService`, `GenerationService`, `AffiliationDirectory`, `NameDirectory`, `RecordCounter` |
-| Dominio | Definir los contratos y tipos del negocio sin depender de Qdrant, FastAPI o un proveedor LLM. | Entidades `Chunk`, `Message`, `Conversation`; interfaces y objetos de valor de consulta, sección, fuentes y uso de tokens. |
-| Infraestructura de análisis | Inferir tipo de consulta, investigadores, secciones, afiliaciones, temas y negación mediante reglas deterministas. | `DeterministicQueryAnalyzer` |
-| Infraestructura de recuperación | Generar embeddings densos y vectores léxicos; consultar y filtrar Qdrant; reordenar candidatos. | `HuggingFaceAdapter`, `Bm25SparseEncoder`, `QdrantAdapter`, `WeightedReranker` |
-| Infraestructura de generación | Implementar el puerto común del LLM, streaming y traducción/reintentos de errores del proveedor. | `GeminiAdapter`, `GroqAdapter`, `build_llm_provider` |
-| Infraestructura de datos | Leer metadatos complementarios, guardar el historial temporal y mantener/buscar evidencia léxica opcional. | `CsvMetadataRepository`, `InMemoryConversationStore`, `SqliteEvidenceIndex` |
-| Ingesta | Convertir filas CSV en fragmentos, calcular representaciones y alimentar los índices. | `CsvIngestor`, `Cleaner`, `AcronymNormalizer`, `LogicalUnitChunker`, `Indexer` |
+| Capa o módulo                   | Responsabilidad en ejecución                                                                                                                                                                          | Componentes principales                                                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Frontend                        | Capturar la pregunta, mantener el estado visible de la sesión, consumir SSE, mostrar texto y fuentes; puede cancelar, reintentar y usar JSON como fallback si el stream falla antes del primer token. | `frontend/src/features/chat/hooks/useChat.ts`, `services/chatApi.ts`                                                       |
+| API                             | Validar el contrato HTTP, resolver el caso de uso y serializar respuesta JSON o eventos Server-Sent Events.                                                                                           | `api/v1/endpoints/chat.py`, `health.py`                                                                                    |
+| Composición                     | Leer configuración y construir/cachar adaptadores, servicios y caso de uso.                                                                                                                           | `api/dependencies.py`, `core/config.py`                                                                                    |
+| Aplicación                      | Orquestar rutas deterministas, recuperación, generación, historial, validación de evidencia y ensamblaje de fuentes.                                                                                  | `ChatUseCase`, `RetrievalService`, `GenerationService`, `AffiliationDirectory`, `NameDirectory`, `RecordCounter`           |
+| Dominio                         | Definir los contratos y tipos del negocio sin depender de Qdrant, FastAPI o un proveedor LLM.                                                                                                         | Entidades `Chunk`, `Message`, `Conversation`; interfaces y objetos de valor de consulta, sección, fuentes y uso de tokens. |
+| Infraestructura de análisis     | Inferir tipo de consulta, investigadores, secciones, afiliaciones, temas y negación mediante reglas deterministas.                                                                                    | `DeterministicQueryAnalyzer`                                                                                               |
+| Infraestructura de recuperación | Generar embeddings densos y vectores léxicos; consultar y filtrar Qdrant; reordenar candidatos.                                                                                                       | `HuggingFaceAdapter`, `Bm25SparseEncoder`, `QdrantAdapter`, `WeightedReranker`                                             |
+| Infraestructura de generación   | Implementar el puerto común del LLM, streaming y traducción/reintentos de errores del proveedor.                                                                                                      | `GeminiAdapter`, `GroqAdapter`, `build_llm_provider`                                                                       |
+| Infraestructura de datos        | Leer metadatos complementarios, guardar el historial temporal y mantener/buscar evidencia léxica opcional.                                                                                            | `CsvMetadataRepository`, `InMemoryConversationStore`, `SqliteEvidenceIndex`                                                |
+| Ingesta                         | Convertir filas CSV en fragmentos, calcular representaciones y alimentar los índices.                                                                                                                 | `CsvIngestor`, `Cleaner`, `AcronymNormalizer`, `LogicalUnitChunker`, `Indexer`                                             |
 
 La dirección de dependencias es `API -> aplicación -> dominio`; los adaptadores de infraestructura implementan los puertos del dominio. `get_chat_use_case()` es el punto de composición: la lógica de consulta recibe contratos ya conectados y no instancia directamente los proveedores externos.
 
@@ -144,9 +144,9 @@ La dirección de dependencias es `API -> aplicación -> dominio`; los adaptadore
 
 El frontend envía `message` y `session_id` a uno de estos endpoints:
 
-| Endpoint | Transporte | Resultado |
-|---|---|---|
-| `POST /api/chat` | JSON | `answer`, `sources`, `usage` y `sufficient` en una respuesta completa. |
+| Endpoint                | Transporte                | Resultado                                                                                                     |
+| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `POST /api/chat`        | JSON                      | `answer`, `sources`, `usage` y `sufficient` en una respuesta completa.                                        |
 | `POST /api/chat/stream` | SSE (`text/event-stream`) | Eventos `token` durante la salida, `sources` al terminar y `done` con respuesta final, consumo y suficiencia. |
 
 `ChatRequest` rechaza mensajes vacíos, limita la pregunta a 2.000 caracteres y valida el formato del identificador de sesión. Si no llega `session_id`, el backend usa `default`. Las fuentes incluyen investigador, sección, URL CvLAC, extracto, identificador estable y afiliaciones cuando están disponibles.
@@ -275,7 +275,7 @@ La ingesta se ejecuta fuera del ciclo normal de consulta y prepara los índices 
 
 ```mermaid
 flowchart LR
-    CSV[CSV CvLAC delimitado por |] --> READ[CsvIngestor<br/>procesamiento fila a fila]
+    CSV["CSV CvLAC delimitado por |"] --> READ[CsvIngestor<br/>procesamiento fila a fila]
     META[CSV metadatos opcional] -->|unión por cod_rh| READ
     READ --> CLEAN[Cleaner]
     CLEAN --> NORM[AcronymNormalizer<br/>transformación según mapping]
@@ -296,15 +296,15 @@ La normalización de acrónimos está diseñada para recibir un mapping; en la c
 
 ## 6. Estado, errores y límites operativos
 
-| Elemento | Comportamiento actual |
-|---|---|
-| Historial backend | `InMemoryConversationStore`, limitado por sesión (10 mensajes por defecto) y por cantidad de sesiones (500 por defecto). No persiste al reiniciar el backend. |
-| Qdrant | Servicio independiente con volumen persistente en Docker Compose. Guarda puntos, vectores y payloads. |
-| Índice SQLite FTS5 | Opcional; ausencia o incompatibilidad deshabilita esa ruta, no la búsqueda vectorial. |
-| Metadatos de afiliación | CSV opcional. Si falta, se pierde enriquecimiento/listado de afiliaciones, pero el backend puede iniciar y buscar en Qdrant. |
-| Alias de acrónimos | JSON opcional cargado al construir dependencias. Si falta o no es válido, las consultas continúan sin expansión institucional. |
-| Cuota del proveedor | En JSON, `LLMQuotaError` se traduce a HTTP 429; proveedor no disponible a HTTP 503. En SSE, una vez iniciadas las cabeceras, el fallo se cierra con un evento `done` no suficiente. |
-| Embeddings | Modelo Hugging Face local; el calentamiento al arrancar es configurable. Docker Compose lo habilita para que el backend espere al modelo antes de aceptar tráfico. |
+| Elemento                | Comportamiento actual                                                                                                                                                               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Historial backend       | `InMemoryConversationStore`, limitado por sesión (10 mensajes por defecto) y por cantidad de sesiones (500 por defecto). No persiste al reiniciar el backend.                       |
+| Qdrant                  | Servicio independiente con volumen persistente en Docker Compose. Guarda puntos, vectores y payloads.                                                                               |
+| Índice SQLite FTS5      | Opcional; ausencia o incompatibilidad deshabilita esa ruta, no la búsqueda vectorial.                                                                                               |
+| Metadatos de afiliación | CSV opcional. Si falta, se pierde enriquecimiento/listado de afiliaciones, pero el backend puede iniciar y buscar en Qdrant.                                                        |
+| Alias de acrónimos      | JSON opcional cargado al construir dependencias. Si falta o no es válido, las consultas continúan sin expansión institucional.                                                      |
+| Cuota del proveedor     | En JSON, `LLMQuotaError` se traduce a HTTP 429; proveedor no disponible a HTTP 503. En SSE, una vez iniciadas las cabeceras, el fallo se cierra con un evento `done` no suficiente. |
+| Embeddings              | Modelo Hugging Face local; el calentamiento al arrancar es configurable. Docker Compose lo habilita para que el backend espere al modelo antes de aceptar tráfico.                  |
 
 ## 7. Despliegue
 
@@ -324,13 +324,13 @@ Docker Compose define tres servicios: Qdrant, backend y frontend. El backend esp
 
 ## 8. Diferencias importantes frente al diseño original
 
-| En documentos de diseño anteriores | Implementación actual |
-|---|---|
-| Clasificador de consultas basado en LLM / salida estructurada. | `DeterministicQueryAnalyzer` usa nombres conocidos, palabras clave, secciones, afiliaciones, negación y separación de temas; no llama al LLM para clasificar. |
-| La búsqueda híbrida se describe como una etapa general o lexical/vectorial. | Qdrant recibe prefetch denso y disperso, aplica filtros de payload y fusiona resultados con RRF. Además existe SQLite FTS5 opcional para listados exhaustivos específicos. |
-| Se mencionan `SummarizeUseCase` y `CiteSourcesUseCase` como casos de uso separados. | Las decisiones de resumen, conteo, citación, evidencia y rutas de chat están orquestadas por `ChatUseCase` y servicios de aplicación. |
-| El flujo se representa como recuperación y luego generación para cada consulta. | Hay respuestas anticipadas sin LLM para afiliación, nombre ambiguo, enlaces, conteos, evidencia temática y casos de insuficiencia. |
-| El diagrama de despliegue muestra un proveedor concreto. | El proveedor activo depende de `LLM_PROVIDER`; están implementados adaptadores Gemini y Groq. |
+| En documentos de diseño anteriores                                                  | Implementación actual                                                                                                                                                      |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clasificador de consultas basado en LLM / salida estructurada.                      | `DeterministicQueryAnalyzer` usa nombres conocidos, palabras clave, secciones, afiliaciones, negación y separación de temas; no llama al LLM para clasificar.              |
+| La búsqueda híbrida se describe como una etapa general o lexical/vectorial.         | Qdrant recibe prefetch denso y disperso, aplica filtros de payload y fusiona resultados con RRF. Además existe SQLite FTS5 opcional para listados exhaustivos específicos. |
+| Se mencionan `SummarizeUseCase` y `CiteSourcesUseCase` como casos de uso separados. | Las decisiones de resumen, conteo, citación, evidencia y rutas de chat están orquestadas por `ChatUseCase` y servicios de aplicación.                                      |
+| El flujo se representa como recuperación y luego generación para cada consulta.     | Hay respuestas anticipadas sin LLM para afiliación, nombre ambiguo, enlaces, conteos, evidencia temática y casos de insuficiencia.                                         |
+| El diagrama de despliegue muestra un proveedor concreto.                            | El proveedor activo depende de `LLM_PROVIDER`; están implementados adaptadores Gemini y Groq.                                                                              |
 
 Para describir el comportamiento ejecutable del sistema, los diagramas de este documento prevalecen sobre cualquier secuencia conceptual anterior que contradiga estos puntos.
 
