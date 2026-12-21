@@ -6,25 +6,121 @@ Este documento describe la arquitectura que ejecuta el código actual y el recor
 
 El sistema es un monolito modular: la interfaz React se comunica por HTTP con una API FastAPI; el backend organiza el trabajo en capas y consulta Qdrant, un índice léxico SQLite opcional, un proveedor local de embeddings y un proveedor externo de generación. No todas las consultas recorren el camino RAG completo: afiliaciones, enlaces, desambiguaciones, conteos y algunos listados pueden resolverse de forma determinista sin invocar el LLM.
 
+### Vista por capas: módulos y proceso de extremo a extremo
+
+La gráfica resume qué hace cada módulo y cómo se conectan. Las flechas continuas representan el recorrido principal de datos; las discontinuas indican inyección de dependencias o implementación de contratos. En la aplicación, la consulta toma una ruta determinista cuando hay datos verificables, o continúa por recuperación y generación cuando necesita síntesis.
+
 ```mermaid
-flowchart LR
-    U[Usuario] --> FE[Frontend React]
-    FE -->|POST /api/chat o /api/chat/stream| API[FastAPI]
-    API --> DI[Composition root<br/>api/dependencies.py]
-    DI --> UC[ChatUseCase]
-    UC --> DIR[Directorios y servicios<br/>afiliaciones, nombres, conteos]
-    UC --> RET[RetrievalService]
-    UC --> GEN[GenerationService]
-    RET --> ANA[Analizador determinista]
-    RET --> EMB[HuggingFaceAdapter<br/>multilingual-e5-base]
-    RET --> QD[QdrantAdapter]
-    QD --> Q[(Qdrant<br/>vectores y payloads)]
-    RET --> RR[WeightedReranker]
-    UC -. consultas de listados .-> FTS[SqliteEvidenceIndex<br/>SQLite FTS5 opcional]
-    GEN --> LLM[Proveedor LLM<br/>Gemini o Groq]
-    UC --> CS[InMemoryConversationStore]
-    UC --> DTO[ChatResponse o eventos SSE]
-    DTO --> FE
+flowchart TB
+    USER((Usuario))
+
+    subgraph PRESENTATION["1. Presentación | frontend React"]
+        UI["Interfaz de chat<br/>captura pregunta y sesión"]
+        CHAT["useChat + chatApi<br/>consume SSE, muestra tokens y fuentes<br/>maneja cancelar, reintentar y fallback JSON"]
+        UI --> CHAT
+    end
+
+    subgraph API["2. Entrada HTTP | FastAPI"]
+        ROUTES["chat.py<br/>POST /api/chat y POST /api/chat/stream"]
+        CONTRACT["ChatRequest / ChatResponse<br/>validación y contrato de datos"]
+        ROUTES --> CONTRACT
+    end
+
+    subgraph APPLICATION["3. Aplicación | orquestación del caso de uso"]
+        CHAT_UC["ChatUseCase<br/>coordina sesión, análisis, rutas y respuesta"]
+        ANALYSIS["Consulta + QueryAnalysis<br/>nombres, afiliación, sección,<br/>negación, temas e historial"]
+        ROUTE{ "¿Se resuelve<br/>sin generación?" }
+        DIRECT["Rutas deterministas<br/>afiliaciones · nombres ambiguos<br/>enlaces · conteos · evidencia temática"]
+        RETRIEVAL["RetrievalService<br/>normaliza y expande consulta;<br/>busca candidatos y los ordena"]
+        GENERATION["GenerationService<br/>arma prompt con pregunta,<br/>contexto, historial y datos verificados"]
+        FINAL["Finalización de respuesta<br/>valida suficiencia, alinea citas,<br/>arma fuentes y guarda historial"]
+        CHAT_UC --> ANALYSIS --> ROUTE
+        ROUTE -->|"Sí: respuesta directa"| DIRECT
+        ROUTE -->|"No: requiere evidencia"| RETRIEVAL
+        RETRIEVAL --> GENERATION --> FINAL
+        DIRECT --> FINAL
+    end
+
+    subgraph DOMAIN["4. Dominio | contratos y modelos independientes"]
+        PORTS["Puertos/interfaces<br/>IVectorStore · IEmbeddingProvider<br/>ILLMProvider · IConversationStore<br/>IMetadataProvider · IReranker"]
+        MODELS["Modelos de negocio<br/>Chunk · Message · Conversation<br/>QueryAnalysis · Section · SourceDTO"]
+    end
+
+    subgraph INFRA["5. Infraestructura | adaptadores concretos"]
+        ANALYZER["analysis<br/>DeterministicQueryAnalyzer"]
+        META["repositories + application directories<br/>CSV metadata · nombres · afiliaciones"]
+        EMBEDDINGS["embeddings<br/>HuggingFaceAdapter + E5 multilingüe<br/>modelo local en CPU"]
+        SPARSE["embeddings<br/>Bm25SparseEncoder"]
+        VECTOR["vectorstore<br/>QdrantAdapter: filtros y RRF"]
+        RERANK["reranking<br/>WeightedReranker"]
+        EVIDENCE["search<br/>SqliteEvidenceIndex (opcional)"]
+        LLM_ADAPTER["llm<br/>GeminiAdapter o GroqAdapter"]
+        HISTORY["conversation<br/>InMemoryConversationStore"]
+    end
+
+    subgraph DATA["6. Datos y servicios externos"]
+        QDRANT[("Qdrant<br/>vectores densos y dispersos<br/>payloads de investigador/sección")]
+        SQLITE[("SQLite FTS5<br/>búsqueda léxica exhaustiva opcional")]
+        CSV[("CSV de metadatos<br/>nombres y afiliaciones")]
+        PROVIDER[("API de generación<br/>Gemini o Groq")]
+    end
+
+    subgraph INGESTION["Preparación del corpus | proceso de indexación"]
+        SOURCE["CSV CvLAC"] --> INGEST["CsvIngestor<br/>lee por filas y construye Chunk"]
+        INGEST --> PREP["Cleaner + AcronymNormalizer<br/>LogicalUnitChunker"]
+        PREP --> INDEXER["Indexer<br/>procesa por lotes y puede guardar checkpoint"]
+        INDEXER --> DOC_EMBED["Embeddings passage: + vector disperso"]
+    end
+
+    USER --> UI
+    CHAT -->|"pregunta + session_id"| ROUTES
+    CONTRACT --> CHAT_UC
+    FINAL -->|"JSON o eventos token / sources / done"| ROUTES
+    ROUTES -->|"respuesta"| CHAT
+
+    CHAT_UC -. "get_chat_use_case: construye e inyecta" .-> PORTS
+    ANALYSIS --> ANALYZER
+    ANALYSIS --> META
+    DIRECT --> META
+    DIRECT --> EVIDENCE
+    DIRECT --> VECTOR
+    RETRIEVAL --> EMBEDDINGS
+    RETRIEVAL --> SPARSE
+    EMBEDDINGS --> VECTOR
+    SPARSE --> VECTOR
+    VECTOR --> RERANK
+    RERANK --> GENERATION
+    GENERATION --> LLM_ADAPTER
+    LLM_ADAPTER --> PROVIDER
+    CHAT_UC --> HISTORY
+    META --> CSV
+    EVIDENCE --> SQLITE
+    VECTOR --> QDRANT
+    DOC_EMBED --> QDRANT
+    DOC_EMBED --> SQLITE
+    ANALYZER -. "implementa análisis" .-> PORTS
+    META -. "implementa metadatos" .-> PORTS
+    EMBEDDINGS -. "implementa embeddings" .-> PORTS
+    VECTOR -. "implementa búsqueda" .-> PORTS
+    RERANK -. "implementa re-ranking" .-> PORTS
+    LLM_ADAPTER -. "implementa generación" .-> PORTS
+    HISTORY -. "implementa memoria temporal" .-> PORTS
+
+    classDef presentation fill:#e8f3ff,stroke:#3676a8,color:#102a43
+    classDef api fill:#eef0f4,stroke:#64748b,color:#1f2937
+    classDef application fill:#eaf7ed,stroke:#38834a,color:#16351d
+    classDef domain fill:#fff5d9,stroke:#b08216,color:#493500
+    classDef infrastructure fill:#f1eafe,stroke:#7650a5,color:#2c1749
+    classDef data fill:#fce9e7,stroke:#b44d43,color:#4a1b17
+    classDef ingestion fill:#e8f5f4,stroke:#37857e,color:#123b38
+
+    class UI,CHAT presentation
+    class CHAT_UC,ANALYSIS,ROUTE,DIRECT,RETRIEVAL,GENERATION,FINAL application
+    class PORTS,MODELS domain
+    class ROUTES,CONTRACT api
+    class ANALYZER,META,EMBEDDINGS,SPARSE,VECTOR,RERANK,EVIDENCE,LLM_ADAPTER,HISTORY infrastructure
+    class QDRANT,SQLITE,CSV,PROVIDER data
+    class SOURCE,INGEST,PREP,INDEXER,DOC_EMBED ingestion
 ```
 
 ## 2. Módulos y responsabilidades
